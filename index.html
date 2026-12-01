@@ -1161,7 +1161,7 @@ function renderPanel() {
   p.innerHTML = `
     <div><h1 class="wordmark">Hoya Pocket</h1><p class="pitch">A working prototype of a budgeting app for Georgetown students. You’re playing as our persona, Sexy Sam.</p></div>
     <div class="psec">
-      <div class="psec-h"><span class="label" style="color:var(--ink)">Guided tour</span><span class="label num">${cur < 0 ? 'Done' : 'Step ' + (cur + 1) + ' of 5'}</span></div>
+      <div class="psec-h"><span class="label" style="color:var(--ink);font-size:15px;font-weight:700">Guided tour</span><span class="label num">${cur < 0 ? 'Done' : 'Step ' + (cur + 1) + ' of 5'}</span></div>
       <div class="tour-bar" aria-hidden="true"><i data-w="tour" style="width:${n / 5 * 100}%"></i></div>
       <span class="cap">${cur < 0 ? 'You’ve seen the whole app. Reset the demo to run the tour again.' : 'Follow along in the phone. Steps tick off as you go.'}</span>
       <div class="group tour">${steps}</div>
