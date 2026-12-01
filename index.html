@@ -4,569 +4,1431 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hoya Pocket</title>
-<meta name="description" content="Clickable prototype of Hoya Pocket, a budgeting app for Georgetown students.">
+<meta name="description" content="Clickable prototype of Hoya Pocket, a budgeting app for Georgetown students: one spendable number, Flex kept apart from cash, and subscription savings that only count once they're real.">
 <meta name="theme-color" content="#041E42">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --navy:#041E42;--ink:#0E1B2C;--muted:#5B6675;--muted2:#3E4957;--line:#EDF0F4;--soft:#F3F5F8;--soft2:#EEF1F5;--border:#DCE1E8;
-  --mint:#E6F5EF;--mintInk:#0B7A55;--mintInk2:#0B6B4B;--mintText:#0E3B2C;--check:#0E8F6A;
-  --amber:#FFF4E0;--amberInk:#6E4100;--amberInk2:#7A4C00;--amberIcon:#A86400;
-  --red:#FDECEA;--redInk:#8A1F14;--page:#E9EDF2;
+  --bg:#F4F5F7;--raised:#FFFFFF;--sunken:#ECEEF2;
+  --ink:#0B1626;--ink-2:#3D4652;--muted:#63666A;
+  --line:#E2E5EA;--line-strong:#C4CAD3;
+  --navy:#041E42;--navy-press:#0F3263;--navy-tint:#E8EDF5;--on-navy:#FFFFFF;
+  --accent:#2B5BA6;
+  --positive:#0F7A4F;--positive-tint:#E4F2EA;
+  --caution:#8A5300;--caution-mark:#B26B00;--caution-tint:#FBF0DC;
+  --negative:#B42318;--negative-tint:#FBEAE8;
+  --flex:#00756A;--flex-tint:#E0F1EE;
+  --scrim:rgba(4,14,30,.40);--page:#E6E9EE;--toast-action:#9DB8E8;
+  --frame:#0B0F14;--frame-edge:#2A2F36;--thumb:#FFFFFF;--switch-on:#041E42;--tile-edge:transparent;
+  --serif:'Source Serif 4',Georgia,'Times New Roman',serif;
+  --sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:light;
 }
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0A1220;--raised:#131D2E;--sunken:#1B2639;
+    --ink:#EEF1F5;--ink-2:#B4BDCA;--muted:#8E96A3;
+    --line:#223047;--line-strong:#33425C;
+    --navy:#C9D6EA;--navy-press:#B3C4DF;--navy-tint:#1C2A42;--on-navy:#041E42;
+    --accent:#86AAE3;
+    --positive:#4CC08A;--positive-tint:#12301F;
+    --caution:#E8A84E;--caution-mark:#E8A84E;--caution-tint:#33240C;
+    --negative:#F2806F;--negative-tint:#3A1612;
+    --flex:#3FC2B1;--flex-tint:#0E2E2B;
+    --scrim:rgba(0,0,0,.55);--page:#05080F;--toast-action:#2B5BA6;
+    --frame:#000;--frame-edge:#1F2630;--thumb:#2A3850;--switch-on:#2B5BA6;--tile-edge:rgba(255,255,255,.1);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0A1220;--raised:#131D2E;--sunken:#1B2639;
+  --ink:#EEF1F5;--ink-2:#B4BDCA;--muted:#8E96A3;
+  --line:#223047;--line-strong:#33425C;
+  --navy:#C9D6EA;--navy-press:#B3C4DF;--navy-tint:#1C2A42;--on-navy:#041E42;
+  --accent:#86AAE3;
+  --positive:#4CC08A;--positive-tint:#12301F;
+  --caution:#E8A84E;--caution-mark:#E8A84E;--caution-tint:#33240C;
+  --negative:#F2806F;--negative-tint:#3A1612;
+  --flex:#3FC2B1;--flex-tint:#0E2E2B;
+  --scrim:rgba(0,0,0,.55);--page:#05080F;--toast-action:#2B5BA6;
+  --frame:#000;--frame-edge:#1F2630;--thumb:#2A3850;--switch-on:#2B5BA6;--tile-edge:rgba(255,255,255,.1);
+  color-scheme:dark;
+}
+
 *{box-sizing:border-box}
 html,body{margin:0}
-body{min-height:100vh;background:var(--page);font-family:Inter,system-ui,-apple-system,sans-serif;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:48px;padding:24px 16px;-webkit-font-smoothing:antialiased}
-button{font-family:inherit;cursor:pointer;border:0;background:none;padding:0;color:inherit;text-align:inherit;font-size:inherit}
-button:disabled{cursor:default;opacity:.45}
-input{font-family:inherit}
-button:focus-visible,input:focus-visible{outline:2px solid #2F6FDE;outline-offset:2px}
-.side{max-width:280px;color:var(--muted2);font-size:14px;line-height:1.55}
-.side h2{margin:0 0 6px;font-size:26px;letter-spacing:-.5px;color:var(--navy)}
-.side p{margin:0 0 12px}
-.phone{width:390px;height:844px;flex:none;position:relative;overflow:hidden;background:#fff;border-radius:48px;box-shadow:0 0 0 10px #10151c,0 30px 60px rgba(4,30,66,.25);display:flex;flex-direction:column}
-@media (min-width:761px) and (max-height:920px){.phone{zoom:.85}}
-@media (min-width:761px) and (max-height:780px){.phone{zoom:.75}}
+body{min-height:100vh;text-wrap:pretty;background:var(--page);font-family:var(--sans);font-size:15px;line-height:22px;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:64px;padding:32px 24px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+button{font:inherit;cursor:pointer;border:0;background:none;padding:0;color:inherit;text-align:inherit}
+button:disabled{cursor:default;opacity:.4}
+input{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.num,.amt,.fig,.amount,.ledger{font-variant-numeric:tabular-nums lining-nums}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- desktop panel ---------- */
+.panel{width:320px;flex:none;display:flex;flex-direction:column;gap:28px}
+.wordmark{margin:0;font-family:var(--serif);font-variation-settings:"opsz" 36;font-size:32px;line-height:36px;font-weight:600;letter-spacing:-.01em;color:var(--navy)}
+.pitch{margin:8px 0 0;font-size:16px;line-height:24px;color:var(--ink-2)}
+.psec{display:flex;flex-direction:column;gap:10px}
+.psec-h{display:flex;justify-content:space-between;align-items:baseline}
+.ck{width:22px;height:22px;flex:none;border-radius:999px;border:1.5px solid var(--line-strong);display:flex;align-items:center;justify-content:center;color:var(--on-navy)}
+.ck.done{background:var(--navy);border-color:var(--navy)}
+.credits{font-size:12px;line-height:18px;color:var(--muted)}
+.panel .row{min-height:52px}
+.pfoot{display:flex;flex-direction:column;gap:12px}
+.pfoot .btn2{height:40px;font-size:14px}
+
+/* ---------- phone ---------- */
+.phone{width:390px;height:844px;flex:none;position:relative;overflow:hidden;background:var(--bg);border-radius:54px;box-shadow:0 0 0 10px var(--frame),0 0 0 11px var(--frame-edge),0 40px 80px -24px rgba(4,30,66,.35);display:flex;flex-direction:column;isolation:isolate}
+.status{position:absolute;top:0;left:0;right:0;height:47px;display:flex;align-items:center;padding:0 32px;font-size:15px;font-weight:600;z-index:6;pointer-events:none;background:var(--bg)}
+.status .island{position:absolute;left:50%;top:11px;width:120px;height:34px;margin-left:-60px;border-radius:20px;background:#000}
+.status .bat{margin-left:auto;width:25px;height:12px;border:1.5px solid var(--ink);border-radius:4px;padding:1.5px;opacity:.85}
+.status .bat i{display:block;height:100%;width:70%;background:var(--ink);border-radius:1.5px}
+@media (min-width:761px) and (max-height:920px){.phone{zoom:.86}}
+@media (min-width:761px) and (max-height:790px){.phone{zoom:.76}}
+@media (min-width:761px) and (max-width:1000px){.panel{display:none}}
 @media (max-width:760px){
-  body{padding:0;display:block;background:#fff}
-  .side{display:none}
+  body{padding:0;display:block;background:var(--bg)}
+  .panel{display:none}
   .phone{width:100%;height:100vh;height:100dvh;border-radius:0;box-shadow:none}
+  .status{display:none}
+  .scr{padding-top:calc(env(safe-area-inset-top) + 20px)!important}
+  .tabs{height:calc(64px + env(safe-area-inset-bottom))!important;padding-bottom:env(safe-area-inset-bottom)!important}
 }
-.content{flex:1;min-height:0;overflow-y:auto}
-.scr{padding:56px 20px 24px;display:flex;flex-direction:column;gap:16px}
+.content{overflow-wrap:break-word;flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none}
+.content::-webkit-scrollbar{display:none}
+.scr{min-width:0;padding:60px 20px 32px;display:flex;flex-direction:column;gap:24px}
 .scr.full{min-height:100%}
+.scr.tight{gap:16px}
 .grow{flex:1}
-.eyebrow{font-size:12px;font-weight:700;letter-spacing:.6px;color:var(--muted)}
-h1{margin:0;font-size:28px;font-weight:800;letter-spacing:-.5px}
-h1.sm{font-size:26px}
-.lead{margin:0;font-size:15px;line-height:1.45;color:var(--muted)}
-.prog{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.prog i{height:4px;border-radius:4px;background:var(--border)}
-.prog i.on{background:var(--navy)}
-.field{display:flex;align-items:center;gap:6px;background:var(--soft);border-radius:16px;padding:0 18px;height:68px}
-.field span{font-size:32px;font-weight:800;color:var(--muted)}
-.field input{flex:1;min-width:0;border:0;background:transparent;font-size:32px;font-weight:800;color:var(--ink);outline:none}
-.field.mint{background:var(--mint)}.field.mint span{color:var(--mintInk)}.field.mint input{color:#0B5E43}
-label.lbl{font-size:13px;font-weight:600;color:var(--muted);margin-bottom:-10px}
-.tip{display:flex;gap:10px;align-items:flex-start;background:var(--soft);border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.45;color:var(--muted2)}
-.tip svg{flex:none;margin-top:1px}
-.btn{height:56px;border-radius:16px;background:var(--navy);color:#fff;font-size:17px;font-weight:700;text-align:center;width:100%}
-.btn.big{height:60px;font-size:18px}
-.btn2{height:56px;border-radius:16px;background:#fff;border:1.5px solid var(--border);color:var(--navy);font-size:17px;font-weight:700;text-align:center;width:100%}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.pair.wide{grid-template-columns:1fr 1.6fr}
-.pair.w2{grid-template-columns:1fr 2fr}
-.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);width:100%;min-height:44px}
-.row .main{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
-.row .t{font-size:16px;font-weight:700}
-.row .s{font-size:13px;color:var(--muted)}
-.row .amt{font-size:15px;font-weight:700}
-.tile{flex:none;width:40px;height:40px;border-radius:10px;color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800}
-.tile.lg{width:52px;height:52px;border-radius:13px;font-size:23px}
-.addtile{background:var(--soft2);color:var(--muted)}
-.save-card{background:var(--mint);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
-.save-card .h{font-size:17px;font-weight:800;color:var(--mintInk)}
-.save-card .l{display:flex;gap:8px;align-items:center;font-size:15px;color:var(--mintText)}
-.hero{background:var(--navy);border-radius:22px;padding:20px;color:#fff;display:flex;flex-direction:column;gap:10px}
-.hero .k{font-size:15px;font-weight:600;color:#C9D6EA}
-.hero .v{font-size:48px;font-weight:800;letter-spacing:-1.5px;line-height:1}
-.bar{height:8px;border-radius:999px;background:rgba(255,255,255,.18);overflow:hidden;margin-top:6px}
-.bar i{display:block;height:100%;border-radius:999px;background:#4CC79A;transition:width .3s}
-.hero .f{display:flex;justify-content:space-between;font-size:13px;color:#C9D6EA}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.mini{border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:2px;background:var(--soft)}
-.mini .k{font-size:13px;font-weight:600;color:var(--muted)}
-.mini .v{font-size:22px;font-weight:800}
-.mini.mint{background:var(--mint)}.mini.mint .k{color:var(--mintInk2)}.mini.mint .v{color:var(--mintInk)}
-.alert{background:var(--amber);border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:center;width:100%}
-.alert .main{flex:1;display:flex;flex-direction:column;gap:2px}
-.alert .t{font-size:15px;font-weight:700;color:var(--amberInk)}
-.alert .s{font-size:14px;color:var(--amberInk2)}
-.link{font-size:13px;font-weight:600;color:var(--muted);padding:12px 4px;text-decoration:underline}
-.topbar{display:flex;justify-content:space-between;align-items:flex-start}
-.card{background:var(--soft);border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.45;color:var(--muted2)}
-.card.mint{background:var(--mint);color:var(--mintText)}
-.card.mint b{color:var(--mintInk2)}
-.card.amber{background:var(--amber);color:var(--amberInk);font-size:14px;display:flex;gap:10px;align-items:flex-start}
-.card.amber svg{flex:none;margin-top:1px}
-.card.red{background:var(--red);color:var(--redInk);font-size:14px}
-.card.ok{background:var(--mint);color:var(--mintInk2);font-weight:600}
+.stack{display:flex;flex-direction:column;gap:12px}
+.stack.s8{gap:8px}
+.hrow{display:flex;justify-content:space-between;align-items:center;gap:12px}
+
+/* type */
+.title{min-width:0;overflow-wrap:anywhere;margin:0;font-family:var(--serif);font-variation-settings:"opsz" 36;font-size:30px;line-height:36px;font-weight:600;letter-spacing:-.01em}
+.title.lg{font-size:34px;line-height:40px}
+.lead{margin:0;font-size:15px;line-height:22px;color:var(--ink-2)}
+.cap{font-size:13px;line-height:18px;color:var(--muted)}
+.label{font-size:13px;line-height:18px;font-weight:600;color:var(--muted)}
+.b{font-weight:600;color:var(--ink)}
+.pos{color:var(--positive)}.neg{color:var(--negative)}.cau{color:var(--caution)}.fx{color:var(--flex)}
+
+/* groups & rows */
+.group{background:var(--raised);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.row{position:relative;display:flex;align-items:center;gap:12px;min-height:56px;padding:12px 16px;width:100%;text-align:left}
+.row+.row::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:1px solid var(--line)}
+.group.tiled .row+.row::before{left:64px}
+button.row:active,a.row:active{background:var(--sunken)}
+.row .main{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.row .t{min-width:0;font-size:15px;line-height:20px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .s{font-size:13px;line-height:18px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .amt{font-size:15px;line-height:20px;font-weight:500;white-space:nowrap}
+.row .amt.skip{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line-strong)}
+.row .chev{color:var(--line-strong);flex:none;margin-right:-4px}
+.tile{outline:1px solid var(--tile-edge);outline-offset:-1px;flex:none;width:36px;height:36px;border-radius:9px;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600}
+.tile.lg{width:52px;height:52px;border-radius:13px;font-size:22px}
+.ico{flex:none;width:36px;height:36px;border-radius:9px;background:var(--sunken);color:var(--ink-2);display:flex;align-items:center;justify-content:center}
+.ico.flex{background:var(--flex-tint);color:var(--flex)}
+.ico.add{background:transparent;border:1.5px dashed var(--line-strong);color:var(--muted)}
+.card{background:var(--raised);border:1px solid var(--line);border-radius:16px;padding:16px}
+
+/* hero */
+.hero{background:var(--raised);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;width:100%;text-align:left}
+.hero:active{background:var(--raised)}
+.fig{font-family:var(--serif);font-variation-settings:"opsz" 60;font-size:60px;line-height:60px;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
+.fig .cur{font-size:.5em;color:var(--muted);vertical-align:.74em;margin-right:2px;letter-spacing:0}
+.fig .cents{font-size:.5em;vertical-align:.74em;letter-spacing:0;margin-left:1px}
+.fig.md{font-size:44px;line-height:48px}
+.hero .fig{margin:8px 0 20px}
+.strip{position:relative;height:10px;border-radius:3px;background:var(--sunken);display:flex}
+.strip .part{height:100%;transition:width .4s cubic-bezier(.2,.8,.2,1)}
+.strip .part:first-child{border-radius:3px 0 0 3px}
+.strip .held:not([style*="width:0.00%"]){min-width:6px}
+.strip .spent{background:var(--navy)}
+.strip .held{background:repeating-linear-gradient(45deg,var(--caution-mark) 0 2px,transparent 2px 5px);box-shadow:inset 0 0 0 1px var(--caution-mark)}
+.strip .over{background:var(--negative)}
+.tick{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:var(--accent);border-radius:1px}
+.tick span{position:absolute;top:22px;left:50%;transform:translateX(-50%);font-size:11px;line-height:14px;color:var(--accent);font-weight:600;white-space:nowrap}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px;font-size:13px;line-height:18px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:8px;height:8px;border-radius:2px;display:inline-block}
+.sw.spent{background:var(--navy)}
+.sw.held{background:repeating-linear-gradient(45deg,var(--caution-mark) 0 1.5px,transparent 1.5px 3px);box-shadow:inset 0 0 0 1px var(--caution-mark)}
+.sw.free{background:var(--sunken);box-shadow:inset 0 0 0 1px var(--line-strong)}
+.sw.flex{background:var(--flex)}
+.verdict-line{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line);font-size:15px;line-height:20px;font-weight:500}
+.duo{display:grid;grid-template-columns:1fr 1fr}
+.duo>button{padding:14px 16px;display:flex;flex-direction:column;gap:4px;text-align:left}
+.duo>button+button{border-left:1px solid var(--line)}
+.duo>button:active{background:var(--sunken)}
+.duo .k{font-size:13px;line-height:18px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.duo .v{font-family:var(--serif);font-variation-settings:"opsz" 30;font-size:24px;line-height:28px;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums lining-nums}
+.bubble{flex:none;width:32px;height:32px;border-radius:999px;display:flex;align-items:center;justify-content:center;background:var(--caution-tint);color:var(--caution)}
+.bubble.pos{background:var(--positive-tint);color:var(--positive)}
+
+/* tags */
+.tag{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:6px;font-size:12px;line-height:16px;font-weight:600;letter-spacing:.01em;white-space:nowrap;flex:none}
+.tag.pos{background:var(--positive-tint);color:var(--positive)}
+.tag.cau{background:var(--caution-tint);color:var(--caution)}
+.tag.neg{background:var(--negative-tint);color:var(--negative)}
+.tag.flex{background:var(--flex-tint);color:var(--flex)}
+.tag.neu{background:var(--sunken);color:var(--ink-2)}
+.tag.navy{background:var(--navy-tint);color:var(--navy)}
 .tags{display:flex;gap:8px;flex-wrap:wrap}
-.tag{font-size:11px;font-weight:800;letter-spacing:.5px;padding:5px 9px;border-radius:6px;white-space:nowrap}
-.tag.g{color:var(--mintInk2);background:var(--mint)}
-.tag.a{color:var(--amberInk2);background:var(--amber)}
-.tag.n{color:var(--muted2);background:var(--soft2)}
-.back{display:flex;align-items:center;gap:2px;font-size:16px;color:var(--muted);min-height:44px;align-self:flex-start}
-.seg{display:flex;background:var(--soft2);border-radius:14px;padding:4px;gap:4px}
-.seg button{flex:1;height:44px;border-radius:11px;font-size:16px;font-weight:600;text-align:center;color:var(--muted2)}
-.seg button.on{background:#fff;color:var(--ink);font-weight:700;box-shadow:0 1px 3px rgba(14,27,44,.12)}
-.seg.dark button.on{background:var(--navy);color:#fff;box-shadow:none}
-.steps{display:flex;flex-direction:column;gap:10px}
-.step{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.4}
-.step b{flex:none;width:24px;height:24px;border-radius:999px;background:var(--navy);color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center}
-.step span{padding-top:2px}
-.note{font-size:14px;color:var(--muted2);line-height:1.45}
-.fine{font-size:13px;color:var(--muted);line-height:1.45}
-.bigcard{border-radius:22px;padding:22px 20px;display:flex;flex-direction:column;gap:6px;background:var(--mint)}
-.bigcard .k{font-size:15px;font-weight:700;color:var(--mintInk2)}
-.bigcard .v{font-size:44px;font-weight:800;letter-spacing:-1.2px;color:var(--mintInk);line-height:1.05}
-.bigcard.c{align-items:center;gap:4px}
-.bigcard .v small{font-size:20px;font-weight:700;letter-spacing:0}
-.q{background:var(--soft);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px}
-.q .t{font-size:15px;font-weight:700;text-align:center}
-.q button{height:48px;border-radius:14px;background:#fff;border:1.5px solid var(--border);font-size:16px;font-weight:700;text-align:center}
-.amtview{font-size:52px;font-weight:800;letter-spacing:-1.5px;text-align:center;line-height:1.1;padding:4px 0}
-.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
-.chip{min-height:44px;padding:0 16px;border-radius:999px;font-size:15px;font-weight:600;background:var(--soft);color:var(--ink)}
-.chip.on{background:var(--navy);color:#fff}
-.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.key{height:52px;border-radius:14px;background:var(--soft);font-size:22px;font-weight:600;display:flex;align-items:center;justify-content:center}
-.key:active{background:var(--border)}
-.notein{height:48px;border:0;border-radius:14px;background:var(--soft);padding:0 16px;font-size:15px;color:var(--ink);width:100%}
-.hdr{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
-.hdr button{font-size:16px;color:var(--muted);min-height:44px;justify-self:start}
-.hdr div{font-size:17px;font-weight:700}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.tabs{flex:none;height:84px;border-top:1px solid var(--line);background:#fff;display:flex;justify-content:space-around;align-items:flex-start;padding-top:6px}
-.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:64px;min-height:52px;font-size:11px;font-weight:500;color:var(--muted)}
-.tab.on{font-weight:700;color:var(--navy)}
-.fab{width:56px;height:56px;border-radius:999px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;margin-top:-18px;box-shadow:0 6px 16px rgba(4,30,66,.28)}
-.dim{position:absolute;inset:0;background:rgba(4,30,66,.45);display:flex;flex-direction:column;justify-content:flex-end;animation:fade .2s}
-.sheet{background:#fff;border-radius:28px 28px 0 0;padding:10px 20px 28px;display:flex;flex-direction:column;gap:14px;animation:up .25s ease-out}
-.sheet .top{display:grid;grid-template-columns:44px 1fr 44px;align-items:center}
-.sheet .grab{width:40px;height:5px;border-radius:999px;background:var(--border);justify-self:center}
-.sheet .x{width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--muted)}
-.sheet .ttl{font-size:20px;font-weight:800;text-align:center;margin-top:-10px}
-.res{border-radius:18px;padding:20px 16px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;background:var(--mint);color:var(--mintText)}
-.res .ic{width:52px;height:52px;border-radius:999px;background:var(--check);display:flex;align-items:center;justify-content:center;color:#fff}
-.res .t{font-size:22px;font-weight:800;color:var(--mintInk);margin-top:4px}
-.res .l2{font-weight:700}
-.res.warn{background:var(--amber);color:var(--amberInk)}
-.res.warn .ic{background:var(--amberIcon)}
-.res.warn .t{color:var(--amberInk)}
-.undl{font-size:14px;color:var(--muted);text-align:center;min-height:32px;text-decoration:underline}
-.toast{position:absolute;left:20px;right:20px;bottom:104px;display:flex;justify-content:center;pointer-events:none;animation:fade .2s}
-.toast div{background:var(--ink);color:#fff;font-size:14px;font-weight:600;padding:12px 18px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.18);text-align:center}
-@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+
+/* buttons */
+.btn{height:52px;border-radius:12px;background:var(--navy);color:var(--on-navy);font-size:16px;line-height:20px;font-weight:600;letter-spacing:.005em;text-align:center;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;flex:none}
+.btn:not(:disabled):active{background:var(--navy-press)}
+.btn2{height:52px;border-radius:12px;background:var(--raised);border:1px solid var(--line-strong);color:var(--ink);font-size:16px;line-height:20px;font-weight:600;text-align:center;width:100%;display:flex;align-items:center;justify-content:center;flex:none}
+.btn2:not(:disabled):active{background:var(--sunken)}
+.btn2.danger{color:var(--negative)}
+.tbtn{min-width:0;overflow-wrap:anywhere;display:inline-flex;align-items:center;gap:4px;min-height:44px;font-size:15px;line-height:20px;font-weight:600;color:var(--accent);text-decoration:none;flex:none}
+.tbtn.sm{font-size:14px;min-height:36px}
+.tbtn.center{align-self:center}
+.tbtn.muted{color:var(--muted)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair.w2{grid-template-columns:1fr 2fr}
+.iconbtn{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--ink-2);flex:none}
+.iconbtn:active{background:var(--sunken)}
+.back{display:inline-flex;align-items:center;gap:2px;min-height:44px;margin:-8px 0 -12px -6px;color:var(--accent);font-size:16px;font-weight:500;align-self:flex-start}
+
+/* tab bar */
+.tabs{flex:none;height:84px;padding-bottom:20px;background:var(--raised);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);align-items:center;position:relative;z-index:3}
+.tab{position:relative;height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;line-height:14px;font-weight:500;color:var(--muted)}
+.tab.on{color:var(--ink);font-weight:600}
+.plus{justify-self:center;width:44px;height:44px;border-radius:12px;background:var(--navy);color:var(--on-navy);display:flex;align-items:center;justify-content:center}
+.plus:active{background:var(--navy-press)}
+
+/* sheet */
+.scrim{position:absolute;inset:0;z-index:20;background:var(--scrim);display:flex;flex-direction:column;justify-content:flex-end;animation:fade .2s ease-out}
+.sheet{background:var(--raised);border-radius:24px 24px 0 0;padding:8px 20px 28px;max-height:92%;overflow-y:auto;display:flex;flex-direction:column;gap:16px;animation:sheetIn .32s cubic-bezier(.32,.72,0,1)}
+.scrim.still,.scrim.still .sheet{animation:none}
+.scrim.out{animation:fadeOut .2s ease-in forwards}
+.scrim.out .sheet{animation:sheetOut .2s ease-in forwards}
+.sheet:focus{outline:none}
+.grab{width:36px;height:4px;border-radius:999px;background:var(--line-strong);margin:0 auto 4px;flex:none}
+.sheet-h{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sheet-h h2{min-width:0;overflow-wrap:anywhere;margin:0;font-family:var(--serif);font-variation-settings:"opsz" 24;font-size:22px;line-height:28px;font-weight:600;letter-spacing:-.005em}
+.close{width:32px;height:32px;border-radius:999px;background:var(--sunken);color:var(--ink-2);display:flex;align-items:center;justify-content:center;flex:none}
+
+/* entry */
+.amount{font-family:var(--serif);font-variation-settings:"opsz" 60;font-size:52px;line-height:56px;font-weight:500;letter-spacing:-.02em;text-align:center;white-space:nowrap}
+.amount .ph{color:var(--line-strong)}
+.amount .cur{font-size:.55em;color:var(--muted);vertical-align:.6em;margin-right:2px}
+.amount .caret{display:inline-block;width:2px;height:40px;margin-left:3px;vertical-align:-4px;background:var(--navy);animation:blink 1.05s steps(1) infinite}
+.amount.sm{font-size:40px;line-height:44px;display:flex;align-items:baseline;justify-content:center;gap:10px}
+.amount.sm .cap{font-family:var(--sans);font-size:15px;letter-spacing:0}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr)}
+.key{height:54px;border-radius:12px;font-size:26px;line-height:30px;font-weight:400;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.key:active{background:var(--sunken)}
+.seg{display:flex;background:var(--sunken);border-radius:12px;padding:3px;gap:3px;height:40px;flex:none}
+.seg button{flex:1;border-radius:9px;font-size:14px;line-height:18px;font-weight:600;color:var(--ink-2);text-align:center;border:1px solid transparent;white-space:nowrap}
+.seg button.on{background:var(--thumb);color:var(--ink);border-color:var(--line-strong);box-shadow:0 1px 2px rgba(4,30,66,.08)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px;flex:none}
+.chips::-webkit-scrollbar{display:none}
+.chips.wrap{flex-wrap:wrap;overflow:visible;margin:0;padding:0}
+.chip{height:36px;padding:0 13px;border-radius:10px;border:1px solid var(--line-strong);background:var(--raised);font-size:14px;line-height:18px;font-weight:500;white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:6px}
+.chip.on{background:var(--navy);color:var(--on-navy);border-color:var(--navy)}
+.field{min-width:0;display:flex;align-items:center;gap:6px;height:64px;border-radius:12px;background:var(--raised);border:1px solid var(--line-strong);padding:0 16px}
+.field:focus-within{border-color:var(--navy);box-shadow:0 0 0 1px var(--navy)}
+.field .cur{font-family:var(--serif);font-size:28px;color:var(--muted)}
+.field input{flex:1;width:0;min-width:0;border:0;background:transparent;outline:none;font-family:var(--serif);font-variation-settings:"opsz" 36;font-size:32px;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.field.flexf .cur,.field.flexf input{color:var(--flex)}
+.field.err{border-color:var(--negative);box-shadow:0 0 0 1px var(--negative)}
+.input{height:48px;width:100%;border-radius:12px;border:1px solid var(--line-strong);background:var(--raised);padding:0 14px;font-size:15px;outline:none}
+.input:focus{border-color:var(--navy);box-shadow:0 0 0 1px var(--navy)}
+.errmsg{font-size:13px;line-height:18px;color:var(--negative);margin-top:-4px}
+.flabel{font-size:13px;line-height:18px;font-weight:600;color:var(--ink-2);margin-bottom:-4px}
+.prog{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.prog i{height:3px;border-radius:2px;background:var(--line-strong)}
+.prog i.on{background:var(--navy)}
+
+/* decision */
+.opt{gap:14px}
+.opt.on{background:var(--navy-tint)}
+.radio{width:20px;height:20px;border-radius:999px;border:1.5px solid var(--line-strong);flex:none;background:var(--raised)}
+.opt.on .radio{border-color:var(--navy);background:var(--navy);box-shadow:inset 0 0 0 4px var(--raised)}
+.switch{width:51px;height:31px;border-radius:999px;background:var(--line-strong);position:relative;flex:none;transition:background .2s}
+.switch::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:999px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.switch.on{background:var(--switch-on)}
+.switch.on::after{transform:translateX(20px)}
+.steps{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
+.steps li{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:22px}
+.steps .n{flex:none;width:22px;height:22px;border-radius:999px;background:var(--navy-tint);color:var(--navy);font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;margin-top:0}
+.note{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:20px;color:var(--ink-2)}
+.note>span:first-child{width:22px;flex:none;display:flex;justify-content:center}
+.note svg{flex:none;margin-top:1px}
+
+/* callouts */
+.callout{border-radius:12px;padding:12px 14px;font-size:14px;line-height:20px}
+.callout.pos{background:var(--positive-tint);color:var(--ink)}
+.callout.pos b{color:var(--positive)}
+.callout.cau{background:var(--caution-tint);color:var(--ink)}
+.callout.cau b{color:var(--caution)}
+.callout.neg{background:var(--negative-tint);color:var(--ink)}
+.callout.neg b{color:var(--negative)}
+.callout.neu{background:var(--sunken);color:var(--ink-2)}
+.empty{border:1px dashed var(--line-strong);border-radius:12px;padding:16px 20px;font-size:14px;line-height:20px;color:var(--muted);display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+
+/* afford verdict */
+.verdict{border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px;animation:rise .22s cubic-bezier(.2,.8,.2,1)}
+.verdict.ok{background:var(--positive-tint)}
+.verdict.caution{background:var(--caution-tint)}
+.verdict.negative{background:var(--negative-tint)}
+.verdict.flexy{background:var(--flex-tint)}
+.verdict h3{margin:0;font-family:var(--serif);font-variation-settings:"opsz" 24;font-size:24px;line-height:28px;font-weight:600}
+.verdict.ok h3{color:var(--positive)}.verdict.caution h3{color:var(--caution)}.verdict.negative h3{color:var(--negative)}.verdict.flexy h3{color:var(--flex)}
+.verdict p{margin:-6px 0 0;font-size:14px;line-height:20px;color:var(--ink-2)}
+.ba{display:grid;grid-template-columns:1fr auto auto auto;column-gap:8px;row-gap:6px;font-size:14px;line-height:20px;font-variant-numeric:tabular-nums;animation:rise .22s .06s cubic-bezier(.2,.8,.2,1) both}
+.ba .l{color:var(--ink-2)}.ba .o{color:var(--muted);text-align:right}.ba .ar{color:var(--muted)}.ba .n{font-weight:600;text-align:right}
+
+/* ledger */
+.ledger{display:flex;flex-direction:column;font-size:14px;line-height:20px}
+.ledger>div{display:flex;justify-content:space-between;gap:12px;padding:5px 0}
+.ledger .op{color:var(--muted);display:inline-block;width:14px}
+.ledger .tot{border-top:1px solid var(--ink-2);margin-top:4px;padding-top:9px;font-weight:600}
+.ledger .sub{color:var(--muted);font-size:13px;padding:0 0 4px 14px}
+
+/* bars */
+.cats{display:flex;flex-direction:column;gap:10px}
+.catrow{display:grid;grid-template-columns:72px 1fr 76px;align-items:center;gap:10px;font-size:14px;line-height:20px}
+.catrow .bt{height:8px;border-radius:4px;background:var(--sunken);overflow:hidden}
+.catrow .bt i{display:block;height:100%;border-radius:4px;background:var(--navy);transition:width .4s cubic-bezier(.2,.8,.2,1)}
+.catrow .bt i.bills{min-width:10px;background:repeating-linear-gradient(45deg,var(--caution-mark) 0 2px,transparent 2px 4px);box-shadow:inset 0 0 0 1px var(--caution-mark)}
+.catrow .a{text-align:right;font-weight:500;font-variant-numeric:tabular-nums}
+
+/* chart */
+.chart{display:block;width:100%;height:auto;overflow:visible}
+.chart .ok{fill:var(--navy);fill-opacity:.38}.chart .ov{fill:var(--navy)}.chart .stub{fill:var(--line-strong)}
+.chart .today{stroke:var(--accent);stroke-width:1.5}
+.chart .pace{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
+.chart .base{stroke:var(--line);stroke-width:1}
+.chart text{font-family:var(--sans);font-size:11px;fill:var(--muted);font-variant-numeric:tabular-nums}
+.chart text.now{fill:var(--ink);font-weight:600}
+
+/* toast */
+.toast{position:absolute;left:20px;right:20px;bottom:100px;z-index:30;background:var(--ink);color:var(--raised);border-radius:12px;padding:12px 16px;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;line-height:20px;font-weight:500;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.toast.new{animation:toastIn .2s cubic-bezier(.2,.8,.2,1)}
+.toast.low{bottom:28px}
+.toast button{color:var(--toast-action);font-weight:600;min-height:32px;padding:0 2px;flex:none}
+
+/* motion */
+.content.push>.scr{animation:pushIn .24s cubic-bezier(.2,.8,.2,1)}
+.content.pop>.scr{animation:popIn .2s cubic-bezier(.2,.8,.2,1)}
+.content.fade>.scr{animation:fade .12s ease-out}
+@keyframes pushIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+@keyframes popIn{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes fadeOut{from{opacity:1}to{opacity:0}}
+@keyframes sheetIn{from{transform:translateY(100%)}to{transform:none}}
+@keyframes sheetOut{from{transform:none}to{transform:translateY(100%)}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes toastIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes blink{50%{opacity:0}}
+@keyframes draw{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.1s!important;animation-delay:0s!important;transition-duration:.1s!important}
+  .content>.scr,.sheet,.verdict,.ba,.toast.new{animation-name:fade!important}
+  .scrim.out .sheet{animation-name:fadeOut!important}
+  .amount .caret{animation:none}
+}
 </style>
 </head>
 <body>
-<aside class="side">
-<h2>Hoya Pocket</h2>
-<p>A clickable prototype of a budgeting app for Georgetown students: one spendable number, Flex kept apart from cash, and reminders that turn into real savings.</p>
-<p>Try it: finish setup, ask “Can I afford this?”, log a purchase with <b>+</b>, then open the Spotify alert and switch to the student plan.</p>
-<p style="color:#5B6675;font-size:13px">Sample data for persona Sexy Sam · Product Space Fall 2026 · Ishaan Aggarwal + Caroline Liu</p>
-</aside>
+<aside class="panel" id="panel" aria-label="About this prototype"></aside>
 <main class="phone" id="app" aria-label="Hoya Pocket prototype"></main>
 <script>
-(function () {
+(() => {
 'use strict';
-var KEY = 'hoyaPocketDemo.web.v1';
-var SPENT_SO_FAR = 297.99;
-var DAYS_LEFT = 11;
 
-var I = {
-  bulb: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>',
-  check: function (c, w, s) { return '<svg width="' + (s || 16) + '" height="' + (s || 16) + '" viewBox="0 0 24 24" fill="none" stroke="' + c + '" stroke-width="' + (w || 3) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>'; },
-  plus: function (s, w) { return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + w + '" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>'; },
-  bell: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A86400" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M6 16v-5a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>',
-  chevR: function (c) { return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="' + c + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M9 5l7 7-7 7"/></svg>'; },
-  chevL: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
-  warn: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A86400" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg>',
-  bang: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 8v5M12 16.5h.01"/></svg>',
-  del: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5H9l-6 7 6 7h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1z"/><path d="M12 9l6 6M18 9l-6 6"/></svg>',
-  x: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
-  home: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
-  bills: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>',
-  flex: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6.5 15h4"/></svg>',
-  savings: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9.3c-.5-.9-1.6-1.4-3-1.4-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.4M12 6.3v11.4"/></svg>'
+/* =========================================================
+   Constants & sample data (persona: Sexy Sam)
+   ========================================================= */
+const KEY = 'hoyaPocket.v2';
+const THEME_KEY = 'hoyaPocket.theme';
+const START = '2026-10-20';
+const CLOCK = [
+  { iso: '2026-10-20', label: 'Oct 20', hint: 'Start of the demo. Spotify renews in 8 days.' },
+  { iso: '2026-10-29', label: 'Oct 29', hint: 'Day after Spotify renews. Time to check what it charged.' },
+  { iso: '2026-11-03', label: 'Nov 3', hint: 'New month. NYT renewed on Nov 2.' }
+];
+const CATS = ['Food', 'Rides', 'Fun', 'Supplies', 'Other'];
+const MERCHANTS = {
+  Food: ['Leo’s', 'Wisey’s', 'Epicurean', 'Saxbys', 'Vital Vittles', 'Trader Joe’s'],
+  Rides: ['Uber', 'Lyft', 'Metro', 'Capital Bikeshare'],
+  Fun: ['AMC Georgetown', '9:30 Club', 'The Tombs'],
+  Supplies: ['CVS', 'Target', 'GU Bookstore'],
+  Other: ['Venmo', 'Amazon']
 };
 
-var SUBS = {
-  spotify: {
-    name: 'Spotify', short: 'Spotify', letter: 'S', tile: '#1E8E4A',
-    price: 12.99, renews: 'Oct 28', days: 8, thisMonth: true,
-    perkTag: 'STUDENT PLAN', perkBold: 'There’s a cheaper plan.',
-    perkText: 'Spotify Premium Student is $5.99/mo with your Georgetown email.',
-    ruleText: 'Switch before Oct 28 so your next charge is the student price, not $12.99.',
-    choices: ['keep', 'switch', 'stop'], defaultChoice: 'switch',
-    steps: {
-      switch: ['Open Spotify’s student page and sign in', 'Verify with your @georgetown.edu email', 'Confirm the plan change before Oct 28'],
-      stop: ['Cancel Premium in Spotify account settings before Oct 28']
-    },
-    save: { switch: 7.00, stop: 12.99 },
-    doneLabel: { switch: 'Switched to student plan', stop: 'Stopped Premium' },
-    alertSub: 'A student plan is cheaper'
-  },
-  nyt: {
-    name: 'New York Times', short: 'NYT', letter: 'N', tile: '#111111',
-    price: 6.00, renews: 'Nov 2', days: 13, thisMonth: false,
-    perkTag: 'GU FREE', perkBold: 'You already have this.',
-    perkText: 'NYT is free with your Georgetown Library account.',
-    ruleText: 'Cancel your paid plan first, then claim the GU pass, so you never lose access.',
-    choices: ['keep', 'stop'], defaultChoice: 'stop',
-    steps: { stop: ['Cancel in NYT account settings', 'Claim free pass on GU Library site'] },
-    save: { stop: 6.00 },
-    doneLabel: { stop: 'Stopped · claimed GU pass' },
-    alertSub: 'It’s free with Georgetown'
-  }
+const CATALOG = {
+  spotify: { name: 'Spotify', short: 'Spotify', letter: 'S', color: '#1A7F45', price: 12.99,
+    perk: { type: 'student', tag: 'Student plan', price: 5.99, label: 'Switch to Student',
+      bold: 'There’s a cheaper plan.', text: 'Spotify Premium Student is $5.99/mo for verified college students.',
+      rule: 'Switch before {date} so that charge is $5.99, not $12.99.',
+      steps: ['Open Spotify’s student page and sign in', 'Verify you’re a Georgetown student (Spotify checks through SheerID)', 'Confirm the plan change before {date}'],
+      url: 'https://www.spotify.com/us/student/', urlLabel: 'spotify.com/student' } },
+  nyt: { name: 'New York Times', short: 'NYT', letter: 'N', color: '#1C1C1C', price: 6.00,
+    perk: { type: 'free', tag: 'Free via GU', label: 'Cancel, use GU access',
+      bold: 'You already have this.', text: 'Georgetown students get New York Times access through the University Library.',
+      rule: 'Claim the library pass first, then cancel before {date}, so you never lose access.',
+      steps: ['Claim your NYT pass through the Georgetown Library with your NetID', 'Cancel the paid plan in NYT account settings before {date}'],
+      url: 'https://www.library.georgetown.edu/', urlLabel: 'library.georgetown.edu' } },
+  applemusic: { name: 'Apple Music', short: 'Apple Music', letter: 'A', color: '#C2334A', price: 10.99,
+    perk: { type: 'student', tag: 'Student plan', price: 5.99, label: 'Switch to Student',
+      bold: 'There’s a cheaper plan.', text: 'Apple Music Student is $5.99/mo for college students.',
+      rule: 'Switch before {date} so that charge is $5.99.',
+      steps: ['Open Settings › your name › Subscriptions › Apple Music', 'Choose Student and verify your enrollment', 'Confirm before {date}'],
+      url: 'https://www.apple.com/apple-music/', urlLabel: 'apple.com/apple-music' } },
+  prime: { name: 'Amazon Prime', short: 'Prime', letter: 'P', color: '#1F5F8B', price: 14.99,
+    perk: { type: 'student', tag: 'Student plan', price: 7.49, label: 'Switch to Prime Student',
+      bold: 'There’s a cheaper plan.', text: 'Prime Student is $7.49/mo with a .edu email.',
+      rule: 'Switch before {date} so that charge is $7.49.',
+      steps: ['Open Amazon’s Prime Student page', 'Sign up with your @georgetown.edu email', 'End the regular Prime plan before {date}'],
+      url: 'https://www.amazon.com/primestudent', urlLabel: 'amazon.com/primestudent' } },
+  youtube: { name: 'YouTube Premium', short: 'YouTube', letter: 'Y', color: '#B8312A', price: 13.99,
+    perk: { type: 'student', tag: 'Student plan', price: 7.99, label: 'Switch to Student',
+      bold: 'There’s a cheaper plan.', text: 'YouTube Premium Student is $7.99/mo for verified students.',
+      rule: 'Switch before {date} so that charge is $7.99.',
+      steps: ['Open YouTube’s student membership page', 'Verify you’re enrolled at Georgetown', 'Confirm before {date}'],
+      url: 'https://www.youtube.com/premium/student', urlLabel: 'youtube.com/premium/student' } },
+  icloud: { name: 'iCloud+', short: 'iCloud+', letter: 'i', color: '#3A6EA5', price: 0.99, perk: null },
+  netflix: { name: 'Netflix', short: 'Netflix', letter: 'N', color: '#A3161E', price: 7.99, perk: null },
+  custom: { name: '', short: '', letter: '?', color: '#56606E', price: 0, perk: null }
 };
-var ORDER = ['spotify', 'nyt'];
-var CATS = ['Food', 'Fun', 'Supplies', 'Other'];
-var CHOICE_LABEL = { keep: 'Keep', switch: 'Switch', stop: 'Stop' };
-var TAB_SCREENS = ['home', 'bills', 'flex', 'savings'];
+const CATALOG_ORDER = ['spotify', 'nyt', 'applemusic', 'prime', 'youtube', 'icloud', 'netflix'];
 
-function fresh() {
-  var start = /[?&]start=home/.test(location.search) ? 'home' : 'setup1';
-  return {
-    screen: start, prev: 'home', sheet: null,
-    planStr: '400', flexStr: '86.40', plan: 400, left: 102.01, flex: 86.40,
-    activity: [],
-    subs: { spotify: { status: 'active', action: null, retry: false }, nyt: { status: 'active', action: null, retry: false } },
-    affAmt: '', affCat: 'Food', affStage: 'enter',
-    logAmt: '', logCat: 'Food', logVia: 'Cash', logNote: '',
-    billId: 'spotify', billChoice: 'switch', billBackTo: 'home'
+// [date, merchant, category, via, amount, kind, note]
+const SEED_TX = [
+  ['2026-10-02', 'New York Times', 'Bills', 'Cash', 6.00, 'bill'],
+  ['2026-10-02', 'Safeway', 'Food', 'Cash', 35.18],
+  ['2026-10-03', 'Uber', 'Rides', 'Cash', 17.40],
+  ['2026-10-05', 'GU Bookstore', 'Supplies', 'Cash', 24.50, null, 'Course reader'],
+  ['2026-10-06', 'Uber', 'Rides', 'Cash', 17.50],
+  ['2026-10-07', 'Vital Vittles', 'Food', 'Cash', 6.85],
+  ['2026-10-09', '9:30 Club', 'Fun', 'Cash', 35.00],
+  ['2026-10-11', 'Uber', 'Rides', 'Cash', 13.90],
+  ['2026-10-12', 'Trader Joe’s', 'Food', 'Cash', 27.16],
+  ['2026-10-14', 'Target', 'Supplies', 'Cash', 31.40],
+  ['2026-10-15', 'Sweetgreen', 'Food', 'Cash', 14.95],
+  ['2026-10-16', 'Starbucks (Leavey)', 'Food', 'Flex', 6.25],
+  ['2026-10-16', 'Dinner on M St', 'Food', 'Cash', 23.67, null, 'My share'],
+  ['2026-10-17', 'AMC Georgetown', 'Fun', 'Cash', 16.99],
+  ['2026-10-18', 'Epicurean', 'Food', 'Flex', 11.50],
+  ['2026-10-18', 'Saxbys', 'Food', 'Cash', 5.75],
+  ['2026-10-19', 'Wisey’s', 'Food', 'Flex', 9.80],
+  ['2026-10-19', 'CVS', 'Supplies', 'Cash', 8.75]
+];
+
+/* =========================================================
+   Icons (24px grid, 1.75 stroke, currentColor)
+   ========================================================= */
+const svg = (d, s = 22, w = 1.75, extra = '') => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${extra}>${d}</svg>`;
+const I = {
+  home: s => svg('<path d="M3.5 10.5 12 3.5l8.5 7V20a.5.5 0 0 1-.5.5h-5v-6h-6v6H4a.5.5 0 0 1-.5-.5z"/>', s),
+  bills: s => svg('<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>', s),
+  flex: s => svg('<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/>', s),
+  savings: s => svg('<circle cx="12" cy="12" r="8.5"/><path d="M14.8 9.4c-.5-.9-1.5-1.4-2.8-1.4-1.6 0-2.8.8-2.8 2s1.2 1.6 2.8 1.9 2.8.8 2.8 2-1.2 2-2.8 2c-1.3 0-2.4-.5-2.9-1.4M12 6.3v11.4"/>', s),
+  plus: (s = 22, w = 2) => svg('<path d="M12 5v14M5 12h14"/>', s, w),
+  chevR: (s = 18) => svg('<path d="m9 5 7 7-7 7"/>', s, 2, ' class="chev"'),
+  chevL: (s = 20) => svg('<path d="m15 5-7 7 7 7"/>', s, 2),
+  x: (s = 16) => svg('<path d="M6 6l12 12M18 6 6 18"/>', s, 2),
+  del: (s = 24) => svg('<path d="M21 5H9l-6 7 6 7h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1z"/><path d="m12 9 6 6M18 9l-6 6"/>', s),
+  sliders: (s = 22) => svg('<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>', s),
+  bell: (s = 18) => svg('<path d="M6 16v-5a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>', s),
+  check: (s = 14, w = 2.5) => svg('<path d="M5 12.5l4.5 4.5L19 7"/>', s, w),
+  warn: (s = 18) => svg('<path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4M12 17h.01"/>', s),
+  ext: (s = 15) => svg('<path d="M7 17 17 7M9 7h8v8"/>', s, 2),
+  question: (s = 18) => svg('<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.5a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.1-2.4 3.6M12 17h.01"/>', s),
+  Food: (s = 20) => svg('<path d="M7 3v8M4.5 3v5a2.5 2.5 0 0 0 5 0V3M7 11v10M17.5 21V3c-2 0-3.5 2.5-3.5 6s1.5 4 3.5 4"/>', s),
+  Rides: (s = 20) => svg('<path d="M5 17V12l1.8-5h10.4L19 12v5M4 12h16M5 17h14M6 17v2.5M18 17v2.5"/><path d="M8 14.5h.01M16 14.5h.01" stroke-width="2.4"/>', s),
+  Fun: (s = 20) => svg('<path d="M3.5 8V6.5h17V8a2.5 2.5 0 0 0 0 5v4.5h-17V13a2.5 2.5 0 0 0 0-5z"/><path d="M14.5 6.5v11" stroke-dasharray="2 2"/>', s),
+  Supplies: (s = 20) => svg('<path d="M5 8h14l-1.2 12.5H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>', s),
+  Other: (s = 20) => svg('<path d="M6.5 12h.01M12 12h.01M17.5 12h.01" stroke-width="2.6"/>', s),
+  Bills: (s = 20) => svg('<path d="m17 3 3 3-3 3"/><path d="M4 11V9.5A3.5 3.5 0 0 1 7.5 6H20M7 21l-3-3 3-3"/><path d="M20 13v1.5a3.5 3.5 0 0 1-3.5 3.5H4"/>', s),
+  skip: (s = 20) => svg('<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>', s)
+};
+
+/* =========================================================
+   Helpers
+   ========================================================= */
+const $ = sel => document.querySelector(sel);
+const r2 = n => Math.round(n * 100) / 100;
+const fmt = n => Math.abs(r2(n)).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const money = n => (r2(n) < 0 ? '−' : '') + '$' + fmt(n);
+const money0 = n => money(n).replace(/\.00$/, '');
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const parseAmt = s => { const c = String(s == null ? '' : s).replace(/[$,\s]/g, ''); if (!/^\d+(\.\d{0,2})?$/.test(c)) return NaN; return r2(parseFloat(c)); };
+const amtOf = s => parseAmt(s) || 0;
+
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const WDS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const pad = n => String(n).padStart(2, '0');
+const toD = i => { const p = i.split('-').map(Number); return new Date(p[0], p[1] - 1, p[2]); };
+const toIso = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const short = i => { const d = toD(i); return MON[d.getMonth()] + '\u00a0' + d.getDate(); };
+const ym = i => i.slice(0, 7);
+const dim = i => { const d = toD(i); return new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate(); };
+const dom = i => toD(i).getDate();
+const monthName = i => MONTHS[toD(i).getMonth()];
+const addDays = (i, n) => { const d = toD(i); d.setDate(d.getDate() + n); return toIso(d); };
+const diffDays = (a, b) => Math.round((toD(b) - toD(a)) / 864e5);
+const addMonth = i => { const d = toD(i), day = d.getDate(); const n = new Date(d.getFullYear(), d.getMonth() + 1, 1); n.setDate(Math.min(day, new Date(n.getFullYear(), n.getMonth() + 1, 0).getDate())); return toIso(n); };
+const longDate = i => { const d = toD(i); return WDS[d.getDay()] + ', ' + MONTHS[d.getMonth()] + ' ' + d.getDate(); };
+
+/* =========================================================
+   State
+   ========================================================= */
+function mkSub(key, o) {
+  const c = CATALOG[key];
+  return Object.assign({ id: key, key, name: c.name, price: c.price, next: null, status: 'active', action: null, retry: false, remind: true, origPrice: null, endedOn: null }, o || {});
+}
+function fresh(opts) {
+  const s = {
+    v: 2, screen: 'welcome', billId: null, setupDone: false, today: START,
+    planStr: '400', flexStr: '86.40', plan: 400, flexBase: 86.40, flexUpdated: START,
+    tx: [], seq: 0, subs: [], savings: [], actFilter: 'all',
+    done: { setup: 0, afford: 0, log: 0, sw: 0, confirm: 0 },
+    log: null, aff: null, form: null, sheet: null, err: null
   };
+  s.subs = [mkSub('spotify', { next: '2026-10-28' }), mkSub('nyt', { next: '2026-11-02' }), mkSub('icloud', { next: null })];
+  SEED_TX.forEach(r => s.tx.push({ id: 't' + (++s.seq), date: r[0], merchant: r[1], cat: r[2], via: r[3], amt: r[4], kind: r[5] || 'buy', note: r[6] || '', fx: false, subId: r[5] === 'bill' ? 'nyt' : null }));
+  if (opts && opts.home) { s.setupDone = true; s.done.setup = 1; s.screen = 'home'; }
+  return s;
 }
 function load() {
-  try { var s = JSON.parse(localStorage.getItem(KEY)); if (s && s.subs) { s.sheet = null; return s; } } catch (e) {}
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v === 2 && Array.isArray(s.tx)) { s.sheet = null; return s; } } catch (e) {}
   return null;
 }
-function persist() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function persist() { try { localStorage.setItem(KEY, JSON.stringify(Object.assign({}, S, { sheet: null }))); } catch (e) {} }
 
-var S = load() || fresh();
-var toastMsg = '', toastTimer = null;
-var app = document.getElementById('app');
+const params = new URLSearchParams(location.search);
+let S = (params.has('start') || params.has('reset')) ? fresh({ home: params.get('start') === 'home' }) : (load() || fresh());
+if (params.has('start') || params.has('reset')) { try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {} }
 
-// ---------- helpers ----------
-function r2(n) { return Math.round(n * 100) / 100; }
-function money(n) { var v = r2(n), s = '$' + Math.abs(v).toFixed(2); return v < 0 ? '−' + s : s; }
-function trim0(s) { return s.replace('.00', ''); }
-function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-function parseAmt(s) { var n = parseFloat(s); return isNaN(n) ? 0 : r2(n); }
-function showAmt(s) { return '$' + (s && s.length ? s : '0'); }
-function tile(x, lg) { return '<span class="tile' + (lg ? ' lg' : '') + '" style="background:' + x.tile + '">' + x.letter + '</span>'; }
-function setSub(id, patch) { S.subs[id] = Object.assign({}, S.subs[id], patch); }
+/* =========================================================
+   Money model
+   Left for the month = plan − cash spent this month − bills still to charge this month
+   ========================================================= */
+const sub = id => S.subs.find(s => s.id === id);
+const cat = s => CATALOG[s.key] || CATALOG.custom;
+const monthTx = () => S.tx.filter(t => ym(t.date) === ym(S.today) && t.date <= S.today);
+const cashSpent = () => r2(monthTx().filter(t => t.kind !== 'skip' && t.via === 'Cash').reduce((a, t) => a + t.amt, 0));
+const heldList = () => S.subs.filter(s => s.status !== 'ended' && s.next && ym(s.next) === ym(S.today) && (s.next >= S.today || s.status === 'ask')).sort((a, b) => a.next < b.next ? -1 : 1);
+const heldAmt = () => r2(heldList().reduce((a, s) => a + s.price, 0));
+const left = () => r2(S.plan - cashSpent() - heldAmt());
+const daysLeft = () => dim(S.today) - dom(S.today) + 1;
+const perDay = () => Math.max(0, left()) / daysLeft();
+const planPerDay = () => S.plan / dim(S.today);
+const paceDiff = () => r2(cashSpent() - S.plan * dom(S.today) / dim(S.today));
+const flexBal = () => r2(S.flexBase - S.tx.filter(t => t.via === 'Flex' && t.fx && t.kind !== 'skip').reduce((a, t) => a + t.amt, 0));
+const savedMo = () => r2(S.savings.reduce((a, x) => a + x.amt, 0));
+const health = () => left() < 0 ? 'over' : (perDay() < planPerDay() * 0.5 ? 'tight' : 'ok');
+const sortTx = list => list.slice().sort((a, b) => a.date === b.date ? (+b.id.slice(1) - +a.id.slice(1)) : (a.date < b.date ? 1 : -1));
 
-function held() {
-  var t = 0;
-  ORDER.forEach(function (id) {
-    var x = SUBS[id], s = S.subs[id];
-    if (!x.thisMonth) return;
-    if (s.status === 'confirmed' && s.action === 'stop') return;
-    if (s.status === 'confirmed' && s.action === 'switch') { t += x.price - x.save.switch; return; }
-    t += x.price;
+const hasDeal = s => { const p = cat(s).perk; return !!p && (p.type === 'free' || s.price > p.price); };
+function choicesFor(s) {
+  const c = cat(s), out = [{ id: 'keep', label: 'Keep paying', out: money(s.price) + '/mo', tone: '' }];
+  if (c.perk && c.perk.type === 'student' && hasDeal(s)) out.push({ id: 'switch', label: c.perk.label, out: '−' + money(s.price - c.perk.price) + '/mo', tone: 'pos' });
+  out.push({ id: 'stop', label: c.perk && c.perk.type === 'free' ? c.perk.label : 'Cancel it', out: '−' + money(s.price) + '/mo', tone: 'pos' });
+  return out;
+}
+function defaultChoice(s) { const c = cat(s); if (!hasDeal(s)) return 'keep'; return c.perk.type === 'student' ? 'switch' : 'stop'; }
+function validChoice(s) { const ch = S.billChoice; return choicesFor(s).some(o => o.id === ch) ? ch : defaultChoice(s); }
+function perkSaving(s) { const c = cat(s); if (!hasDeal(s)) return 0; return c.perk.type === 'student' ? r2(s.price - c.perk.price) : s.price; }
+const openPerks = () => S.subs.filter(s => hasDeal(s) && (s.status === 'active' || s.status === 'kept'));
+
+/* ---------- mutations ---------- */
+function addTx(t) { const x = Object.assign({ id: 't' + (++S.seq), date: S.today, merchant: '', cat: 'Other', via: 'Cash', amt: 0, kind: 'buy', note: '', fx: t.via === 'Flex' }, t); S.tx.push(x); return x; }
+function removeTx(ids) { const gone = S.tx.filter(t => ids.includes(t.id)); S.tx = S.tx.filter(t => !ids.includes(t.id)); return gone; }
+function postBill(s, amt, date) { addTx({ date, merchant: s.name, cat: 'Bills', via: 'Cash', amt, kind: 'bill', subId: s.id, fx: false }); }
+
+// Move subscriptions forward to S.today: charge what renewed, ask about anything that was supposed to change.
+function processDue() {
+  S.subs.forEach(s => {
+    let guard = 0;
+    while (s.next && s.next < S.today && guard++ < 12) {
+      if (s.status === 'ended' || s.status === 'ask') break;
+      if (s.status === 'pending') { s.status = 'ask'; break; }
+      postBill(s, s.price, s.next);
+      s.next = addMonth(s.next);
+    }
   });
-  return r2(t);
 }
-function savedTotal() {
-  var t = 0;
-  ORDER.forEach(function (id) { var s = S.subs[id]; if (s.status === 'confirmed' && s.action) t += SUBS[id].save[s.action]; });
-  return r2(t);
+function setClock(iso) {
+  if (iso <= S.today) return;
+  S.today = iso; processDue();
+  const asks = S.subs.filter(s => s.status === 'ask');
+  toast('Demo date is now ' + longDate(iso) + (asks.length ? '. ' + asks.length + (asks.length === 1 ? ' bill needs' : ' bills need') + ' a quick answer.' : '.'));
 }
-function nextBill() {
-  for (var i = 0; i < ORDER.length; i++) {
-    var x = SUBS[ORDER[i]], s = S.subs[ORDER[i]];
-    if (x.thisMonth && !(s.status === 'confirmed' && s.action === 'stop')) return x;
+function answerCharge(id, ans) {
+  const s = sub(id), c = cat(s), date = s.next;
+  if (s.action === 'switch' && c.perk && c.perk.price != null) {
+    if (ans === 'saved') {
+      const np = c.perk.price, amt = r2(s.price - np);
+      postBill(s, np, date);
+      S.savings.push({ subId: s.id, name: s.name, key: s.key, amt, date: S.today, label: 'Switched to Student' });
+      s.origPrice = s.price; s.price = np; s.status = 'confirmed'; s.retry = false; s.next = addMonth(date);
+      toast('Saving confirmed: +' + money(amt) + '/mo. ' + money(left()) + ' left for ' + monthName(S.today) + '.');
+    } else {
+      postBill(s, s.price, date); s.status = 'active'; s.retry = true; s.next = addMonth(date);
+      toast('Logged the ' + money(s.price) + ' charge. Let’s try the switch again.');
+    }
+  } else {
+    if (ans === 'saved') {
+      S.savings.push({ subId: s.id, name: s.name, key: s.key, amt: s.price, date: S.today, label: c.perk && c.perk.type === 'free' ? 'Canceled, using GU access' : 'Canceled' });
+      s.status = 'ended'; s.endedOn = date; s.next = null; s.retry = false;
+      toast('Saving confirmed: +' + money(s.price) + '/mo.');
+    } else {
+      postBill(s, s.price, date); s.status = 'active'; s.retry = true; s.next = addMonth(date);
+      toast('Logged the ' + money(s.price) + ' charge. Let’s try canceling again.');
+    }
   }
-  return null;
-}
-function addActivity(e) { S.activity = [e].concat(S.activity || []).slice(0, 30); }
-
-function toast(msg) {
-  toastMsg = msg; clearTimeout(toastTimer);
-  toastTimer = setTimeout(function () { toastMsg = ''; render(); }, 2600);
+  if (S.savings.length) S.done.confirm = 1;
+  processDue();
 }
 
-function affordOutcome() {
-  var amt = parseAmt(S.affAmt), h = held(), nb = nextBill();
-  if (S.affCat === 'Food' && S.flex >= amt) return { kind: 'flex', amt: amt, title: 'Yes, use Flex', l1: 'Cash stays at ' + money(S.left), l2: 'Flex: ' + money(S.flex) + ' → ' + money(S.flex - amt), buy: 'Buy with Flex' };
-  if (S.left - h >= amt) return { kind: 'cash', amt: amt, title: 'Yes, you can', l1: 'You’ll have ' + money(S.left - amt) + ' left', l2: nb ? 'Still covers ' + nb.short + ' on ' + nb.renews : 'No bills due this month', buy: 'Buy' };
-  return { kind: 'warn', amt: amt, title: 'This cuts into bills', l1: 'You’d have ' + money(S.left - amt) + ' left', l2: nb ? nb.short + ' needs ' + money(h) + ' on ' + nb.renews : 'That’s over your plan for October', buy: 'Buy anyway' };
+/* =========================================================
+   Navigation (hash routes + browser back)
+   ========================================================= */
+const TABS = ['home', 'bills', 'flex', 'savings'];
+const DEPTH = { welcome: 0, setup1: 1, setup2: 2, setup3: 3, home: 0, bills: 0, flex: 0, savings: 0, activity: 1, bill: 1, log: 1 };
+let stack = [], histDepth = 0, skipPop = false, navDir = 'fade';
+const route = () => S.screen === 'bill' ? 'bill/' + S.billId : S.screen;
+function applyRoute(r) {
+  const parts = String(r || '').split('/'), sc = parts[0];
+  if (!VIEWS[sc]) return false;
+  const setup = sc === 'welcome' || sc.indexOf('setup') === 0;
+  if (!S.setupDone && !setup) return false;
+  if (S.setupDone && setup) return false;
+  if (sc === 'bill') { if (!sub(parts[1])) return false; if (S.billId !== parts[1]) S.billChoice = defaultChoice(sub(parts[1])); S.billId = parts[1]; }
+  if (sc === 'log' && !S.log) return false;
+  S.screen = sc; return true;
+}
+function hist(mode) { try { history[mode === 'push' ? 'pushState' : 'replaceState']({ hp: 1 }, '', '#/' + route()); if (mode === 'push') histDepth++; } catch (e) {} }
+function go(r, dir) { stack = []; navDir = dir || 'fade'; if (applyRoute(r)) hist('replace'); }
+function push(r) { const from = route(); if (!applyRoute(r)) return; stack.push(from); navDir = 'push'; hist('push'); }
+function back(fallback) {
+  const r = stack.pop() || fallback || 'home';
+  navDir = 'pop';
+  if (!applyRoute(r)) applyRoute('home');
+  if (histDepth > 0) { histDepth--; skipPop = true; try { history.back(); } catch (e) { skipPop = false; } } else hist('replace');
+}
+window.addEventListener('popstate', () => {
+  if (skipPop) { skipPop = false; return; }
+  histDepth = Math.max(0, histDepth - 1);
+  const fromStack = stack.pop(), r = location.hash.replace(/^#\//, '') || fromStack || 'home';
+  S.sheet = null; navDir = 'pop';
+  if (!applyRoute(r)) applyRoute(S.setupDone ? 'home' : 'welcome');
+  render();
+});
+
+/* =========================================================
+   Toast
+   ========================================================= */
+let T = null, tTimer = null, tId = 0, tShown = 0;
+function toast(msg, undo) {
+  T = { msg, undo, id: ++tId };
+  clearTimeout(tTimer);
+  tTimer = setTimeout(() => { T = null; const el = app.querySelector('.toast'); if (el) el.remove(); }, undo ? 5000 : 3000);
 }
 
-// ---------- views ----------
-function prog(n) { var h = '<div class="prog">'; for (var i = 1; i <= 3; i++) h += '<i class="' + (i <= n ? 'on' : '') + '"></i>'; return h + '</div>'; }
+/* =========================================================
+   Shared view pieces
+   ========================================================= */
+function figure(n, cls) {
+  const neg = r2(n) < 0, s = fmt(n), i = s.indexOf('.');
+  return `<span class="fig${cls ? ' ' + cls : ''}" aria-label="${money(n)}">${neg ? '−' : ''}<span class="cur">$</span>${s.slice(0, i)}<span class="cents">${s.slice(i)}</span></span>`;
+}
+function subTile(s, lg) { const c = cat(s); const letter = s.key === 'custom' ? (s.name.trim()[0] || '?').toUpperCase() : c.letter; return `<span class="tile${lg ? ' lg' : ''}" style="background:${c.color}" aria-hidden="true">${esc(letter)}</span>`; }
+function txIcon(t) { if (t.kind === 'skip') return `<span class="ico">${I.skip()}</span>`; return `<span class="ico${t.via === 'Flex' ? ' flex' : ''}">${(I[t.cat] || I.Other)()}</span>`; }
+function dayLabel(i) { if (i === S.today) return 'Today'; if (i === addDays(S.today, -1)) return 'Yesterday'; return WDS[toD(i).getDay()].slice(0, 3) + ', ' + short(i); }
+function txTitle(t) { if (t.kind === 'skip') return 'Skipped ' + (t.merchant || t.cat.toLowerCase()); return t.merchant || (t.cat + ' purchase'); }
+function txRow(t, showDay, hideVia) {
+  const meta = [showDay === false ? '' : dayLabel(t.date), hideVia ? '' : t.kind === 'bill' ? 'Subscription' : (t.kind === 'skip' ? 'Not spent' : (t.via === 'Flex' ? '<span class="fx">Flex</span>' : 'Cash')), t.note ? esc(t.note) : ''].filter(Boolean).join(' · ');
+  return `<button class="row" data-a="txOpen" data-v="${t.id}">${txIcon(t)}<span class="main"><span class="t">${esc(txTitle(t))}</span><span class="s">${meta}</span></span><span class="amt${t.kind === 'skip' ? ' skip' : ''}">${t.kind === 'skip' ? money(t.amt) : '−' + money(t.amt)}</span></button>`;
+}
+function amountView(s) {
+  if (!s) return `<div class="amount" aria-live="polite"><span class="ph">$0</span><i class="caret"></i></div>`;
+  const i = s.indexOf('.'), int = i < 0 ? s : s.slice(0, i), dec = i < 0 ? '' : s.slice(i);
+  return `<div class="amount" aria-live="polite"><span class="cur">$</span>${Number(int || 0).toLocaleString('en-US')}${dec}<i class="caret"></i></div>`;
+}
 function keypad() {
-  var ks = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '0', 'del'];
-  return '<div class="keypad">' + ks.map(function (k) {
-    var label = k === 'del' ? I.del : k;
-    var aria = k === 'del' ? 'Delete' : (k === '.' ? 'Decimal point' : k);
-    return '<button class="key" data-a="key" data-v="' + k + '" aria-label="' + aria + '">' + label + '</button>';
-  }).join('') + '</div>';
+  return '<div class="keypad">' + ['1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '0', 'del'].map(k =>
+    `<button class="key" data-a="key" data-v="${k}" aria-label="${k === 'del' ? 'Delete' : (k === '.' ? 'Decimal point' : k)}">${k === 'del' ? I.del() : k}</button>`).join('') + '</div>';
 }
-function chips(action, current) {
-  return '<div class="chips">' + CATS.map(function (c) {
-    return '<button class="chip' + (c === current ? ' on' : '') + '" aria-pressed="' + (c === current) + '" data-a="' + action + '" data-v="' + c + '">' + c + '</button>';
-  }).join('') + '</div>';
+function chipRow(list, current, action, label) {
+  return `<div class="chips" role="radiogroup" aria-label="${label}">` + list.map(c => `<button class="chip${c === current ? ' on' : ''}" role="radio" aria-checked="${c === current}" data-a="${action}" data-v="${esc(c)}">${esc(c)}</button>`).join('') + '</div>';
 }
-function actRow(a) {
-  var skip = a.kind === 'skip';
-  var label = skip ? 'Skipped · ' + a.cat : a.cat + (a.note ? ' · ' + a.note : '');
-  return '<div class="row"><div class="main"><span class="t" style="font-size:15px;font-weight:600">' + esc(label) + '</span><span class="s">' + (skip ? 'Kept in your pocket' : 'Paid with ' + a.via) + '</span></div>' +
-    '<span class="amt" style="color:' + (skip ? 'var(--mintInk)' : 'var(--ink)') + '">' + (skip ? money(a.amt) : '−' + money(a.amt)) + '</span></div>';
+function segView(list, current, action, label) {
+  return `<div class="seg" role="radiogroup" aria-label="${label}">` + list.map(o => { const v = typeof o === 'string' ? o : o.v, l = typeof o === 'string' ? o : o.l, dis = o.dis ? ' disabled' : ''; return `<button role="radio" aria-checked="${v === current}" class="${v === current ? 'on' : ''}" data-a="${action}" data-v="${v}"${dis}>${l}</button>`; }).join('') + '</div>';
 }
+function ledgerView() {
+  const held = heldList(), mn = monthName(S.today);
+  return `<div class="ledger">
+    <div><span>Monthly plan</span><span>${money(S.plan)}</span></div>
+    <div><span><span class="op">−</span>Spent in ${mn}</span><span>${money(cashSpent())}</span></div>
+    <div><span><span class="op">−</span>Set aside for bills</span><span>${money(heldAmt())}</span></div>
+    ${held.map(s => `<div class="sub"><span>${esc(cat(s).short || s.name)} · ${s.status === 'ask' ? 'waiting on your answer' : short(s.next)}</span><span>${money(s.price)}</span></div>`).join('')}
+    <div class="tot"><span>Left for ${mn}</span><span>${money(left())}</span></div>
+    <div><span><span class="op">÷</span>${daysLeft()} days left, including today</span><span class="b">${money(perDay())}/day</span></div>
+  </div>`;
+}
+function tabsView() {
+  const t = (id, label) => `<button class="tab${S.screen === id ? ' on' : ''}" data-a="tab" data-v="${id}"${S.screen === id ? ' aria-current="page"' : ''}>${I[id](22)}<span>${label}</span></button>`;
+  return `<nav class="tabs" aria-label="Main">${t('home', 'Home')}${t('bills', 'Bills')}<button class="plus" data-a="openLog" aria-label="Log a purchase">${I.plus(22, 2)}</button>${t('flex', 'Flex')}${t('savings', 'Savings')}</nav>`;
+}
+const statusBar = () => `<div class="status" aria-hidden="true"><span class="num">9:41</span><span class="island"></span><span class="bat"><i></i></span></div>`;
 
+/* =========================================================
+   Setup
+   ========================================================= */
+function prog(n) { let h = '<div class="prog" aria-hidden="true">'; for (let i = 1; i <= 3; i++) h += `<i class="${i <= n ? 'on' : ''}"></i>`; return h + '</div>'; }
+function vWelcome() {
+  return `<div class="scr full">
+    <div class="grow" style="max-height:72px"></div>
+    <div class="stack" style="gap:16px">
+      <span class="wordmark" style="font-size:20px;line-height:24px">Hoya Pocket</span>
+      <h1 class="title lg">See what you can actually spend this month.</h1>
+      <p class="lead">Your plan, your Flex and your subscriptions, turned into one number you can check before you buy. No bank login.</p>
+    </div>
+    <div class="group">
+      <div class="row"><span class="ico num" style="font-weight:600">1</span><span class="main"><span class="t">Your monthly plan</span><span class="s">The cash you mean to spend</span></span></div>
+      <div class="row"><span class="ico num" style="font-weight:600">2</span><span class="main"><span class="t">Your Flex balance</span><span class="s">From GU eAccounts</span></span></div>
+      <div class="row"><span class="ico num" style="font-weight:600">3</span><span class="main"><span class="t">What you pay for</span><span class="s">We check each one for GU and student deals</span></span></div>
+    </div>
+    <div class="grow"></div>
+    <div class="stack s8">
+      <button class="btn" data-a="setupNext" data-v="setup1">Get started</button>
+      <p class="cap" style="text-align:center;margin:4px 0 0;text-wrap:balance">Sample numbers for Sexy Sam are filled in. Change anything.</p>
+    </div>
+  </div>`;
+}
 function vSetup1() {
-  return '<div class="scr full">' + prog(1) +
-    '<div style="display:flex;flex-direction:column;gap:6px"><div class="eyebrow">STEP 1 OF 3</div><h1 class="sm">What’s your monthly plan?</h1><p class="lead">The cash you plan to spend each month. Flex is tracked separately.</p></div>' +
-    '<label class="lbl" for="plan">Monthly plan</label><div class="field"><span>$</span><input id="plan" inputmode="decimal" data-in="planStr" value="' + esc(S.planStr) + '"></div>' +
-    '<div class="tip">' + I.bulb + '<span>No bank login. You type in the numbers and Hoya Pocket does the math.</span></div>' +
-    '<div class="grow"></div><button class="btn" data-a="go" data-v="setup2">Next</button></div>';
+  const err = S.err === 'plan';
+  return `<div class="scr full">${prog(1)}
+    <div class="stack s8"><span class="label">Step 1 of 3</span><h1 class="title">How much do you plan to spend each month?</h1><p class="lead">Cash only: food off campus, rides, fun, supplies. Flex comes next.</p></div>
+    <div class="stack s8">
+      <label class="flabel" for="plan">Monthly plan</label>
+      <div class="field${err ? ' err' : ''}"><span class="cur">$</span><input id="plan" inputmode="decimal" autocomplete="off" data-in="planStr" value="${esc(S.planStr)}" ${err ? 'aria-invalid="true" aria-describedby="planErr"' : ''}></div>
+      ${err ? '<div class="errmsg" id="planErr">Enter how much you plan to spend this month.</div>' : ''}
+      <p class="cap" style="margin:4px 0 0">Not sure? Start with what you spent last month. You can change it any time in Settings.</p>
+    </div>
+    <div class="grow"></div>
+    <div class="pair"><button class="btn2" data-a="setupBack" data-v="welcome">Back</button><button class="btn" data-a="setupNext" data-v="setup2">Next</button></div>
+  </div>`;
 }
 function vSetup2() {
-  return '<div class="scr full">' + prog(2) +
-    '<div style="display:flex;flex-direction:column;gap:6px"><div class="eyebrow">STEP 2 OF 3</div><h1 class="sm">What’s your Flex balance?</h1><p class="lead">Find it in GU eAccounts under Flex Dollars.</p></div>' +
-    '<label class="lbl" for="flexin">Flex balance</label><div class="field mint"><span>$</span><input id="flexin" inputmode="decimal" data-in="flexStr" value="' + esc(S.flexStr) + '"></div>' +
-    '<div class="grow"></div><div class="pair"><button class="btn2" data-a="go" data-v="setup1">Back</button><button class="btn" data-a="go" data-v="setup3">Next</button></div></div>';
+  const err = S.err === 'flex';
+  return `<div class="scr full">${prog(2)}
+    <div class="stack s8"><span class="label">Step 2 of 3</span><h1 class="title">What’s your Flex balance?</h1><p class="lead">Open GU eAccounts and look under Flex Dollars. Flex is tracked on its own because it can only buy campus food.</p></div>
+    <div class="stack s8">
+      <label class="flabel" for="flexin">Flex balance</label>
+      <div class="field flexf${err ? ' err' : ''}"><span class="cur">$</span><input id="flexin" inputmode="decimal" autocomplete="off" data-in="flexStr" value="${esc(S.flexStr)}"></div>
+      ${err ? '<div class="errmsg">Enter a dollar amount, or tap “I don’t have Flex”.</div>' : ''}
+      <p class="cap" style="margin:4px 0 0">Meal swipes aren’t money, so they don’t go here.</p>
+    </div>
+    <button class="tbtn muted" data-a="noFlex" style="align-self:flex-start">I don’t have Flex</button>
+    <div class="grow"></div>
+    <div class="pair"><button class="btn2" data-a="setupBack" data-v="setup1">Back</button><button class="btn" data-a="setupNext" data-v="setup3">Next</button></div>
+  </div>`;
+}
+function subRowsEditable() {
+  return S.subs.filter(s => s.status !== 'ended').map(s => `<button class="row" data-a="editSub" data-v="${s.id}">${subTile(s)}<span class="main"><span class="t">${esc(s.name)}</span><span class="s">${money(s.price)}/mo${s.next ? ' · renews ' + short(s.next) : ''}</span></span>${s.next ? '' : '<span class="tag cau">Date needed</span>'}${I.chevR()}</button>`).join('');
 }
 function vSetup3() {
-  var rows = ORDER.map(function (id) { var x = SUBS[id]; return '<div class="row">' + tile(x) + '<div class="main"><span class="t">' + x.short + '</span><span class="s">Renews ' + x.renews + '</span></div><span class="t">' + money(x.price) + '</span></div>'; }).join('');
-  return '<div class="scr full">' + prog(3) +
-    '<div style="display:flex;flex-direction:column;gap:6px"><div class="eyebrow">STEP 3 OF 3</div><h1 class="sm">What do you pay for?</h1></div>' +
-    '<div>' + rows + '<button class="row" data-a="addAnother"><span class="tile addtile">' + I.plus(18, 2.2) + '</span><span class="t" style="color:var(--muted);font-weight:600">Add another</span></button></div>' +
-    '<div class="tip">' + I.bulb + '<span>Not sure of a date? Open <b>Settings › your name › Subscriptions</b> on your iPhone.</span></div>' +
-    '<div class="save-card"><div class="h">2 ways to save found</div><div class="l">' + I.check('#0B7A55') + '<span>NYT is <b>free</b> with Georgetown</span></div><div class="l">' + I.check('#0B7A55') + '<span>Spotify has a <b>student plan</b></span></div></div>' +
-    '<div class="grow"></div><div class="pair w2"><button class="btn2" data-a="go" data-v="setup2">Back</button><button class="btn" data-a="finish">Finish setup</button></div></div>';
-}
-function vHome() {
-  var pct = S.plan > 0 ? Math.max(0, Math.min(100, S.left / S.plan * 100)) : 0;
-  var perDay = Math.max(0, Math.floor(S.left / DAYS_LEFT));
-  var alertId = null; ORDER.forEach(function (id) { if (!alertId && S.subs[id].status === 'active') alertId = id; });
-  var ax = alertId && SUBS[alertId];
-  var act = S.activity || [];
-  return '<div class="scr">' +
-    '<div class="topbar"><div><div class="eyebrow">TUESDAY, OCT 20</div><h1 style="margin-top:2px">Hi, Sexy Sam</h1></div><button class="link" data-a="reset">Reset demo</button></div>' +
-    '<div class="hero"><div class="k">Money left for October</div><div class="v">' + money(S.left) + '</div><div class="bar"><i style="width:' + pct.toFixed(1) + '%"></i></div><div class="f"><span>of ' + trim0(money(S.plan)) + ' plan</span><span>≈ $' + perDay + '/day · ' + DAYS_LEFT + ' days</span></div></div>' +
-    '<div class="duo"><button class="mini" data-a="go" data-v="bills"><span class="k">Held for bills</span><span class="v">' + money(held()) + '</span></button><button class="mini mint" data-a="go" data-v="flex"><span class="k">Flex dollars</span><span class="v">' + money(S.flex) + '</span></button></div>' +
-    (ax ? '<button class="alert" data-a="openBill" data-v="' + alertId + '" data-b="home">' + I.bell + '<span class="main"><span class="t">' + ax.short + ' renews ' + ax.renews + ' · ' + money(ax.price) + '</span><span class="s">' + ax.alertSub + '</span></span>' + I.chevR('#7A4C00') + '</button>' : '') +
-    '<button class="btn big" data-a="openAfford">Can I afford this?</button>' +
-    (act.length ? '<div style="margin-top:6px"><div class="eyebrow" style="padding-bottom:4px">RECENT</div>' + act.slice(0, 3).map(actRow).join('') + '</div>' : '') +
-    '</div>';
-}
-function statusTag(id) {
-  var s = S.subs[id];
-  if (s.status === 'confirmed') return '<span class="tag g">SAVED</span>';
-  if (s.status === 'pending') return '<span class="tag n">CHECKING</span>';
-  if (s.status === 'kept') return '<span class="tag n">KEPT</span>';
-  return '<span class="tag g">' + SUBS[id].perkTag + '</span>';
-}
-function vBills() {
-  var rows = ORDER.map(function (id) {
-    var x = SUBS[id], s = S.subs[id];
-    var price = (s.status === 'confirmed' && s.action === 'switch') ? x.price - x.save.switch : x.price;
-    var meta = (s.status === 'confirmed' && s.action === 'stop') ? 'No more charges' : money(price) + '/mo · renews ' + x.renews;
-    return '<button class="row" style="padding:14px 0" data-a="openBill" data-v="' + id + '" data-b="bills">' + tile(x) + '<span class="main"><span class="t">' + x.name + '</span><span class="s">' + meta + '</span></span>' + statusTag(id) + I.chevR('#5B6675') + '</button>';
-  }).join('');
-  return '<div class="scr"><h1>Bills</h1>' +
-    '<div class="card" style="display:flex;justify-content:space-between;align-items:center;padding:16px"><div><div style="font-size:13px;font-weight:600;color:var(--muted)">Held for bills this month</div><div style="font-size:24px;font-weight:800;color:var(--ink)">' + money(held()) + '</div></div><div style="font-size:13px;color:var(--muted);text-align:right;max-width:150px;line-height:1.4">Kept out of your money left until they charge</div></div>' +
-    '<div>' + rows + '</div></div>';
-}
-function vBill() {
-  var id = S.billId, x = SUBS[id], s = S.subs[id], ch = S.billChoice;
-  var decide = s.status === 'active' || s.status === 'kept';
-  var steps = (ch !== 'keep' && x.steps[ch]) ? x.steps[ch] : [];
-  var backLabel = S.billBackTo === 'home' ? 'Home' : (S.billBackTo === 'savings' ? 'Savings' : 'Bills');
-  var h = '<div class="scr full" style="padding-top:48px;gap:14px">' +
-    '<button class="back" data-a="go" data-v="' + S.billBackTo + '">' + I.chevL + '<span>' + backLabel + '</span></button>' +
-    '<div style="display:flex;align-items:center;gap:14px">' + tile(x, true) + '<div><div style="font-size:22px;font-weight:800;letter-spacing:-.3px">' + x.name + '</div><div style="font-size:14px;color:var(--muted)">' + money(x.price) + '/mo · renews ' + x.renews + '</div></div></div>' +
-    '<div class="tags"><span class="tag g">' + x.perkTag + '</span><span class="tag a">RENEWS IN ' + x.days + ' DAYS</span></div>';
-  if (s.retry && decide) h += '<div class="card red"><b>The charge still went through.</b> Check the steps below and try again. We’ll ask once more after the next due date.</div>';
-  h += '<div class="card mint"><b>' + x.perkBold + '</b> ' + x.perkText + '</div>' +
-    '<div class="card amber">' + I.warn + '<span>' + x.ruleText + '</span></div>';
-  if (decide) {
-    h += '<div class="seg dark" role="radiogroup" aria-label="Decision">' + x.choices.map(function (c) {
-      return '<button role="radio" aria-checked="' + (c === ch) + '" class="' + (c === ch ? 'on' : '') + '" data-a="choice" data-v="' + c + '">' + CHOICE_LABEL[c] + '</button>';
-    }).join('') + '</div>';
-    if (steps.length) h += '<div class="steps">' + steps.map(function (t, i) { return '<div class="step"><b>' + (i + 1) + '</b><span>' + t + '</span></div>'; }).join('') + '</div>';
-    h += '<div class="note">' + (ch === 'keep' ? 'You’ll keep paying ' + money(x.price) + '/mo. We’ll remind you again before the next charge.' : 'Saves ' + money(x.save[ch]) + '/mo once the ' + x.renews + ' charge doesn’t happen.') + '</div>';
-  }
-  if (s.status === 'pending') h += '<div class="card">Marked done. On ' + x.renews + ' we’ll ask whether the ' + money(x.price) + ' charge happened.</div>';
-  if (s.status === 'confirmed' && s.action) h += '<div class="card ok">Confirmed: you’re saving ' + money(x.save[s.action]) + '/mo.</div>';
-  var cta = decide ? (ch === 'keep' ? 'Keep it' : 'I did it') : (s.status === 'pending' ? 'Go to Savings' : 'Back to Home');
-  h += '<div class="grow"></div><button class="btn" data-a="billCta">' + cta + '</button></div>';
-  return h;
-}
-function vFlex() {
-  var fl = (S.activity || []).filter(function (a) { return a.kind === 'buy' && a.via === 'Flex'; });
-  return '<div class="scr"><h1>Flex</h1>' +
-    '<div class="bigcard"><div class="k" style="font-weight:600">Flex dollars</div><div class="v">' + money(S.flex) + '</div><div style="font-size:14px;color:var(--mintText);line-height:1.45;margin-top:6px">Flex is already paid for. Spend it on food first and your cash lasts longer.</div></div>' +
-    '<div class="fine">Balance entered from GU eAccounts. Each Flex purchase you log is subtracted here.</div>' +
-    '<div class="eyebrow">FLEX PURCHASES</div>' +
-    (fl.length ? '<div style="margin-top:-10px">' + fl.map(actRow).join('') + '</div>' : '<div class="card" style="font-size:14px;color:var(--muted);margin-top:-6px">Nothing yet. Tap <b>+</b> and choose Flex, or ask “Can I afford this?” for a food purchase.</div>') +
-    '</div>';
-}
-function vSavings() {
-  var saved = savedTotal(), pend = '', conf = '', nConf = 0, nPend = 0;
-  ORDER.forEach(function (id) {
-    var x = SUBS[id], s = S.subs[id];
-    if (s.status === 'pending') { nPend++; pend += '<div class="q"><div class="t">Did ' + x.short + ' charge ' + money(x.price) + ' on ' + x.renews + '?</div><div class="pair"><button data-a="charged" data-v="' + id + '" data-b="yes">Yes</button><button data-a="charged" data-v="' + id + '" data-b="no">No</button></div></div>'; }
-    if (s.status === 'confirmed' && s.action) { nConf++; conf += '<div class="row">' + tile(x) + '<div class="main"><span class="t">' + x.short + '</span><span class="s">' + x.doneLabel[s.action] + '</span></div><span style="font-size:15px;font-weight:800;color:var(--mintInk)">+' + trim0(money(x.save[s.action])) + '/mo</span></div>'; }
-  });
-  var open = ORDER.filter(function (id) { return S.subs[id].status === 'active' || S.subs[id].status === 'kept'; }).length;
-  return '<div class="scr"><h1>Savings</h1>' +
-    '<div class="bigcard c"><div class="k">You’ve saved</div><div class="v">' + money(saved) + '<small>/mo</small></div><div style="font-size:14px;color:var(--mintText)">≈ ' + trim0(money(saved * 12)) + ' a year</div></div>' +
-    pend +
-    (nConf ? '<div><div class="eyebrow" style="padding-bottom:4px">CONFIRMED</div>' + conf + '</div>' : '') +
-    (!nPend && !nConf ? '<button class="q" style="flex-direction:row;align-items:center" data-a="go" data-v="bills"><span style="flex:1;display:flex;flex-direction:column;gap:4px"><span style="font-size:16px;font-weight:700">' + open + (open === 1 ? ' way' : ' ways') + ' to save waiting</span><span style="font-size:14px;color:var(--muted);line-height:1.4">Open a bill and choose Switch or Stop. Your saving shows up here once the charge doesn’t happen.</span></span>' + I.chevR('#5B6675') + '</button>' : '') +
-    '<div class="fine">A saving counts only when an expected charge doesn’t happen.</div>' +
-    '<button class="btn2" style="height:52px" data-a="csv">Export CSV</button></div>';
-}
-function vLog() {
-  var amt = parseAmt(S.logAmt);
-  var label = amt <= 0 ? 'Save' : (S.logVia === 'Flex' ? 'Save · ' + money(S.flex - amt) + ' Flex left' : 'Save · ' + money(S.left - amt) + ' left');
-  return '<div class="scr full" style="padding-top:44px;gap:14px">' +
-    '<div class="hdr"><button data-a="cancelLog">Cancel</button><div>Log purchase</div><span></span></div>' +
-    '<div class="amtview" aria-live="polite">' + showAmt(S.logAmt) + '</div>' + chips('logCat', S.logCat) +
-    '<div class="eyebrow">PAID WITH</div>' +
-    '<div class="seg" role="radiogroup" aria-label="Paid with" style="margin-top:-8px">' + ['Cash', 'Flex'].map(function (v) { return '<button role="radio" aria-checked="' + (S.logVia === v) + '" class="' + (S.logVia === v ? 'on' : '') + '" data-a="via" data-v="' + v + '">' + v + '</button>'; }).join('') + '</div>' +
-    '<label class="sr" for="note">Note</label><input id="note" class="notein" data-in="logNote" placeholder="Add a note (optional)" value="' + esc(S.logNote) + '">' +
-    keypad() + '<div class="grow"></div><button class="btn" data-a="saveLog"' + (amt <= 0 ? ' disabled' : '') + '>' + label + '</button></div>';
-}
-function vTabs() {
-  var sc = S.screen;
-  function t(id, icon, label) { return '<button class="tab' + (sc === id ? ' on' : '') + '" data-a="go" data-v="' + id + '"' + (sc === id ? ' aria-current="page"' : '') + '>' + icon + '<span>' + label + '</span></button>'; }
-  return '<nav class="tabs" aria-label="Main">' + t('home', I.home, 'Home') + t('bills', I.bills, 'Bills') +
-    '<button class="fab" data-a="openLog" aria-label="Log a purchase">' + I.plus(26, 2.4) + '</button>' +
-    t('flex', I.flex, 'Flex') + t('savings', I.savings, 'Savings') + '</nav>';
-}
-function vSheet() {
-  var out = S.affStage === 'result' ? affordOutcome() : null;
-  var h = '<div class="dim" data-a="dimClose"><div class="sheet" role="dialog" aria-modal="true" aria-label="Can I afford this?">' +
-    '<div class="top"><span></span><span class="grab"></span><button class="x" data-a="closeSheet" aria-label="Close">' + I.x + '</button></div>' +
-    '<div class="ttl">Can I afford this?</div>' +
-    '<div class="amtview" aria-live="polite">' + (out ? money(out.amt) : showAmt(S.affAmt)) + '</div>' + chips('affCat', S.affCat);
-  if (!out) {
-    h += keypad() + '<button class="btn" data-a="check"' + (parseAmt(S.affAmt) <= 0 ? ' disabled' : '') + '>Check</button>';
-  } else {
-    var w = out.kind === 'warn';
-    h += '<div class="res' + (w ? ' warn' : '') + '"><div class="ic">' + (w ? I.bang : I.check('currentColor', 3, 28)) + '</div><div class="t">' + out.title + '</div><div>' + out.l1 + '</div><div class="l2">' + out.l2 + '</div></div>' +
-      '<div class="pair wide"><button class="btn2" data-a="skip">Skip</button><button class="btn" data-a="buy">' + out.buy + '</button></div>' +
-      '<button class="undl" data-a="editAfford">Change amount</button>';
-  }
-  return h + '</div></div>';
+  const perks = openPerks().filter(s => s.next), total = r2(perks.reduce((a, s) => a + perkSaving(s), 0));
+  return `<div class="scr full">${prog(3)}
+    <div class="stack s8"><span class="label">Step 3 of 3</span><h1 class="title">What do you pay for every month?</h1><p class="lead">Not sure of a date? On iPhone: Settings › your name › Subscriptions.</p></div>
+    <div class="group tiled">${subRowsEditable()}<button class="row" data-a="openCatalog"><span class="ico add">${I.plus(18, 2)}</span><span class="main"><span class="t" style="color:var(--accent);font-weight:600">Add a subscription</span></span></button></div>
+    ${perks.length ? `<div class="stack s8"><span class="label">${perks.length} could cost less · up to ${money(total)}/mo</span>
+      <div class="group tiled">${perks.map(s => `<div class="row">${subTile(s)}<span class="main"><span class="t">${esc(s.name)}</span><span class="s">${esc(cat(s).perk.type === 'free' ? 'Free through GU Library' : cat(s).perk.tag + ' is ' + money(cat(s).perk.price) + '/mo')}</span></span><span class="tag pos">−${money(perkSaving(s))}</span></div>`).join('')}</div></div>` : ''}
+    <div class="grow"></div>
+    <div class="pair w2"><button class="btn2" data-a="setupBack" data-v="setup2">Back</button><button class="btn" data-a="finish">Finish setup</button></div>
+  </div>`;
 }
 
-var VIEWS = { setup1: vSetup1, setup2: vSetup2, setup3: vSetup3, home: vHome, bills: vBills, bill: vBill, flex: vFlex, savings: vSavings, log: vLog };
-var lastScreen = null;
+/* =========================================================
+   Home
+   ========================================================= */
+function heroView() {
+  const spent = cashSpent(), held = heldAmt(), L = left(), plan = S.plan || 1, mn = monthName(S.today);
+  const wSpent = Math.min(100, spent / plan * 100), wHeld = Math.max(0, Math.min(100 - wSpent, held / plan * 100));
+  const tickAt = dom(S.today) / dim(S.today) * 100, pd = paceDiff(), h = health();
+  const tag = h === 'over' ? `<span class="tag neg">Over plan</span>` : (pd > 0.5 ? `<span class="tag cau">${money(pd)} over pace</span>` : `<span class="tag pos">On pace</span>`);
+  const verdict = L < 0 ? `<span>You’re <span class="neg">${money(-L)}</span> over for ${mn}</span>` : `<span><span class="b">${money(perDay())} a day</span> for ${daysLeft()} days</span>`;
+  return `<button class="hero" data-a="openWhy" aria-label="Left for ${mn}: ${money(L)}. Tap to see how it’s worked out.">
+    <span class="hrow cap"><span>Left for ${mn}</span><span class="num">Day ${dom(S.today)} of ${dim(S.today)}</span></span>
+    ${figure(L, L < 0 ? 'neg' : '')}
+    <span class="strip" aria-hidden="true"><i class="part ${spent > plan ? 'over' : 'spent'}" data-w="hero-spent" style="width:${wSpent.toFixed(2)}%"></i><i class="part held" data-w="hero-held" style="width:${wHeld.toFixed(2)}%"></i><span class="tick" style="left:${tickAt.toFixed(2)}%"><span>Today</span></span></span>
+    <span class="legend" aria-hidden="true"><span><i class="sw spent"></i>Spent ${money0(spent)}</span><span><i class="sw held"></i>Bills ${money0(held)}</span><span><i class="sw free"></i>Free ${money0(Math.max(0, L))}</span></span>
+    <span class="verdict-line">${verdict}${tag}</span>
+  </button>`;
+}
+function homeNotice() {
+  const ask = S.subs.find(s => s.status === 'ask');
+  if (ask) return `<div class="group"><button class="row" data-a="tab" data-v="savings"><span class="bubble">${I.question()}</span><span class="main"><span class="t">Did ${esc(cat(ask).short || ask.name)} charge ${money(ask.price)}?</span><span class="s">Answer so the saving counts</span></span>${I.chevR()}</button></div>`;
+  const cand = openPerks().filter(s => s.status === 'active' && s.next && diffDays(S.today, s.next) <= 30 && s.next >= S.today).sort((a, b) => a.next < b.next ? -1 : 1)[0];
+  if (cand) { const d = diffDays(S.today, cand.next), c = cat(cand); return `<div class="group"><button class="row" data-a="openBill" data-v="${cand.id}"><span class="bubble">${I.bell()}</span><span class="main"><span class="t">${esc(c.short || cand.name)} renews ${short(cand.next)} · ${money(cand.price)}</span><span class="s">${c.perk.type === 'free' ? 'It’s free with Georgetown' : c.perk.tag + ' is ' + money(c.perk.price)}</span></span><span class="num cau" style="font-size:13px;font-weight:600">${d === 0 ? 'Today' : d + (d === 1 ? ' day' : ' days')}</span></button></div>`; }
+  const nodate = S.subs.find(s => !s.next && s.status !== 'ended');
+  if (nodate) return `<div class="group"><button class="row" data-a="editSub" data-v="${nodate.id}"><span class="bubble">${I.question()}</span><span class="main"><span class="t">When does ${esc(nodate.name)} renew?</span><span class="s">Add the date so we can set the money aside</span></span>${I.chevR()}</button></div>`;
+  return '';
+}
+function chartView() {
+  const n = dim(S.today), today = dom(S.today), daily = new Array(n).fill(0);
+  monthTx().forEach(t => { if (t.via === 'Cash' && t.kind !== 'skip') daily[dom(t.date) - 1] += t.amt; });
+  const pace = planPerDay(), mx = Math.max(10, pace * 1.6, ...daily), yMax = Math.ceil(mx / 10) * 10;
+  const W = 350, top = 14, base = 104, H = base - top, w = W / n, y = v => base - v / yMax * H;
+  let bars = '', over = 0;
+  for (let i = 0; i < n; i++) {
+    const x = (i * w + (w - 7) / 2).toFixed(2);
+    if (i < today) {
+      const v = r2(daily[i]); if (v > pace) over++;
+      if (v > 0) { const h = Math.max(2, base - y(v)); bars += `<rect x="${x}" y="${(base - h).toFixed(2)}" width="7" height="${h.toFixed(2)}" rx="1.5" class="${v > pace ? 'ov' : 'ok'}${i === today - 1 ? ' today' : ''}"/>`; }
+      else if (i === today - 1) bars += `<rect x="${x}" y="${base - 2}" width="7" height="2" rx="1" class="stub today"/>`;
+    } else bars += `<rect x="${x}" y="${base - 2}" width="7" height="2" rx="1" class="stub"/>`;
+  }
+  const py = y(pace).toFixed(2);
+  let marks = [1, 10, 20, n].filter(d => Math.abs(d - today) > 3);
+  marks.push(today); marks = marks.sort((a, b) => a - b);
+  const labels = marks.map(d => `<text x="${((d - 1) * w + w / 2).toFixed(2)}" y="122" text-anchor="middle"${d === today ? ' class="now"' : ''}>${d === today ? 'Today' : d}</text>`).join('');
+  const mn = monthName(S.today);
+  return `<div class="card stack s8">
+    <div class="hrow"><span class="label">Cash spent by day</span><span class="cap">${over} of ${today} days over plan</span></div>
+    <svg class="chart" viewBox="0 0 350 128" role="img" aria-label="Cash spent per day in ${mn}. ${over} of ${today} days were over the ${money(pace)} daily plan.">
+      <line x1="0" y1="${base}" x2="${W}" y2="${base}" class="base"/>
+      ${bars}
+      <line x1="0" y1="${py}" x2="${W}" y2="${py}" class="pace"/>
+      <text x="${W}" y="${(py - 5).toFixed(2)}" text-anchor="end">${money(pace)}/day plan</text>
+      ${labels}
+    </svg>
+  </div>`;
+}
+function vHome() {
+  const recent = sortTx(S.tx.filter(t => t.date <= S.today)).slice(0, 3);
+  return `<div class="scr">
+    <div class="hrow" style="align-items:flex-start"><div><div class="cap">${longDate(S.today)}</div><h1 class="title" style="margin-top:2px">Hi, Sexy Sam</h1></div><button class="iconbtn" data-a="openSettings" aria-label="Settings">${I.sliders()}</button></div>
+    <div class="stack">
+      ${heroView()}
+      <div class="group duo">
+        <button data-a="tab" data-v="savings"><span class="k">Saved per month</span><span class="v${savedMo() > 0 ? ' pos' : ''}">${money(savedMo())}</span></button>
+        <button data-a="tab" data-v="flex"><span class="k"><i class="sw flex"></i>Flex</span><span class="v fx">${money(flexBal())}</span></button>
+      </div>
+      ${homeNotice()}
+    </div>
+    <button class="btn" data-a="openAfford">Can I afford this?</button>
+    ${chartView()}
+    <div class="stack s8">
+      <div class="hrow"><span class="label">Recent</span><button class="tbtn sm" data-a="push" data-v="activity">See all</button></div>
+      ${recent.length ? `<div class="group tiled">${recent.map(t => txRow(t)).join('')}</div>` : `<div class="empty">Nothing logged yet.<button class="tbtn sm" data-a="openLog">Log a purchase</button></div>`}
+    </div>
+  </div>`;
+}
+
+/* =========================================================
+   Activity
+   ========================================================= */
+function vActivity() {
+  const mn = monthName(S.today), cash = monthTx().filter(t => t.via === 'Cash' && t.kind !== 'skip');
+  const total = r2(cash.reduce((a, t) => a + t.amt, 0));
+  const by = {}; cash.forEach(t => { by[t.cat] = r2((by[t.cat] || 0) + t.amt); });
+  const rows = Object.keys(by).sort((a, b) => by[b] - by[a]), mx = rows.length ? by[rows[0]] : 1;
+  let insight = '';
+  if (rows.length && total > 0) {
+    const topc = rows[0], pct = Math.round(by[topc] / total * 100);
+    insight = topc === 'Food' && flexBal() > 0
+      ? `Food is ${pct}% of your cash spending. You still have <span class="fx b">${money(flexBal())}</span> in Flex for campus meals.`
+      : `${esc(topc)} is your biggest category this month at ${pct}%.`;
+  }
+  const f = S.actFilter;
+  const list = sortTx(S.tx.filter(t => t.date <= S.today && ym(t.date) === ym(S.today) && (f === 'all' || (f === 'Flex' ? t.via === 'Flex' : (t.via === 'Cash' || t.kind === 'skip')))));
+  const groups = []; list.forEach(t => { const g = groups[groups.length - 1]; if (g && g.date === t.date) g.items.push(t); else groups.push({ date: t.date, items: [t] }); });
+  return `<div class="scr">
+    <button class="back" data-a="back">${I.chevL()}<span>Home</span></button>
+    <h1 class="title">${mn} spending</h1>
+    <div class="card stack" style="gap:14px">
+      <div class="hrow"><span class="label">Cash by category</span><span class="cap num">${money(total)} of ${money(S.plan)}</span></div>
+      ${rows.length ? `<div class="cats">${rows.map(c => `<div class="catrow"><span>${esc(c)}</span><span class="bt"><i class="${c === 'Bills' ? 'bills' : ''}" data-w="cat-${c}" style="width:${(by[c] / mx * 100).toFixed(1)}%"></i></span><span class="a">${money(by[c])}</span></div>`).join('')}</div>` : '<span class="cap">No cash spending yet this month.</span>'}
+      ${insight ? `<p class="cap" style="margin:0;color:var(--ink-2)">${insight}</p>` : ''}
+    </div>
+    ${segView([{ v: 'all', l: 'All' }, { v: 'Cash', l: 'Cash' }, { v: 'Flex', l: 'Flex' }], f, 'actFilter', 'Filter')}
+    ${groups.length ? groups.map(g => `<div class="stack s8"><span class="label">${dayLabel(g.date)}</span><div class="group tiled">${g.items.map(t => txRow(t, false)).join('')}</div></div>`).join('') : `<div class="empty">Nothing here yet.<button class="tbtn sm" data-a="openLog">Log a purchase</button></div>`}
+  </div>`;
+}
+
+/* =========================================================
+   Bills
+   ========================================================= */
+function billMeta(s) {
+  if (s.status === 'ended') return 'Canceled ' + short(s.endedOn) + ' · no more charges';
+  if (!s.next) return money(s.price) + '/mo';
+  if (s.status === 'ask') return money(s.price) + '/mo · was due ' + short(s.next);
+  return money(s.price) + '/mo · ' + short(s.next);
+}
+function billTag(s) {
+  const c = cat(s), sv = S.savings.find(x => x.subId === s.id);
+  if (s.status === 'ended' || s.status === 'confirmed') return sv ? `<span class="tag pos">Saving ${money0(sv.amt)}/mo</span>` : '';
+  if (s.status === 'pending') return `<span class="tag navy">${s.action === 'switch' ? 'Switching' : 'Canceling'}</span>`;
+  if (s.status === 'ask') return `<span class="tag cau">Did it charge?</span>`;
+  if (!s.next) return `<span class="tag cau">Date needed</span>`;
+  if (s.retry) return `<span class="tag neg">Try again</span>`;
+  if (hasDeal(s)) return `<span class="tag ${s.status === 'kept' ? 'neu' : 'pos'}">${c.perk.tag}</span>`;
+  return '';
+}
+function billRow(s) { return `<button class="row" data-a="openBill" data-v="${s.id}">${subTile(s)}<span class="main"><span class="t">${esc(s.name)}</span><span class="s">${billMeta(s)}</span></span>${billTag(s)}${I.chevR()}</button>`; }
+function vBills() {
+  const live = S.subs.filter(s => s.status !== 'ended');
+  const groups = [
+    ['Could cost less', live.filter(s => hasDeal(s) && (s.status === 'active' || s.status === 'kept') && s.next)],
+    ['In progress', live.filter(s => s.status === 'pending' || s.status === 'ask')],
+    ['Needs a date', live.filter(s => !s.next && s.status !== 'pending' && s.status !== 'ask')],
+    ['Paying', live.filter(s => s.next && (s.status === 'confirmed' || ((s.status === 'active' || s.status === 'kept') && !hasDeal(s))))],
+    ['Canceled', S.subs.filter(s => s.status === 'ended')]
+  ].filter(g => g[1].length);
+  const held = heldList(), mo = r2(live.reduce((a, s) => a + s.price, 0));
+  return `<div class="scr">
+    <h1 class="title">Bills</h1>
+    <div class="card">
+      <div class="hrow" style="align-items:flex-end"><div><div class="cap">Set aside for ${monthName(S.today)}</div><div class="fig md">${money(heldAmt())}</div></div><div class="cap" style="text-align:right">${held.length ? held.length + (held.length === 1 ? ' bill' : ' bills') + ' still to charge' : 'Nothing left to charge'}<br><span class="num">${money(mo)}/mo in total</span></div></div>
+      <p class="cap" style="margin:12px 0 0">Already subtracted from what’s left for ${monthName(S.today)}.</p>
+    </div>
+    ${groups.map(g => `<div class="stack s8"><span class="label">${g[0]}</span><div class="group tiled">${g[1].map(billRow).join('')}</div></div>`).join('')}
+    ${live.length ? '' : '<div class="empty">No subscriptions yet.</div>'}
+    <button class="btn2" data-a="openCatalog">${I.plus(18, 2)}<span style="margin-left:6px">Add a bill</span></button>
+  </div>`;
+}
+function vBill() {
+  const s = sub(S.billId); if (!s) return vBills();
+  const c = cat(s), ch = validChoice(s), decide = s.status === 'active' || s.status === 'kept';
+  const backLabel = { home: 'Home', bills: 'Bills', savings: 'Savings' }[(stack[stack.length - 1] || 'bills').split('/')[0]] || 'Back';
+  const fill = t => t.replace(/\{date\}/g, s.next ? short(s.next) : 'it renews');
+  const d = s.next ? diffDays(S.today, s.next) : null;
+  const tags = [];
+  if (s.next && s.status !== 'ask' && s.status !== 'ended') tags.push(`<span class="tag ${d <= 7 ? 'cau' : 'neu'}">${d === 0 ? 'Renews today' : d === 1 ? 'Renews tomorrow' : 'Renews in ' + d + ' days'}</span>`);
+  if (!s.next && s.status !== 'ended') tags.push('<span class="tag cau">Date needed</span>');
+  const sv = S.savings.find(x => x.subId === s.id);
+  let h = `<div class="scr full" style="gap:20px">
+    <div class="hrow"><button class="back" data-a="back">${I.chevL()}<span>${backLabel}</span></button>${!['ended', 'pending', 'ask'].includes(s.status) ? '<button class="tbtn" data-a="editSub" data-v="' + s.id + '" style="margin:-8px 0 -12px">Edit</button>' : ''}</div>
+    <div style="display:flex;align-items:center;gap:14px">${subTile(s, true)}<div style="min-width:0"><h1 class="title" style="font-size:26px;line-height:32px">${esc(s.name)}</h1><div class="cap">${s.status === 'ended' ? billMeta(s) : money(s.price) + '/mo' + (heldList().includes(s) ? ' · set aside this month' : '')}</div></div></div>
+    ${tags.length ? `<div class="tags">${tags.join('')}</div>` : ''}`;
+  if (s.retry && decide) h += `<div class="callout neg"><b>The charge still went through.</b> Check the steps below and try again. We’ll ask once more after ${s.next ? short(s.next) : 'the next renewal'}.</div>`;
+  else if (hasDeal(s) && decide) h += `<div class="callout pos"><b>${c.perk.bold}</b> ${c.perk.text}</div>`;
+
+  if (decide) {
+    if (!s.next) {
+      h += `<div class="empty">Add the renewal date so we can set the money aside and remind you in time.<button class="tbtn sm" data-a="editSub" data-v="${s.id}">Add date</button></div>`;
+    } else {
+      const opts = choicesFor(s);
+      h += `<div class="stack s8"><span class="label">What do you want to do?</span><div class="group" role="radiogroup" aria-label="Decision">${opts.map(o => `<button class="row opt${o.id === ch ? ' on' : ''}" role="radio" aria-checked="${o.id === ch}" data-a="choice" data-v="${o.id}"><span class="radio"></span><span class="main"><span class="t">${esc(o.label)}</span></span><span class="amt ${o.tone}">${o.out}</span></button>`).join('')}</div></div>`;
+      const steps = ch === 'keep' ? [] : (hasDeal(s) && (ch === 'switch' || c.perk.type === 'free') ? c.perk.steps : ['Cancel in your account settings before {date}', 'Screenshot the confirmation, just in case']);
+      const perkPath = hasDeal(s) && (ch === 'switch' || (ch === 'stop' && c.perk.type === 'free'));
+      if (perkPath) h += `<div class="note"><span class="cau">${I.warn()}</span><span>${esc(fill(c.perk.rule))}</span></div>`;
+      if (steps.length) h += `<ol class="steps">${steps.map((t, i) => `<li><span class="n">${i + 1}</span><span>${esc(fill(t))}</span></li>`).join('')}</ol>`;
+      if (perkPath && c.perk.url) h += `<a class="tbtn" href="${c.perk.url}" target="_blank" rel="noopener" style="margin-top:-12px">Open ${esc(c.perk.urlLabel)} ${I.ext()}</a>`;
+      h += `<div class="group"><div class="row"><span class="main"><span class="t">Remind me 3 days before</span><span class="s">${short(addDays(s.next, -3))}, before the ${money(s.price)} charge</span></span><button class="switch${s.remind ? ' on' : ''}" role="switch" aria-checked="${!!s.remind}" aria-label="Remind me 3 days before" data-a="remind"></button></div></div>`;
+      h += `<p class="cap" style="margin:0">${ch === 'keep' ? 'You’ll keep paying ' + money(s.price) + '/mo. It stays set aside each month.' : (ch === 'switch' ? 'Counts as ' + money(perkSaving(s)) + '/mo saved once ' + short(s.next) + ' bills ' + money(c.perk.price) + ', not ' + money(s.price) + '.' : 'Counts as ' + money(s.price) + '/mo saved once ' + short(s.next) + ' passes with no charge.')}</p>`;
+    }
+  }
+  if (s.status === 'pending') h += `<div class="callout neu"><b class="b">Waiting for ${short(s.next)}.</b> On ${short(addDays(s.next, 1))} we’ll ask what ${esc(c.short || s.name)} charged. Until then the full ${money(s.price)} stays set aside.</div><button class="tbtn muted" data-a="undoPending" style="align-self:flex-start;margin-top:-8px">I haven’t done it yet</button>`;
+  if (s.status === 'ask') h += `<div class="callout cau"><b>${short(s.next)} has passed.</b> Tell us what ${esc(c.short || s.name)} charged and we’ll confirm the saving.</div>`;
+  if (sv) h += `<div class="callout pos"><b>Saving ${money(sv.amt)}/mo.</b> ${esc(sv.label)}, confirmed ${short(sv.date)}.${s.status === 'confirmed' ? ' Now ' + money(s.price) + '/mo.' : ''}</div>`;
+
+  let cta;
+  if (decide && s.next) cta = `<button class="btn" data-a="billCta">${ch === 'keep' ? 'Keep paying' : (ch === 'switch' ? 'I switched' : 'I canceled')}</button>`;
+  else if (s.status === 'pending') cta = `<button class="btn2" data-a="tab" data-v="savings">See Savings</button>`;
+  else if (s.status === 'ask') cta = `<div class="pair"><button class="btn2" data-a="charged" data-v="${s.id}" data-b="full">${money(s.price)} charged</button><button class="btn" data-a="charged" data-v="${s.id}" data-b="saved">${s.action === 'switch' ? money(c.perk.price) + ' charged' : 'No charge'}</button></div>`;
+  else cta = '';
+  return h + `<div class="grow"></div>${cta}</div>`;
+}
+
+/* =========================================================
+   Flex
+   ========================================================= */
+function vFlex() {
+  const bal = flexBal(), fl = sortTx(S.tx.filter(t => t.via === 'Flex' && t.kind !== 'skip' && t.date <= S.today));
+  const weeks = Math.max(1, Math.round(diffDays(S.today, '2027-05-08') / 7)), wk = bal / weeks;
+  return `<div class="scr">
+    <h1 class="title">Flex</h1>
+    <div class="card stack" style="gap:4px">
+      <span class="cap">Flex dollars</span>
+      ${figure(bal, 'fx')}
+      <span class="cap">Updated ${short(S.flexUpdated)} from GU eAccounts${S.tx.some(t => t.fx) ? ' · minus what you’ve logged since' : ''}</span>
+      <button class="btn2" data-a="openFlexUpdate" style="height:44px;font-size:15px;margin-top:12px">Update balance</button>
+    </div>
+    <div class="stack s8">
+      <p class="lead" style="font-size:14px;line-height:20px">Flex is already paid for, so spending it on campus food first makes your cash last longer. If it needs to last through spring semester (about ${weeks} weeks), that’s <span class="b num">${money(wk)}&nbsp;a&nbsp;week</span>.</p>
+      <p class="cap" style="margin:0">Meal swipes aren’t money and don’t count here. Check eAccounts for when unused Flex expires.</p>
+    </div>
+    <div class="stack s8">
+      <span class="label">Flex purchases</span>
+      ${fl.length ? `<div class="group tiled">${fl.map(t => txRow(t, true, true)).join('')}</div>` : `<div class="empty">No Flex purchases yet.<button class="tbtn sm" data-a="openLog">Log one</button></div>`}
+    </div>
+  </div>`;
+}
+
+/* =========================================================
+   Savings
+   ========================================================= */
+function vSavings() {
+  const saved = savedMo(), asks = S.subs.filter(s => s.status === 'ask'), pend = S.subs.filter(s => s.status === 'pending'), opens = openPerks().filter(s => s.next);
+  const upTo = r2(opens.reduce((a, s) => a + perkSaving(s), 0));
+  return `<div class="scr">
+    <h1 class="title">Savings</h1>
+    <div class="card stack" style="gap:4px">
+      <span class="cap">Confirmed savings per month</span>
+      ${saved > 0 ? figure(saved, 'pos') : '<span class="fig md" style="color:var(--muted)">$0</span>'}
+      <span class="cap">${saved > 0 ? '<span class="b num">' + money0(saved * 12) + ' a year.</span> ' : ''}A saving counts only after the charge comes in lower or doesn’t happen.</span>
+    </div>
+    ${asks.map(s => { const c = cat(s); return `<div class="card stack" style="gap:14px"><div class="stack" style="gap:2px"><span class="b">Did ${esc(c.short || s.name)} charge ${money(s.price)} on ${short(s.next)}?</span><span class="cap">You said you ${s.action === 'switch' ? 'switched to ' + esc(c.perk.tag.toLowerCase()) : 'canceled'}.</span></div><div class="pair"><button class="btn2" data-a="charged" data-v="${s.id}" data-b="full" style="height:48px;font-size:15px">Yes, ${money(s.price)}</button><button class="btn" data-a="charged" data-v="${s.id}" data-b="saved" style="height:48px;font-size:15px">${s.action === 'switch' ? 'No, ' + money(c.perk.price) : 'No charge'}</button></div></div>`; }).join('')}
+    ${pend.length ? `<div class="stack s8"><span class="label">Waiting to confirm</span><div class="group tiled">${pend.map(s => `<button class="row" data-a="openBill" data-v="${s.id}">${subTile(s)}<span class="main"><span class="t">${esc(s.name)}</span><span class="s">${s.action === 'switch' ? 'Switching' : 'Canceling'} · we’ll ask on ${short(addDays(s.next, 1))}</span></span><span class="amt pos">+${money(s.action === 'switch' ? perkSaving(s) : s.price)}/mo</span></button>`).join('')}</div>
+      <button class="tbtn sm" data-a="skipAhead" style="align-self:flex-start">Demo: skip ahead to ${short(addDays(pend.map(s => s.next).sort()[0], 1))}</button></div>` : ''}
+    ${S.savings.length ? `<div class="stack s8"><span class="label">Confirmed</span><div class="group tiled">${S.savings.map(x => { const s = sub(x.subId) || mkSub(x.key || 'custom', { name: x.name }); return `<div class="row">${subTile(s)}<span class="main"><span class="t">${esc(x.name)}</span><span class="s">${esc(x.label)} · ${short(x.date)}</span></span><span class="amt pos">+${money(x.amt)}/mo</span></div>`; }).join('')}</div></div>` : ''}
+    ${opens.length ? `<div class="group"><button class="row" data-a="tab" data-v="bills"><span class="bubble pos">${I.savings(18)}</span><span class="main"><span class="t">${opens.length} ${opens.length === 1 ? 'bill' : 'bills'} could cost less</span><span class="s">Up to ${money(upTo)}/mo more</span></span>${I.chevR()}</button></div>` : ''}
+    ${!asks.length && !pend.length && !S.savings.length && !opens.length ? '<div class="empty">No savings to chase right now. We’ll flag new ones when you add a bill.</div>' : ''}
+    <div class="hrow" style="margin-top:-8px"><button class="tbtn sm" data-a="csv">Export CSV</button><button class="tbtn sm muted" data-a="openReset">Reset demo</button></div>
+  </div>`;
+}
+
+/* =========================================================
+   Log purchase
+   ========================================================= */
+function vLog() {
+  const L = S.log, amt = amtOf(L.amt), fb = flexBal();
+  const split = L.via === 'Flex' && amt > fb;
+  const recent = []; sortTx(S.tx).forEach(t => { if (t.cat === L.cat && t.kind === 'buy' && t.merchant && !recent.includes(t.merchant) && recent.length < 3) recent.push(t.merchant); });
+  const ms = recent.concat((MERCHANTS[L.cat] || []).filter(m => !recent.includes(m))).slice(0, 6);
+  let label = 'Save';
+  if (amt > 0) {
+    if (L.via === 'Flex' && !split) label = 'Save · ' + money(fb - amt) + ' Flex left';
+    else label = 'Save · ' + money(left() - (split ? amt - Math.max(0, fb) : amt)) + ' left';
+  }
+  return `<div class="scr full tight" style="padding-bottom:24px">
+    <div class="hrow"><button class="tbtn" data-a="back" style="color:var(--ink-2);font-weight:500">Cancel</button><span class="b" style="font-size:17px">Log a purchase</span><span style="width:52px"></span></div>
+    <div style="flex:1;display:flex;align-items:center;justify-content:center;min-height:72px">${amountView(L.amt)}</div>
+    ${chipRow(CATS, L.cat, 'logCat', 'Category')}
+    <div class="chips" role="radiogroup" aria-label="Where">${ms.map(m => `<button class="chip${L.merchant === m && !L.showCustom ? ' on' : ''}" role="radio" aria-checked="${L.merchant === m && !L.showCustom}" data-a="logMerchant" data-v="${esc(m)}">${esc(m)}</button>`).join('')}<button class="chip${L.showCustom ? ' on' : ''}" data-a="logMerchant" data-v="__other">Somewhere else</button></div>
+    ${L.showCustom ? `<label class="sr" for="merch">Where</label><input id="merch" class="input" maxlength="40" data-in="log.custom" placeholder="Where was it?" value="${esc(L.custom)}" autocomplete="off">` : ''}
+    ${segView([{ v: 'Cash', l: 'Cash' }, { v: 'Flex', l: 'Flex · ' + money(Math.max(0, fb)) }], L.via, 'via', 'Paid with')}
+    ${split && amt > 0 ? `<p class="cap" style="margin:-4px 0 0;color:var(--caution)">Flex only has ${money(Math.max(0, fb))}. The other ${money(amt - Math.max(0, fb))} goes on cash.</p>` : ''}
+    ${keypad()}
+    <button class="btn" data-a="saveLog"${amt > 0 ? '' : ' disabled'}>${label}</button>
+  </div>`;
+}
+
+/* =========================================================
+   Sheets
+   ========================================================= */
+function sheetHead(title, id) { return `<div class="grab" aria-hidden="true"></div><div class="sheet-h"><h2 id="${id || 'sheetTitle'}">${title}</h2><button class="close" data-a="closeSheet" aria-label="Close">${I.x()}</button></div>`; }
+function affordOutcome(amt, catg) {
+  const L = left(), F = Math.max(0, flexBal()), dl = daysLeft(), held = heldList(), mn = monthName(S.today);
+  const pdNow = Math.max(0, L) / dl;
+  const heldNames = held.map(s => cat(s).short || s.name).join(' and ');
+  if (catg === 'Food' && F >= amt) return { tone: 'flexy', title: 'Yes. Use Flex.', sub: 'Flex is already paid for. Your ' + money(L) + ' for ' + mn + ' stays put.', rows: [['Flex', F, F - amt]], buy: 'Buy with Flex', flex: amt, cash: 0 };
+  const useF = catg === 'Food' ? Math.min(F, amt) : 0, c = r2(amt - useF), fRow = useF > 0 ? [['Flex', F, F - useF]] : [];
+  if (useF > 0 && c <= L) return { tone: 'ok', title: 'Yes, with Flex and cash.', sub: 'Use your last ' + money(F) + ' of Flex and ' + money(c) + ' cash.', rows: fRow.concat([['Left for ' + mn, L, L - c]]), buy: 'Buy', flex: useF, cash: c };
+  if (useF > 0) {
+    if (c <= L + heldAmt() && held.length) return { tone: 'caution', title: 'Only with bill money.', sub: 'After your Flex, this dips into the ' + money(heldAmt()) + ' set aside for ' + heldNames + '.', rows: fRow.concat([['Left for ' + mn, L, L - c]]), buy: 'Buy anyway', flex: useF, cash: c };
+    return { tone: 'negative', title: 'Not this month.', sub: 'Even after your Flex, that’s ' + money(c - Math.max(0, L)) + ' more than you have left for ' + mn + '.', rows: fRow.concat([['Left for ' + mn, L, L - c]]), buy: 'Buy anyway', flex: useF, cash: c };
+  }
+  if (amt <= L) {
+    const pd = (L - amt) / dl, tight = pd < planPerDay() * 0.4;
+    return { tone: tight ? 'caution' : 'ok', title: tight ? 'Yes, but it’s tight.' : 'Yes.', sub: tight ? 'That leaves ' + money(pd) + ' a day until ' + mn + ' ends.' : (held.length ? heldNames + ' is still covered.' : 'Your bills are already set aside.'), rows: [['Left for ' + mn, L, L - amt], ['Per day', pdNow, pd]], buy: 'Buy', flex: 0, cash: amt };
+  }
+  if (amt <= L + heldAmt() && held.length) return { tone: 'caution', title: 'Only with bill money.', sub: 'This dips into the ' + money(heldAmt()) + ' set aside for ' + heldNames + ' on ' + short(held[0].next) + '.', rows: [['Left for ' + mn, L, L - amt], ['Bills covered', heldAmt(), Math.max(0, L + heldAmt() - amt)]], buy: 'Buy anyway', flex: 0, cash: amt };
+  return { tone: 'negative', title: 'Not this month.', sub: 'That’s ' + money(amt - Math.max(0, L)) + ' more than you have left for ' + mn + '.', rows: [['Left for ' + mn, L, L - amt]], buy: 'Buy anyway', flex: 0, cash: amt };
+}
+function shAfford() {
+  const a = S.aff, amt = amtOf(a.amt);
+  let h = sheetHead('Can I afford this?');
+  if (a.stage === 'enter') {
+    h += amountView(a.amt) + chipRow(CATS, a.cat, 'affCat', 'Category') + keypad() + `<button class="btn" data-a="check"${amt > 0 ? '' : ' disabled'}>Check</button>`;
+  } else {
+    const o = affordOutcome(amt, a.cat);
+    h += `<div class="amount sm">${money(amt)}<span class="cap">${esc(a.cat)}</span></div>
+      <div class="verdict ${o.tone}" role="status"><h3>${o.title}</h3><p>${esc(o.sub)}</p>
+      <div class="ba">${o.rows.map(r => `<span class="l">${esc(r[0])}</span><span class="o">${money(r[1])}</span><span class="ar" aria-label="becomes">→</span><span class="n">${money(r[2])}</span>`).join('')}</div></div>
+      ${o.buy === 'Buy anyway' ? `<div class="pair"><button class="btn2" data-a="buy">Buy anyway</button><button class="btn" data-a="skip">Skip it</button></div>` : `<div class="pair"><button class="btn2" data-a="skip">Skip it</button><button class="btn" data-a="buy">${o.buy}</button></div>`}
+      <button class="tbtn center muted" data-a="editAff" style="margin-top:-6px">Change amount</button>`;
+  }
+  return h;
+}
+function shWhy() {
+  return sheetHead('How this number works') + `<p class="lead" style="font-size:14px;line-height:20px;margin-top:-6px">Bills are set aside from the moment you add them until they charge, so the number never counts money that’s already spoken for.</p>
+    <div class="card">${ledgerView()}</div>
+    <p class="cap" style="margin:0"><i class="sw flex"></i> Flex (${money(flexBal())}) is kept separate. It only buys food on campus, so it never inflates your cash.</p>
+    <button class="btn2" data-a="closeSheet">Got it</button>`;
+}
+function shSettings() {
+  const f = S.form || {};
+  if (S.sheet.confirm) return sheetHead('Start the demo over?') + `<p class="lead" style="margin-top:-6px">This clears everything you’ve done here and puts Sexy Sam’s sample data back. Nothing is stored anywhere but this browser.</p><div class="pair"><button class="btn2" data-a="closeSheet">Cancel</button><button class="btn" data-a="reset" style="background:var(--negative);color:var(--raised)">Reset demo</button></div>`;
+  return sheetHead('Settings') + `
+    <div class="stack s8"><label class="flabel" for="setPlan">Monthly plan</label>
+      <div style="display:flex;gap:10px"><div class="field${S.err === 'setPlan' ? ' err' : ''}" style="height:52px;flex:1"><span class="cur" style="font-size:22px">$</span><input id="setPlan" inputmode="decimal" data-in="form.plan" value="${esc(f.plan)}" style="font-size:24px" autocomplete="off"></div><button class="btn" data-a="savePlan" style="width:96px">Save</button></div>
+      ${S.err === 'setPlan' ? '<div class="errmsg">Enter a monthly plan above $0.</div>' : ''}</div>
+    <div class="stack s8"><span class="flabel">Demo date</span>${segView(CLOCK.map(c => ({ v: c.iso, l: c.label, dis: c.iso < S.today })), S.today, 'clock', 'Demo date')}<span class="cap">${esc((CLOCK.find(c => c.iso === S.today) || { hint: longDate(S.today) }).hint)}</span></div>
+    <div class="stack s8"><span class="flabel">Appearance</span>${segView([{ v: 'auto', l: 'Auto' }, { v: 'light', l: 'Light' }, { v: 'dark', l: 'Dark' }], theme, 'theme', 'Appearance')}</div>
+    <p class="cap" style="margin:0">No bank login. Everything you enter stays in this browser.</p>
+    <button class="btn2 danger" data-a="askReset">Reset demo</button>`;
+}
+function shFlex() {
+  return sheetHead('Update Flex balance') + `<p class="lead" style="margin-top:-6px;font-size:14px;line-height:20px">Open GU eAccounts and copy the Flex Dollars balance. Purchases you logged before today stay in your history.</p>
+    <div class="field flexf${S.err === 'flex' ? ' err' : ''}"><span class="cur">$</span><input id="flexUp" inputmode="decimal" data-in="form.flex" value="${esc((S.form || {}).flex)}" aria-label="Flex balance" autocomplete="off"></div>
+    ${S.err === 'flex' ? '<div class="errmsg">Enter a dollar amount.</div>' : ''}
+    <button class="btn" data-a="saveFlex">Save balance</button>`;
+}
+function shTx() {
+  const t = S.tx.find(x => x.id === S.sheet.id); if (!t) return sheetHead('Gone') + '<p class="lead">This purchase was deleted.</p>';
+  return sheetHead(esc(txTitle(t))) + `<div class="amount sm" style="justify-content:flex-start">${t.kind === 'skip' ? money(t.amt) : '−' + money(t.amt)}</div>
+    <div class="group">
+      <div class="row"><span class="main"><span class="s">Date</span></span><span>${longDate(t.date)}</span></div>
+      <div class="row"><span class="main"><span class="s">Category</span></span><span>${esc(t.cat)}</span></div>
+      <div class="row"><span class="main"><span class="s">${t.kind === 'skip' ? 'Status' : 'Paid with'}</span></span><span class="${t.via === 'Flex' ? 'fx' : ''}">${t.kind === 'skip' ? 'Skipped, not spent' : esc(t.via)}</span></div>
+      ${t.note ? `<div class="row"><span class="main"><span class="s">Note</span></span><span>${esc(t.note)}</span></div>` : ''}
+    </div>
+    ${t.kind === 'bill' ? '<p class="cap" style="margin:0">Subscription charges come from your Bills list. Change the bill there.</p>' : `<button class="btn2 danger" data-a="deleteTx" data-v="${t.id}">Delete ${t.kind === 'skip' ? 'entry' : 'purchase'}</button>`}`;
+}
+function shSub() {
+  const f = S.form, isNew = !f.id, c = CATALOG[f.key] || CATALOG.custom, e = S.err;
+  return sheetHead(isNew ? 'Add ' + esc(c.name || 'a subscription') : 'Edit ' + esc(f.name)) + `
+    ${f.key === 'custom' ? `<div class="stack s8"><label class="flabel" for="subName">Name</label><input id="subName" class="input" maxlength="40" data-in="form.name" value="${esc(f.name)}" placeholder="e.g. Hulu" autocomplete="off">${e === 'name' ? '<div class="errmsg">Give it a name.</div>' : ''}</div>` : ''}
+    <div class="stack s8"><label class="flabel" for="subPrice">Monthly price</label><div class="field${e === 'price' ? ' err' : ''}" style="height:52px"><span class="cur" style="font-size:22px">$</span><input id="subPrice" inputmode="decimal" data-in="form.price" value="${esc(f.price)}" style="font-size:24px" autocomplete="off"></div>${e === 'price' ? '<div class="errmsg">Enter the monthly price.</div>' : ''}</div>
+    <div class="stack s8"><label class="flabel" for="subDate">Next charge</label>
+      ${f.unsure ? '<div class="empty" style="padding:12px 14px">We’ll mark it “Date needed” and ask later.</div>' : `<input id="subDate" class="input" type="date" data-in="form.next" value="${esc(f.next || '')}" min="${S.today}">`}
+      ${e === 'date' ? '<div class="errmsg">Pick a date from today on, or tap “Not sure”.</div>' : ''}
+      <button class="tbtn sm" data-a="toggleUnsure" style="align-self:flex-start">${f.unsure ? 'I know the date' : 'Not sure'}</button></div>
+    ${c.perk ? `<div class="callout pos"><b>${c.perk.tag}:</b> ${esc(c.perk.text)}</div>` : ''}
+    <button class="btn" data-a="saveSub">${isNew ? 'Add' : 'Save'}</button>
+    ${isNew ? '' : `<button class="tbtn center" data-a="removeSub" style="color:var(--negative);margin-top:-8px">Remove ${esc(f.name)}</button>`}`;
+}
+function shCatalog() {
+  const have = S.subs.filter(s => s.status !== 'ended').map(s => s.key);
+  const keys = CATALOG_ORDER.filter(k => !have.includes(k));
+  return sheetHead('Add a subscription') + `<div class="group tiled">${keys.map(k => { const c = CATALOG[k]; return `<button class="row" data-a="pickCatalog" data-v="${k}"><span class="tile" style="background:${c.color}">${c.letter}</span><span class="main"><span class="t">${esc(c.name)}</span><span class="s">Usually ${money(c.price)}/mo</span></span>${c.perk ? `<span class="tag pos">${c.perk.tag}</span>` : ''}</button>`; }).join('')}
+    <button class="row" data-a="pickCatalog" data-v="custom"><span class="ico add">${I.plus(18, 2)}</span><span class="main"><span class="t">Something else</span></span></button></div>`;
+}
+const SHEETS = { afford: shAfford, why: shWhy, settings: shSettings, flex: shFlex, tx: shTx, sub: shSub, catalog: shCatalog };
+
+/* =========================================================
+   Desktop panel
+   ========================================================= */
+const CHECKS = [
+  ['setup', 'Finish setup', 'Plan, Flex and subscriptions'],
+  ['afford', 'Ask “Can I afford this?”', 'Try $14 for food'],
+  ['log', 'Log a purchase with +', 'Then check the new number'],
+  ['sw', 'Switch Spotify to Student', 'From the renewal notice'],
+  ['confirm', 'Confirm the saving', 'Move the date past Oct 28']
+];
+function renderPanel() {
+  const p = $('#panel'); if (!p || getComputedStyle(p).display === 'none') return;
+  const n = CHECKS.filter(c => S.done[c[0]]).length;
+  p.innerHTML = `
+    <div><h1 class="wordmark">Hoya Pocket</h1><p class="pitch">One spendable number for Georgetown students, with Flex kept apart from cash and subscription savings that only count once they’re real.</p></div>
+    <div class="psec"><div class="psec-h"><span class="label">Try these five</span><span class="label num">${n} of 5</span></div>
+      <div class="group">${CHECKS.map((c, i) => `<div class="row"><span class="ck${S.done[c[0]] ? ' done' : ''}">${S.done[c[0]] ? I.check(13, 2.6) : ''}</span><span class="main"><span class="t">${c[1]}</span><span class="s">${c[2]}</span></span>${S.done[c[0]] ? '' : `<button class="tbtn sm" data-a="demo" data-v="${i}">Show me</button>`}</div>`).join('')}</div></div>
+    <div class="psec"><span class="label">Demo date</span>${segView(CLOCK.map(c => ({ v: c.iso, l: c.label, dis: c.iso < S.today })), S.today, 'clock', 'Demo date')}<span class="cap">${esc((CLOCK.find(c => c.iso === S.today) || { hint: longDate(S.today) }).hint)}</span></div>
+    <div class="pfoot">
+      <div class="pair" style="grid-template-columns:1fr auto">${segView([{ v: 'auto', l: 'Auto' }, { v: 'light', l: 'Light' }, { v: 'dark', l: 'Dark' }], theme, 'theme', 'Appearance')}<button class="btn2" data-a="openReset" style="width:auto;padding:0 16px">Reset demo</button></div>
+      <p class="credits" style="margin:0">Sample data for persona Sexy Sam · Product Space Fall 2026 · Ishaan Aggarwal + Caroline Liu. Nothing leaves this browser.</p>
+    </div>`;
+}
+
+/* =========================================================
+   Render
+   ========================================================= */
+const VIEWS = { welcome: vWelcome, setup1: vSetup1, setup2: vSetup2, setup3: vSetup3, home: vHome, activity: vActivity, bills: vBills, bill: vBill, flex: vFlex, savings: vSavings, log: vLog };
+const app = $('#app');
+let lastRoute = null, lastSheet = null, prevW = {}, closing = false;
+
 function render() {
-  var c = app.querySelector('.content');
-  var keep = c && lastScreen === S.screen ? c.scrollTop : 0;
-  var h = '<div class="content">' + VIEWS[S.screen]() + '</div>';
-  if (TAB_SCREENS.indexOf(S.screen) >= 0) h += vTabs();
-  if (S.sheet === 'afford') h += vSheet();
-  if (toastMsg) h += '<div class="toast" role="status"><div>' + esc(toastMsg) + '</div></div>';
+  const r = route(), sameRoute = r === lastRoute;
+  const c = app.querySelector('.content'), keep = sameRoute && c ? c.scrollTop : 0;
+  const ae = document.activeElement, fk = ae && ae.getAttribute && ae.getAttribute('data-a') ? [ae.getAttribute('data-a'), ae.getAttribute('data-v') || '', ae.closest('#panel') ? '#panel' : '#app'] : null;
+  const sheetKey = S.sheet ? S.sheet.type : null, sheetIsNew = sheetKey && sheetKey !== lastSheet;
+  let h = statusBar() + `<div class="content${sameRoute ? '' : ' ' + navDir}">${VIEWS[S.screen]()}</div>`;
+  if (TABS.includes(S.screen)) h += tabsView();
+  if (S.sheet) h += `<div class="scrim${sheetIsNew ? '' : ' still'}" data-a="scrimClose"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" tabindex="-1">${SHEETS[S.sheet.type]()}</div></div>`;
+  if (T) h += `<div class="toast${T.id !== tShown ? ' new' : ''}${TABS.includes(S.screen) ? '' : ' low'}" role="status"><span>${esc(T.msg)}</span>${T.undo ? '<button data-a="undo">Undo</button>' : ''}</div>`;
   app.innerHTML = h;
+  if (T) tShown = T.id;
   app.querySelector('.content').scrollTop = keep;
-  lastScreen = S.screen;
+
+  // animate bar widths from their previous values
+  app.querySelectorAll('[data-w]').forEach(el => {
+    const k = el.getAttribute('data-w'), target = el.style.width;
+    if (prevW[k] != null && prevW[k] !== target) { el.style.transition = 'none'; el.style.width = prevW[k]; void el.offsetWidth; el.style.transition = ''; el.style.width = target; }
+    prevW[k] = target;
+  });
+
+  renderPanel();
+  // focus: into a newly opened sheet, otherwise back to the control that was used
+  if (sheetIsNew) { const t = app.querySelector('.sheet'); if (t) t.focus({ preventScroll: true }); }
+  else if (fk) { const sel = `[data-a="${fk[0]}"]` + (fk[1] ? `[data-v="${CSS.escape(fk[1])}"]` : ''); const el = document.querySelector(fk[2] + ' ' + sel); if (el && !el.disabled) el.focus({ preventScroll: true }); }
+
+  lastRoute = r; lastSheet = sheetKey; navDir = 'fade';
   persist();
 }
 
-// ---------- actions ----------
+function closeSheet() {
+  if (!S.sheet || closing) return;
+  const sc = app.querySelector('.scrim');
+  if (sc && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    closing = true; sc.classList.add('out');
+    setTimeout(() => { closing = false; S.sheet = null; S.err = null; render(); }, 190);
+  } else { S.sheet = null; S.err = null; render(); }
+}
+
+/* =========================================================
+   Theme
+   ========================================================= */
+let theme = 'auto';
+try { theme = localStorage.getItem(THEME_KEY) || 'auto'; } catch (e) {}
+function applyTheme() { if (theme === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', theme); }
+applyTheme();
+
+/* =========================================================
+   Actions
+   ========================================================= */
 function press(k) {
-  var f = S.sheet === 'afford' ? 'affAmt' : 'logAmt', s = S[f] || '';
+  const o = S.sheet && S.sheet.type === 'afford' ? S.aff : S.log; if (!o) return;
+  let s = o.amt || '';
   if (k === 'del') s = s.slice(0, -1);
-  else if (k === '.') { if (s.indexOf('.') >= 0) return; s = (s || '0') + '.'; }
+  else if (k === '.') { if (s.includes('.')) return; s = (s || '0') + '.'; }
   else {
-    var dot = s.indexOf('.');
+    const dot = s.indexOf('.');
     if (dot >= 0 && s.length - dot > 2) return;
-    if (s.replace('.', '').length >= 6) return;
+    if (dot < 0 && s.replace(/^0+/, '').length >= 5) return;
     s = s === '0' ? k : s + k;
   }
-  S[f] = s;
+  o.amt = s;
 }
-function openBill(id, back) { S.screen = 'bill'; S.billId = id; S.billBackTo = back; S.billChoice = SUBS[id].defaultChoice; }
-
-function exportCsv() {
-  var rows = [['type', 'category', 'paid_with', 'amount', 'note']];
-  (S.activity || []).slice().reverse().forEach(function (a) { rows.push([a.kind === 'skip' ? 'skipped' : 'purchase', a.cat, a.via || '', a.amt.toFixed(2), a.note || '']); });
-  ORDER.forEach(function (id) { var s = S.subs[id]; if (s.status === 'confirmed' && s.action) rows.push(['saving', SUBS[id].name, '', SUBS[id].save[s.action].toFixed(2), SUBS[id].doneLabel[s.action]]); });
-  var csv = rows.map(function (r) { return r.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(','); }).join('\n');
-  try {
-    var url = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
-    var a = document.createElement('a'); a.href = url; a.download = 'hoya-pocket.csv';
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
-    toast('CSV exported');
-  } catch (e) { toast('Download isn’t available here'); }
+function openBill(id) { const s = sub(id); if (!s) return; S.billChoice = defaultChoice(s); if (S.screen === 'bill') go('bill/' + id, 'push'); else push('bill/' + id); }
+function openSubForm(s, key) {
+  if (s) S.form = { id: s.id, key: s.key, name: s.name, price: s.price.toFixed(2), next: s.next, unsure: !s.next };
+  else { const c = CATALOG[key]; S.form = { id: null, key, name: c.name, price: c.price ? c.price.toFixed(2) : '', next: null, unsure: false }; }
+  S.err = null; S.sheet = { type: 'sub' };
 }
+function undoable(ids, msg) { toast(msg, () => { removeTx(ids); toast('Undone. ' + money(left()) + ' left for ' + monthName(S.today) + '.'); }); }
+function logOutcomeMsg(viaFlexOnly) { return viaFlexOnly ? 'Logged on Flex. ' + money(flexBal()) + ' Flex left.' : 'Logged. ' + money(left()) + ' left for ' + monthName(S.today) + '.'; }
 
-var ACT = {
-  go: function (v) { S.screen = v; },
-  key: function (v) { press(v); },
-  addAnother: function () { toast('In the full app this opens an add-subscription form'); },
-  finish: function () {
-    var plan = parseAmt(S.planStr) || 400;
-    S.plan = plan; S.flex = parseAmt(S.flexStr); S.left = r2(Math.max(0, plan - SPENT_SO_FAR)); S.screen = 'home';
-    toast('You’re set up. 2 ways to save found.');
+const ACT = {
+  tab: v => { S.sheet = null; go(v, 'fade'); },
+  push: v => push(v),
+  back: () => back(S.screen === 'bill' ? 'bills' : undefined),
+  setupNext: v => {
+    S.err = null;
+    if (v === 'setup2') { const p = parseAmt(S.planStr); if (!(p > 0)) { S.err = 'plan'; return; } }
+    if (v === 'setup3') { const f = parseAmt(S.flexStr); if (S.flexStr.trim() !== '' && !(f >= 0)) { S.err = 'flex'; return; } }
+    go(v, 'push');
   },
-  reset: function () { try { localStorage.removeItem(KEY); } catch (e) {} S = fresh(); toastMsg = ''; },
-  openBill: function (v, b) { openBill(v, b); },
-  choice: function (v) { S.billChoice = v; },
-  billCta: function () {
-    var id = S.billId, x = SUBS[id], s = S.subs[id], ch = S.billChoice;
-    var decide = s.status === 'active' || s.status === 'kept';
-    if (!decide) { S.screen = s.status === 'pending' ? 'savings' : 'home'; return; }
-    if (ch === 'keep') { setSub(id, { status: 'kept', retry: false }); S.screen = 'home'; toast('Kept. We’ll remind you before the next charge.'); }
-    else { setSub(id, { status: 'pending', action: ch, retry: false }); S.screen = 'savings'; toast('Nice. We’ll check that ' + x.short + ' doesn’t charge.'); }
+  setupBack: v => { S.err = null; go(v, 'pop'); },
+  noFlex: () => { S.flexStr = '0'; S.err = null; go('setup3', 'push'); },
+  finish: () => {
+    const p = parseAmt(S.planStr); if (!(p > 0)) { S.err = 'plan'; go('setup1', 'pop'); return; }
+    S.plan = p; S.flexBase = Math.max(0, parseAmt(S.flexStr) || 0); S.flexUpdated = S.today;
+    S.setupDone = true; S.done.setup = 1; S.err = null;
+    go('home', 'push');
+    const n = openPerks().filter(s => s.next).length;
+    toast('You’re set. ' + money(left()) + ' left for ' + monthName(S.today) + (n ? ', and ' + n + (n === 1 ? ' bill could' : ' bills could') + ' cost less.' : '.'));
   },
-  charged: function (id, ans) {
-    var x = SUBS[id], s = S.subs[id];
-    if (ans === 'yes') { setSub(id, { status: 'active', retry: true }); S.screen = 'bill'; S.billId = id; S.billBackTo = 'savings'; S.billChoice = s.action || x.defaultChoice; }
-    else { setSub(id, { status: 'confirmed', retry: false }); toast('Saving confirmed: +' + money(x.save[s.action]) + '/mo'); }
+  openSettings: () => { S.form = { plan: S.plan.toFixed(2) }; S.err = null; S.sheet = { type: 'settings' }; },
+  openReset: () => { S.form = { plan: S.plan.toFixed(2) }; S.sheet = { type: 'settings', confirm: true }; },
+  askReset: () => { S.sheet = { type: 'settings', confirm: true }; },
+  reset: () => { try { localStorage.removeItem(KEY); } catch (e) {} clearTimeout(tTimer); T = null; S = fresh(); stack = []; prevW = {}; lastRoute = null; go('welcome'); },
+  savePlan: () => { const p = parseAmt(S.form.plan); if (!(p > 0)) { S.err = 'setPlan'; return; } S.plan = p; S.planStr = String(p); S.err = null; S.sheet = null; toast('Plan saved. ' + money(left()) + ' left for ' + monthName(S.today) + '.'); },
+  clock: v => { setClock(v); },
+  skipAhead: () => { const d = S.subs.filter(s => s.status === 'pending').map(s => s.next).sort()[0]; if (d) setClock(addDays(d, 1)); },
+  theme: v => { theme = v; try { localStorage.setItem(THEME_KEY, v); } catch (e) {} applyTheme(); },
+  openWhy: () => { S.sheet = { type: 'why' }; },
+  closeSheet: () => { closeSheet(); return false; },
+  scrimClose: (v, b, el, e) => { if (e.target !== el) return false; closeSheet(); return false; },
+
+  openAfford: () => { S.aff = { amt: '', cat: 'Food', stage: 'enter' }; S.sheet = { type: 'afford' }; },
+  key: v => press(v),
+  affCat: v => { S.aff.cat = v; },
+  check: () => { if (amtOf(S.aff.amt) > 0) { S.aff.stage = 'result'; S.done.afford = 1; } },
+  editAff: () => { S.aff.stage = 'enter'; },
+  buy: () => {
+    const amt = amtOf(S.aff.amt), o = affordOutcome(amt, S.aff.cat), ids = [];
+    if (o.flex > 0) ids.push(addTx({ cat: S.aff.cat, via: 'Flex', amt: r2(o.flex) }).id);
+    if (o.cash > 0) ids.push(addTx({ cat: S.aff.cat, via: 'Cash', amt: r2(o.cash) }).id);
+    S.sheet = null;
+    undoable(ids, logOutcomeMsg(o.cash === 0));
   },
-  csv: function () { exportCsv(); },
-  openLog: function () { S.prev = TAB_SCREENS.indexOf(S.screen) >= 0 ? S.screen : 'home'; S.screen = 'log'; S.logAmt = ''; S.logCat = 'Food'; S.logVia = 'Cash'; S.logNote = ''; },
-  cancelLog: function () { S.screen = S.prev || 'home'; },
-  logCat: function (v) { S.logCat = v; },
-  via: function (v) { S.logVia = v; },
-  saveLog: function () {
-    var amt = parseAmt(S.logAmt); if (amt <= 0) return;
-    addActivity({ kind: 'buy', amt: amt, cat: S.logCat, via: S.logVia, note: S.logNote });
-    if (S.logVia === 'Flex') S.flex = r2(S.flex - amt); else S.left = r2(S.left - amt);
-    S.screen = S.prev || 'home';
-    toast('Logged ' + money(amt) + ' · ' + S.logVia);
+  skip: () => {
+    const amt = amtOf(S.aff.amt), t = addTx({ cat: S.aff.cat, via: 'Cash', amt, kind: 'skip', fx: false });
+    S.sheet = null;
+    toast('Skipped. Still ' + money(left()) + ' left for ' + monthName(S.today) + '.', () => { removeTx([t.id]); });
   },
-  openAfford: function () { S.sheet = 'afford'; S.affAmt = ''; S.affCat = 'Food'; S.affStage = 'enter'; },
-  closeSheet: function () { S.sheet = null; },
-  affCat: function (v) { S.affCat = v; },
-  check: function () { if (parseAmt(S.affAmt) > 0) S.affStage = 'result'; },
-  editAfford: function () { S.affStage = 'enter'; },
-  buy: function () {
-    var o = affordOutcome(), via = o.kind === 'flex' ? 'Flex' : 'Cash';
-    addActivity({ kind: 'buy', amt: o.amt, cat: S.affCat, via: via, note: '' });
-    if (via === 'Flex') S.flex = r2(S.flex - o.amt); else S.left = r2(S.left - o.amt);
-    S.sheet = null; S.affAmt = ''; S.affStage = 'enter';
-    toast('Bought with ' + via + ' · ' + money(o.amt));
+
+  openLog: () => { const fb = flexBal(); S.log = { amt: '', cat: 'Food', merchant: null, custom: '', showCustom: false, via: fb > 0 ? 'Flex' : 'Cash', viaTouched: false }; S.sheet = null; if (S.screen === 'log') return; push('log'); },
+  logCat: v => { S.log.cat = v; S.log.merchant = null; S.log.showCustom = false; if (!S.log.viaTouched) S.log.via = v === 'Food' && flexBal() > 0 ? 'Flex' : 'Cash'; },
+  logMerchant: v => { if (v === '__other') { S.log.showCustom = !S.log.showCustom; S.log.merchant = null; } else { S.log.showCustom = false; S.log.merchant = S.log.merchant === v ? null : v; } },
+  via: v => { S.log.via = v; S.log.viaTouched = true; },
+  saveLog: () => {
+    const L = S.log, amt = amtOf(L.amt); if (!(amt > 0)) return;
+    const merchant = L.showCustom ? (L.custom || '').trim() : (L.merchant || ''), ids = [];
+    if (L.via === 'Flex') {
+      const fb = Math.max(0, flexBal()), f = Math.min(fb, amt), c = r2(amt - f);
+      if (f > 0) ids.push(addTx({ merchant, cat: L.cat, via: 'Flex', amt: r2(f) }).id);
+      if (c > 0) ids.push(addTx({ merchant, cat: L.cat, via: 'Cash', amt: c, note: f > 0 ? 'Rest of a Flex purchase' : '' }).id);
+      undoable(ids, logOutcomeMsg(c === 0));
+    } else {
+      ids.push(addTx({ merchant, cat: L.cat, via: 'Cash', amt }).id);
+      undoable(ids, logOutcomeMsg(false));
+    }
+    S.done.log = 1;
+    back();
   },
-  skip: function () {
-    var o = affordOutcome();
-    addActivity({ kind: 'skip', amt: o.amt, cat: S.affCat });
-    S.sheet = null; S.affAmt = ''; S.affStage = 'enter';
-    toast('Skipped. ' + money(o.amt) + ' stays in your pocket.');
+  undo: () => { if (T && T.undo) { const f = T.undo; T = null; f(); if (!T) toast('Undone.'); } },
+
+  txOpen: v => { S.sheet = { type: 'tx', id: v }; },
+  deleteTx: v => {
+    const gone = removeTx([v]); S.sheet = null;
+    if (gone.length) toast('Deleted. ' + money(left()) + ' left for ' + monthName(S.today) + '.', () => { S.tx = S.tx.concat(gone); });
+  },
+  actFilter: v => { S.actFilter = v; },
+
+  openBill: v => openBill(v),
+  choice: v => { S.billChoice = v; },
+  remind: () => { const s = sub(S.billId); s.remind = !s.remind; },
+  billCta: () => {
+    const s = sub(S.billId), c = cat(s), ch = validChoice(s);
+    if (ch === 'keep') {
+      s.status = 'kept'; s.retry = false; back('bills');
+      toast(s.remind ? 'Kept. We’ll remind you on ' + short(addDays(s.next, -3)) + '.' : 'Kept. It stays set aside each month.');
+    } else {
+      s.status = 'pending'; s.action = ch; s.retry = false;
+      if (s.key === 'spotify' && ch === 'switch') S.done.sw = 1;
+      go('savings', 'fade');
+      toast('Got it. On ' + short(addDays(s.next, 1)) + ' we’ll ask what ' + (c.short || s.name) + ' charged.');
+    }
+  },
+  undoPending: () => { const s = sub(S.billId); s.status = 'active'; s.action = null; S.billChoice = defaultChoice(s); },
+  charged: (id, ans) => { answerCharge(id, ans); },
+
+  openFlexUpdate: () => { S.form = { flex: flexBal().toFixed(2) }; S.err = null; S.sheet = { type: 'flex' }; },
+  saveFlex: () => {
+    const v = parseAmt(S.form.flex); if (!(v >= 0)) { S.err = 'flex'; return; }
+    S.flexBase = v; S.flexUpdated = S.today; S.tx.forEach(t => { t.fx = false; }); S.sheet = null; S.err = null;
+    toast('Flex updated to ' + money(v) + '.');
+  },
+
+  openCatalog: () => { S.sheet = { type: 'catalog' }; },
+  pickCatalog: v => openSubForm(null, v),
+  editSub: v => { const s = sub(v); if (!s || ['pending', 'ask', 'ended'].includes(s.status)) return; openSubForm(s); },
+  toggleUnsure: () => { S.form.unsure = !S.form.unsure; if (!S.form.unsure && !S.form.next) S.form.next = addDays(S.today, 7); S.err = null; },
+  saveSub: () => {
+    const f = S.form, price = parseAmt(f.price);
+    if (f.key === 'custom' && !(f.name || '').trim()) { S.err = 'name'; return; }
+    if (!(price > 0)) { S.err = 'price'; return; }
+    const next = f.unsure ? null : (f.next || null);
+    if (!f.unsure && (!next || next < S.today)) { S.err = 'date'; return; }
+    if (f.id) {
+      const s = sub(f.id); s.price = price; s.next = next; if (f.key === 'custom') s.name = f.name.trim();
+      toast('Saved ' + s.name + '.');
+    } else {
+      const s = mkSub(f.key, { id: f.key + '-' + (++S.seq), price, next, name: f.key === 'custom' ? f.name.trim() : CATALOG[f.key].name });
+      S.subs.push(s);
+      const p = cat(s).perk;
+      toast(p ? 'Added ' + s.name + '. ' + (p.type === 'free' ? 'It’s free with Georgetown.' : p.tag + ' could save ' + money(perkSaving(s)) + '/mo.') : 'Added ' + s.name + '.');
+    }
+    S.sheet = null; S.err = null;
+  },
+  removeSub: () => {
+    const id = S.form.id, idx = S.subs.findIndex(s => s.id === id), s = S.subs[idx];
+    S.subs.splice(idx, 1); S.sheet = null;
+    if (S.screen === 'bill' && S.billId === id) back('bills');
+    toast('Removed ' + s.name + '.', () => { S.subs.splice(idx, 0, s); });
+  },
+  csv: () => exportCsv(),
+
+  demo: v => {
+    const i = +v; S.sheet = null;
+    if (i === 0) { if (!S.setupDone) { if (S.screen === 'welcome') go('setup1', 'push'); } else toast('Setup is done. Reset the demo to see it again.'); return; }
+    if (!S.setupDone) { toast('Finish setup first. It takes three steps.'); return; }
+    if (i === 1) { go('home'); S.aff = { amt: '14', cat: 'Food', stage: 'enter' }; S.sheet = { type: 'afford' }; return; }
+    if (i === 2) { if (TABS.indexOf(S.screen) < 0) go('home'); ACT.openLog(); return; }
+    const sp = S.subs.find(s => s.key === 'spotify');
+    if (i === 3) { if (!sp) { toast('Add Spotify on the Bills tab first.'); return; } go('home'); openBill(sp.id); S.billChoice = 'switch'; return; }
+    if (i === 4) {
+      go('savings');
+      if (sp && sp.status === 'pending') setClock(addDays(sp.next, 1));
+      else if (!S.subs.some(s => s.status === 'pending' || s.status === 'ask')) toast('Switch or cancel a bill first, then come back here.');
+    }
   }
 };
 
-app.addEventListener('click', function (e) {
-  var el = e.target.closest('[data-a]');
-  if (!el || !app.contains(el)) return;
-  var a = el.getAttribute('data-a');
-  if (a === 'dimClose') { if (e.target !== el) return; S.sheet = null; render(); return; }
-  if (el.disabled || !ACT[a]) return;
-  ACT[a](el.getAttribute('data-v'), el.getAttribute('data-b'));
-  render();
-});
-app.addEventListener('input', function (e) {
-  var f = e.target.getAttribute && e.target.getAttribute('data-in');
-  if (f) S[f] = e.target.value; persist();
-});
-document.addEventListener('keydown', function (e) {
-  if (e.key === 'Escape' && S.sheet) { S.sheet = null; render(); }
-});
+function exportCsv() {
+  const rows = [['date', 'type', 'merchant', 'category', 'paid_with', 'amount', 'note']];
+  sortTx(S.tx).reverse().forEach(t => rows.push([t.date, t.kind === 'skip' ? 'skipped' : (t.kind === 'bill' ? 'subscription' : 'purchase'), t.merchant, t.cat, t.kind === 'skip' ? '' : t.via, t.amt.toFixed(2), t.note]));
+  S.savings.forEach(x => rows.push([x.date, 'saving', x.name, '', '', x.amt.toFixed(2), x.label + ' (per month)']));
+  const csv = rows.map(r => r.map(c => '"' + String(c == null ? '' : c).replace(/"/g, '""') + '"').join(',')).join('\n');
+  try {
+    const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+    const a = document.createElement('a'); a.href = url; a.download = 'hoya-pocket-' + S.today + '.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    toast('Exported ' + (rows.length - 1) + ' rows.');
+  } catch (e) { toast('Download isn’t available here.'); }
+}
 
-render();
+/* =========================================================
+   Events
+   ========================================================= */
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-a]');
+  if (!el || !(app.contains(el) || $('#panel').contains(el))) return;
+  if (el.tagName === 'A') return;
+  const a = el.getAttribute('data-a');
+  if (el.disabled || !ACT[a]) return;
+  if (closing) return;
+  const res = ACT[a](el.getAttribute('data-v'), el.getAttribute('data-b'), el, e);
+  if (res !== false) render();
+});
+document.addEventListener('input', e => {
+  const path = e.target.getAttribute && e.target.getAttribute('data-in'); if (!path) return;
+  const parts = path.split('.'); let o = S;
+  for (let i = 0; i < parts.length - 1; i++) o = o[parts[i]];
+  o[parts[parts.length - 1]] = e.target.value;
+  if (S.err) { S.err = null; const f = e.target.closest('.field'); if (f) f.classList.remove('err'); const m = e.target.closest('.stack') && e.target.closest('.stack').querySelector('.errmsg'); if (m) m.remove(); }
+  persist();
+});
+document.addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const tag = (e.target.tagName || '').toLowerCase(), typing = tag === 'input' || tag === 'textarea' || tag === 'select';
+  if (e.key === 'Escape') {
+    if (S.sheet) { closeSheet(); e.preventDefault(); return; }
+    if (DEPTH[S.screen] === 1 && S.setupDone) { back(); render(); e.preventDefault(); }
+    return;
+  }
+  if (typing) {
+    if (e.key === 'Enter' && !S.sheet && S.screen === 'log') { ACT.saveLog(); render(); e.preventDefault(); return; }
+    if (e.key === 'Enter') { const sheetBtn = app.querySelector('.sheet .btn[data-a^="save"]'); if (sheetBtn) { sheetBtn.click(); e.preventDefault(); } else if (S.screen.indexOf('setup') === 0) { const b = app.querySelector('.content .btn'); if (b) { b.click(); e.preventDefault(); } } }
+    return;
+  }
+  const ctx = S.sheet && S.sheet.type === 'afford' && S.aff.stage === 'enter' ? 'aff' : (!S.sheet && S.screen === 'log' ? 'log' : null);
+  if (!ctx) return;
+  let k = null;
+  if (/^[0-9]$/.test(e.key)) k = e.key; else if (e.key === '.') k = '.'; else if (e.key === 'Backspace') k = 'del';
+  if (k) { press(k); render(); e.preventDefault(); return; }
+  if (e.key === 'Enter' && (!(e.target.closest && e.target.closest('button')) || e.target.closest('.key, .chip'))) { if (ctx === 'aff') ACT.check(); else ACT.saveLog(); render(); e.preventDefault(); }
+});
+matchMedia('(max-width: 1000px)').addEventListener('change', renderPanel);
+
+/* ---------- boot ---------- */
+processDue();
+(function boot() {
+  const h = location.hash.replace(/^#\//, '');
+  if (h && h !== route()) applyRoute(h);
+  if (!VIEWS[S.screen] || (S.screen === 'log' && !S.log)) S.screen = S.setupDone ? 'home' : 'welcome';
+  hist('replace');
+  render();
+})();
 })();
 </script>
 </body>

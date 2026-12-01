@@ -3,9 +3,22 @@
 Clickable prototype of Hoya Pocket, a budgeting app for Georgetown students.
 Product Space Fall 2026 · Ishaan Aggarwal + Caroline Liu.
 
-Flows: Setup → Home (money left) → Can I afford this? / Log a purchase / Renewal decision → Savings.
-All data is sample data for the persona Sexy Sam; nothing is sent anywhere. State is saved in your browser, and "Reset demo" on Home starts over.
+**Live:** https://cjl164-max.github.io/hoya-pocket/
 
-Open with `?start=home` to skip onboarding.
+## The idea
 
-It's a single static `index.html` with no build step, so it works on GitHub Pages, Vercel or any static host.
+- **One number.** Left for the month = plan − cash spent − bills still to charge. Bills are set aside the moment you add them, so the number never counts money that's already spoken for.
+- **Flex stays separate.** Flex only buys campus food, so it never inflates your cash. "Can I afford this?" uses Flex first for food.
+- **Savings only count when they're real.** Switch Spotify to Student or cancel NYT (free through GU Library), and the saving is confirmed only after the next charge comes in lower or doesn't happen.
+
+## What's in the prototype
+
+Setup (plan, Flex, subscriptions with GU/student deal detection) · Home with a month strip (spent / set aside / free against a "today" pace tick) and a daily cash chart · Can I afford this? with a before/after verdict · Log a purchase (merchant chips, Flex/cash split, undo) · Activity by category with delete + undo · Bills (add, edit, date needed, switch/cancel steps, reminders) · Flex balance updates · Savings with charge confirmation · Settings, light/dark theme, CSV export.
+
+## Demo tips
+
+- A desktop side panel has a five-step "Try these" checklist with **Show me** buttons and a **demo date** control (Oct 20 → Oct 29 → Nov 3) that moves time forward so renewals charge and savings can be confirmed. On a phone, use Settings or the "skip ahead" link on Savings.
+- `?start=home` skips onboarding with fresh sample data; `?reset` starts over at the welcome screen.
+- All data is sample data for the persona Sexy Sam and stays in your browser.
+
+Single static `index.html`, no build step, so it works on GitHub Pages or any static host.
