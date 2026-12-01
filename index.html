@@ -59,7 +59,7 @@
 
 *{box-sizing:border-box}
 html,body{margin:0}
-body{min-height:100vh;text-wrap:pretty;background:var(--page);font-family:var(--sans);font-size:15px;line-height:22px;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:64px;padding:32px 24px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{min-height:100vh;text-wrap:pretty;background:var(--page);font-family:var(--sans);font-size:15px;line-height:22px;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:32px 24px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 button{font:inherit;cursor:pointer;border:0;background:none;padding:0;color:inherit;text-align:inherit}
 button:disabled{cursor:default;opacity:.4}
 input{font:inherit;color:inherit}
@@ -68,40 +68,8 @@ a{color:inherit}
 .num,.amt,.fig,.amount,.ledger{font-variant-numeric:tabular-nums lining-nums}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* ---------- desktop panel ---------- */
-.panel{width:330px;flex:none;display:flex;flex-direction:column;gap:24px}
-.wordmark{margin:0;font-family:var(--serif);font-size:30px;line-height:36px;font-weight:600;letter-spacing:-.03em;color:var(--navy)}
-.pitch{margin:6px 0 0;font-size:15px;line-height:22px;color:var(--ink-2)}
-.psec{display:flex;flex-direction:column;gap:10px}
-.psec-h{display:flex;justify-content:space-between;align-items:baseline}
-.ck{width:22px;height:22px;flex:none;border-radius:999px;border:1.5px solid var(--line-strong);display:flex;align-items:center;justify-content:center;color:var(--on-navy)}
-.ck.done{background:var(--navy);border-color:var(--navy)}
-.tour-bar{height:4px;border-radius:2px;background:var(--sunken);overflow:hidden}
-.tour-bar i{display:block;height:100%;background:var(--navy);border-radius:2px;transition:width .4s cubic-bezier(.2,.8,.2,1)}
-.tour-row,.clock-row{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:10px 16px;text-align:left}
-.tour-row+.tour-row::before,.clock-row+.clock-row::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:1px solid var(--line)}
-.tour-row .main,.clock-row .main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.tour-row .t{font-size:15px;line-height:20px;font-weight:500}
-.tour-row .s,.clock-row .s{font-size:13px;line-height:18px;color:var(--muted)}
-.clock-row .s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tour-row.done .t{color:var(--muted)}
-.tour-row:not(:disabled):not(.cur):hover,.clock-row:not(:disabled):hover{background:var(--sunken)}
-.tour-row.cur{background:var(--navy-tint);align-items:flex-start;padding:14px 16px}
-.tour-row.cur .t{font-weight:600}
-.tour-row.cur+.tour-row::before,.tour-row+.tour-row.cur::before{display:none}
-.tour-n{width:22px;height:22px;flex:none;border-radius:999px;border:1.5px solid var(--line-strong);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
-.tour-row.cur .tour-n{background:var(--navy);border-color:var(--navy);color:var(--on-navy)}
-.tour-n.done{background:var(--positive);border-color:var(--positive);color:#fff}
-.tour-row:disabled{opacity:1;cursor:default}
-.btn.tour-go{height:34px;font-size:14px;width:auto;align-self:flex-start;padding:0 14px;margin-top:8px}
-.clock-row:disabled{opacity:1;cursor:default}
-.clock-row:disabled:not(.now){opacity:.5}
-.clock-d{width:48px;flex:none;font-size:14px;font-weight:600}
-.clock-row.now{background:var(--navy-tint)}
-.credits{font-size:12px;line-height:18px;color:var(--muted)}
-.panel .row{min-height:52px}
-.pfoot{display:flex;flex-direction:column;gap:12px}
-.pfoot .btn2{height:40px;font-size:14px}
+/* ---------- page ---------- */
+.credit{font-size:12px;line-height:18px;color:var(--muted);text-align:center;margin:0}
 
 /* ---------- phone ---------- */
 .phone{width:390px;height:844px;flex:none;position:relative;overflow:hidden;background:var(--bg);border-radius:54px;box-shadow:0 0 0 10px var(--frame),0 0 0 11px var(--frame-edge),0 40px 80px -24px rgba(4,30,66,.35);display:flex;flex-direction:column;isolation:isolate}
@@ -111,10 +79,9 @@ a{color:inherit}
 .status .bat i{display:block;height:100%;width:70%;background:var(--ink);border-radius:1.5px}
 @media (min-width:761px) and (max-height:920px){.phone{zoom:.86}}
 @media (min-width:761px) and (max-height:790px){.phone{zoom:.76}}
-@media (min-width:761px) and (max-width:1000px){.panel{display:none}}
 @media (max-width:760px){
   body{padding:0;display:block;background:var(--bg)}
-  .panel{display:none}
+  .credit{display:none}
   .phone{width:100%;height:100vh;height:100dvh;border-radius:0;box-shadow:none}
   .status{display:none}
   .scr{padding-top:calc(env(safe-area-inset-top) + 20px)!important}
@@ -339,6 +306,30 @@ button.row:active,a.row:active{background:var(--sunken)}
 .chart text{font-family:var(--sans);font-size:11px;fill:var(--muted);font-variant-numeric:tabular-nums}
 .chart text.now{fill:var(--ink);font-weight:600}
 
+/* guided tour (inside the phone) */
+.tourbar{flex:none;position:relative;z-index:25;margin-top:47px;background:var(--raised);border-bottom:1px solid var(--line);padding:10px 12px 12px 16px}
+.tb-prog{position:absolute;left:0;right:0;top:0;height:2px;background:var(--sunken)}
+.tb-prog i{display:block;height:100%;background:var(--accent);transition:width .4s cubic-bezier(.2,.8,.2,1)}
+.tb-row{display:flex;align-items:flex-start;gap:10px}
+.tb-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.tb-k{font-size:11px;line-height:14px;font-weight:600;color:var(--accent);letter-spacing:.02em}
+.tb-t{font-size:15px;line-height:20px;font-weight:600}
+.tb-s{font-size:13px;line-height:18px;color:var(--ink-2)}
+.tb-acts{display:flex;align-items:center;gap:6px;margin-top:8px}
+.tb-go{height:30px;padding:0 12px;border-radius:9px;background:var(--navy);color:var(--on-navy);font-size:13px;font-weight:600}
+.tb-go.sec{background:var(--sunken);color:var(--ink)}
+.tb-x{width:30px;height:30px;border-radius:999px;display:flex;align-items:center;justify-content:center;color:var(--muted);flex:none;margin:-4px -4px 0 0}
+.tourbar.min{padding:0}
+.tourbar.min button{width:100%;height:34px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:600;color:var(--accent)}
+.phone.touring .scr{padding-top:16px}
+.phone.touring .key{height:46px}
+.phone.touring .sheet{max-height:calc(100% - 150px)}
+.phone.tourmin .scr{padding-top:16px}
+.coach{outline:2px solid var(--accent)!important;outline-offset:3px;animation:coach 1.5s ease-in-out infinite}
+.row.coach,.tab.coach,.chips.coach,.keypad.coach{outline-offset:-3px;border-radius:12px}
+@keyframes coach{50%{outline-color:transparent}}
+@media (max-width:760px){.tourbar{margin-top:0;padding-top:calc(env(safe-area-inset-top) + 10px)}.phone.touring .scr,.phone.tourmin .scr{padding-top:16px!important}}
+
 /* toast */
 .toast{position:absolute;left:20px;right:20px;bottom:100px;z-index:30;background:var(--ink);color:var(--raised);border-radius:12px;padding:12px 16px;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;line-height:20px;font-weight:500;box-shadow:0 4px 12px rgba(0,0,0,.12)}
 .toast.new{animation:toastIn .2s cubic-bezier(.2,.8,.2,1)}
@@ -365,12 +356,13 @@ button.row:active,a.row:active{background:var(--sunken)}
   .scrim.out .sheet{animation-name:fadeOut!important}
   .amount .caret{animation:none}
   .spin{animation-duration:1.6s!important}
+  .coach{animation:none}
 }
 </style>
 </head>
 <body>
-<aside class="panel" id="panel" aria-label="About this prototype"></aside>
 <main class="phone" id="app" aria-label="Hoya Pocket prototype"></main>
+<p class="credit">Hoya Pocket · Product Space Fall 2026 · Ishaan Aggarwal + Caroline Liu · Sample data; nothing leaves this browser</p>
 <script>
 (() => {
 'use strict';
@@ -540,7 +532,7 @@ function fresh(opts) {
     v: 2, screen: 'welcome', billId: null, setupDone: false, today: START,
     planStr: '400', flexStr: '86.40', plan: 400, flexBase: 86.40, flexUpdated: START,
     tx: [], seq: 0, subs: [], savings: [], actFilter: 'all',
-    done: { setup: 0, afford: 0, log: 0, sw: 0, confirm: 0 },
+    done: { setup: 0, why: 0, afford: 0, log: 0, sw: 0, confirm: 0 }, tour: { i: 0, min: false, off: false },
     log: null, aff: null, form: null, sheet: null, err: null, bank: null, bankFlow: null
   };
   s.subs = [mkSub('spotify', { next: '2026-10-28' }), mkSub('nyt', { next: '2026-11-02' }), mkSub('icloud', { next: null })];
@@ -549,7 +541,7 @@ function fresh(opts) {
   return s;
 }
 function load() {
-  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v === 2 && Array.isArray(s.tx)) { s.sheet = null; return s; } } catch (e) {}
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v === 2 && Array.isArray(s.tx)) { s.sheet = null; if (!s.tour) s.tour = { i: 0, min: false, off: false }; return s; } } catch (e) {}
   return null;
 }
 function persist() { try { localStorage.setItem(KEY, JSON.stringify(Object.assign({}, S, { sheet: null }))); } catch (e) {} }
@@ -1126,6 +1118,7 @@ function shSettings() {
       <div style="display:flex;gap:10px"><div class="field${S.err === 'setPlan' ? ' err' : ''}" style="height:52px;flex:1"><span class="cur" style="font-size:22px">$</span><input id="setPlan" inputmode="decimal" data-in="form.plan" value="${esc(f.plan)}" style="font-size:24px" autocomplete="off"></div><button class="btn" data-a="savePlan" style="width:96px">Save</button></div>
       ${S.err === 'setPlan' ? '<div class="errmsg">Enter a monthly plan above $0.</div>' : ''}</div>
     <div class="stack s8"><span class="flabel">Skip ahead in time</span><span class="cap" style="margin-top:-4px">The demo pretends today is Oct 20. Pick a later date to see bills renew and savings get confirmed.</span>${segView(CLOCK.map(c => ({ v: c.iso, l: c.label, dis: c.iso < S.today })), S.today, 'clock', 'Demo date')}<span class="cap">${esc((CLOCK.find(c => c.iso === S.today) || { hint: longDate(S.today) }).hint)}</span></div>
+    <div class="stack s8"><span class="flabel">Guided tour</span><div class="hrow"><span class="cap">${S.tour.off ? 'Closed' : 'Step ' + Math.min(S.tour.i + 1, TOUR.length - 1) + ' of ' + (TOUR.length - 1)}</span><button class="tbtn sm" data-a="tourRestart">Start the tour over</button></div></div>
     <div class="stack s8"><span class="flabel">Appearance</span>${segView([{ v: 'auto', l: 'Auto' }, { v: 'light', l: 'Light' }, { v: 'dark', l: 'Dark' }], theme, 'theme', 'Appearance')}</div>
     <div class="stack s8"><span class="flabel">Bank connection</span>${S.bank ? `<div class="hrow"><span>${esc(S.bank.name)} ••${S.bank.mask} <span class="cap">(simulated)</span></span><button class="tbtn sm" data-a="bankDisconnect" style="color:var(--negative)">Disconnect</button></div>` : `<div class="hrow"><span class="cap">Not connected. You’re typing things in yourself.</span><button class="tbtn sm" data-a="openBank">Connect</button></div>`}</div>
     <p class="cap" style="margin:0">A bank connection is optional. Everything you enter stays in this browser.</p>
@@ -1206,45 +1199,100 @@ function shBank() {
 const SHEETS = { bank: shBank, afford: shAfford, why: shWhy, settings: shSettings, flex: shFlex, tx: shTx, sub: shSub, catalog: shCatalog };
 
 /* =========================================================
-   Desktop panel
+   Guided tour (one phone, step by step)
    ========================================================= */
-const CHECKS = [
-  ['setup', 'Set up the app', 'Tap through the three setup steps. Your numbers are already filled in.'],
-  ['afford', 'Check a $14 lunch at Leo’s', 'Tap “Can I afford this?”, type 14 and choose On campus. Flex covers it.'],
-  ['log', 'Log a purchase', 'Tap + at the bottom, enter an amount, pick a place and save.'],
-  ['sw', 'Switch Spotify to Student', 'Open the Spotify notice on Home and tap “I switched”.'],
-  ['confirm', 'Confirm the saving', 'Jump the demo date to Oct 29, then answer what Spotify charged.']
+const onHome = () => S.screen === 'home';
+const goHomeFirst = (s, target) => onHome() ? { s, target } : (TABS.includes(S.screen) ? { s: 'Go to Home first.', target: '.tab[data-v="home"]' } : { s: 'Go back to Home first.', target: '[data-a="back"]' });
+const tabOrBack = (s, tab) => TABS.includes(S.screen) ? { s, target: '.tab[data-v="' + tab + '"]' } : { s: 'Go back first.', target: '[data-a="back"]' };
+const TOUR = [
+  { title: 'Welcome to Hoya Pocket', done: () => S.screen !== 'welcome' || S.setupDone,
+    ctx: () => ({ s: 'This tour walks you through the whole app as Sexy Sam, one step at a time. Tap Get started.', target: '[data-a="setupNext"][data-v="setup1"]' }),
+    show: () => go('setup1', 'push') },
+  { title: 'Set up in under two minutes', done: () => S.setupDone,
+    ctx: () => S.screen === 'setup1' ? { s: 'Your monthly plan is the cash you mean to spend. It’s filled in, so tap Next.', target: '.content .btn' }
+      : S.screen === 'setup2' ? { s: 'Flex is campus money from GU eAccounts, kept apart from cash. Tap Next.', target: '.content .btn' }
+      : S.sheet ? { s: 'Add, edit or connect your bank, then close this to keep going.' }
+      : { s: 'We check each subscription for Georgetown and student deals. Tap Finish setup.', target: '[data-a="finish"]' },
+    show: () => ACT.finish() },
+  { title: 'Your one number', done: () => !!S.done.why,
+    ctx: () => goHomeFirst('“Left for October” is your plan, minus what you’ve spent, minus bills that haven’t charged yet. Tap it to see the math.', '.hero'),
+    show: () => { go('home'); ACT.openWhy(); } },
+  { title: 'Can you afford a $14 lunch at Leo’s?', done: () => !!S.done.afford,
+    ctx: () => {
+      if (S.sheet && S.sheet.type === 'afford') {
+        if (S.aff.stage === 'result') return { s: 'Leo’s is on campus, so Flex pays and your cash doesn’t move. Tap the main button to buy it.', target: '[data-a="buy"]' };
+        if (amtOf(S.aff.amt) <= 0) return { s: 'Type 14 on the keypad.', target: '.sheet .keypad' };
+        if (!S.aff.campus) return { s: 'Leo’s is on campus. Choose On campus so Flex can pay.', target: '[data-a="affWhere"][data-v="on"]' };
+        return { s: 'Tap Check.', target: '[data-a="check"]' };
+      }
+      if (S.sheet && S.sheet.type === 'why') return { s: 'That’s the math behind the number. Close this to keep going.', target: '.sheet .close' };
+      return goHomeFirst('Before you buy, ask the app. Tap “Can I afford this?”.', '[data-a="openAfford"]');
+    },
+    show: () => ACT.demo('1') },
+  { title: 'Log a purchase in seconds', done: () => !!S.done.log,
+    ctx: () => {
+      if (S.screen === 'log') {
+        const L = S.log;
+        if (amtOf(L.amt) <= 0) return { s: 'Type what you spent, like 18.', target: '.content .keypad' };
+        if (!L.merchant && !L.showCustom) return { s: 'Pick where. On-campus places (teal dot) use Flex; everywhere else is cash.', target: '.chips[aria-label="Where"]' };
+        return { s: 'Tap Save. Left for October updates right away.', target: '[data-a="saveLog"]' };
+      }
+      return TABS.includes(S.screen) ? { s: 'Tap + at the bottom of the screen.', target: '.plus' } : { s: 'Go back first.', target: '[data-a="back"]' };
+    },
+    show: () => ACT.demo('2') },
+  { title: 'See where your money went', next: () => S.screen === 'activity',
+    ctx: () => S.screen === 'activity' ? { s: 'October spending by category, then every purchase. Tap one to see it or delete it. Tap Next when you’re ready.' }
+      : goHomeFirst('Tap See all, next to Recent.', '[data-a="push"][data-v="activity"]'),
+    show: () => { go('home'); push('activity'); } },
+  { title: 'Flex stays separate', next: () => S.screen === 'flex',
+    ctx: () => S.screen === 'flex' ? { s: 'Flex only works on campus, so it never makes your cash look bigger. Update it from GU eAccounts any time.' }
+      : tabOrBack('Tap the Flex tab.', 'flex'),
+    show: () => go('flex') },
+  { title: 'Bills are set aside', next: () => S.screen === 'bills',
+    ctx: () => S.screen === 'bills' ? { s: 'Each bill is held back from your money until it charges. “Add a bill” can also find them from your bank.' }
+      : tabOrBack('Tap the Bills tab.', 'bills'),
+    show: () => go('bills') },
+  { title: 'Switch Spotify to the student plan', done: () => !!S.done.sw,
+    ctx: () => {
+      if (S.screen === 'bill' && sub(S.billId) && sub(S.billId).key === 'spotify') return { s: 'Spotify Student is $5.99 instead of $12.99. Keep Switch to Student selected and tap I switched.', target: '[data-a="billCta"]' };
+      if (S.screen === 'bills') return { s: 'Open Spotify under Could cost less.', target: '[data-a="openBill"][data-v="spotify"]' };
+      return tabOrBack('Tap the Bills tab, then Spotify.', 'bills');
+    },
+    show: () => ACT.demo('3') },
+  { title: 'A saving only counts once it’s real', done: () => !!S.done.confirm,
+    ctx: () => {
+      const sp = S.subs.find(x => x.key === 'spotify');
+      if (sp && sp.status === 'ask') return S.screen === 'savings' ? { s: 'Spotify charged $5.99, not $12.99. Tap “No, $5.99” to confirm the saving.', target: '[data-a="charged"][data-b="saved"]' } : tabOrBack('Open Savings to answer.', 'savings');
+      if (sp && sp.status === 'pending') return { s: 'Nothing counts until Spotify actually charges less on Oct 28. The demo pretends today is Oct 20, so skip ahead.', btn: 'Skip ahead to Oct 29', act: 'tourJump' };
+      return { s: 'Switch or cancel a bill first, then come back here.' };
+    },
+    show: () => ACT.demo('4') },
+  { title: 'That’s the whole app', end: true,
+    ctx: () => ({ s: 'One number, Flex kept apart, and savings that only count once they’re real. Keep exploring, or start over.' }) }
 ];
-function renderPanel() {
-  const p = $('#panel'); if (!p || getComputedStyle(p).display === 'none') return;
-  const n = CHECKS.filter(c => S.done[c[0]]).length, cur = CHECKS.findIndex(c => !S.done[c[0]]);
-  const steps = CHECKS.map((c, i) => {
-    const done = !!S.done[c[0]];
-    if (i === cur) return `<div class="tour-row cur"><span class="tour-n">${i + 1}</span><span class="main"><span class="t">${c[1]}</span><span class="s" style="white-space:normal">${esc(c[2])}</span><button class="btn tour-go" data-a="demo" data-v="${i}">${i === 0 ? 'Start the tour' : 'Show me'}</button></span></div>`;
-    return `<button class="tour-row${done ? ' done' : ''}" data-a="demo" data-v="${i}"${done ? ' disabled' : ''}><span class="tour-n${done ? ' done' : ''}">${done ? I.check(12, 2.8) : i + 1}</span><span class="main"><span class="t">${c[1]}</span></span></button>`;
-  }).join('');
-  const clock = CLOCK.map(c => {
-    const now = c.iso === S.today, past = c.iso < S.today;
-    return `<button class="clock-row${now ? ' now' : ''}" data-a="clock" data-v="${c.iso}"${now || past ? ' disabled' : ''}><span class="clock-d num">${c.label}</span><span class="main"><span class="s" title="${c.hint}">${c.short}</span></span>${now ? '<span class="tag navy">Now</span>' : (past ? '' : '<span class="tbtn sm" style="min-height:0">Jump</span>')}</button>`;
-  }).join('');
-  const offClock = !CLOCK.some(c => c.iso === S.today) ? `<span class="cap">Now: ${longDate(S.today)}</span>` : '';
-  p.innerHTML = `
-    <div><h1 class="wordmark">Hoya Pocket</h1><p class="pitch">A working prototype of a budgeting app for Georgetown students. You’re playing as our persona, Sexy Sam.</p></div>
-    <div class="psec">
-      <div class="psec-h"><span class="label" style="color:var(--ink);font-size:15px;font-weight:700">Guided tour</span><span class="label num">${cur < 0 ? 'Done' : 'Step ' + (cur + 1) + ' of 5'}</span></div>
-      <div class="tour-bar" aria-hidden="true"><i data-w="tour" style="width:${n / 5 * 100}%"></i></div>
-      <span class="cap">${cur < 0 ? 'You’ve seen the whole app. Reset the demo to run the tour again.' : 'Follow along in the phone. Steps tick off as you go.'}</span>
-      <div class="group tour">${steps}</div>
-    </div>
-    <div class="psec">
-      <span class="label" style="color:var(--ink)">Skip ahead in time</span>
-      <span class="cap">The app pretends today is Oct 20. Jump to a later date to see bills renew and savings confirm.</span>
-      <div class="group">${clock}</div>${offClock}
-    </div>
-    <div class="pfoot">
-      <div class="pair" style="grid-template-columns:1fr auto">${segView([{ v: 'auto', l: 'Auto' }, { v: 'light', l: 'Light' }, { v: 'dark', l: 'Dark' }], theme, 'theme', 'Appearance')}<button class="btn2" data-a="openReset" style="width:auto;padding:0 16px">Reset demo</button></div>
-      <p class="credits" style="margin:0">Product Space Fall 2026 · Ishaan Aggarwal + Caroline Liu. Sample data only; nothing leaves this browser.</p>
-    </div>`;
+function tourStep() {
+  const t = S.tour; if (!t || t.off) return null;
+  while (t.i < TOUR.length - 1 && TOUR[t.i].done && TOUR[t.i].done()) t.i++;
+  return TOUR[t.i];
+}
+let tourTarget = null;
+function tourView() {
+  tourTarget = null;
+  const st = tourStep(); if (!st) return '';
+  const i = S.tour.i, n = TOUR.length - 1, pct = st.end ? 100 : i / n * 100;
+  const label = st.end ? 'Guided tour · Done' : 'Guided tour · Step ' + (i + 1) + ' of ' + n;
+  if (S.tour.min) return `<div class="tourbar min"><div class="tb-prog"><i style="width:${pct}%"></i></div><button data-a="tourMax">${label} · Show</button></div>`;
+  const c = st.ctx();
+  tourTarget = c.target || null;
+  let acts = '';
+  if (st.end) acts = `<button class="tb-go" data-a="openReset">Start over</button><button class="tb-go sec" data-a="tourOff">Close tour</button>`;
+  else if (c.btn) acts = `<button class="tb-go" data-a="${c.act}">${c.btn}</button>`;
+  else if (st.next && st.next()) acts = `<button class="tb-go" data-a="tourNext">Next</button>`;
+  else if (st.show) acts = `<button class="tb-go sec" data-a="tourShow">Do it for me</button>`;
+  if (!st.end && st.next && !st.next()) acts += `<button class="tb-go sec" data-a="tourNext">Skip</button>`;
+  return `<div class="tourbar" role="region" aria-label="Guided tour" aria-live="polite"><div class="tb-prog"><i style="width:${pct}%"></i></div>
+    <div class="tb-row"><div class="tb-main"><span class="tb-k num">${label}</span><span class="tb-t">${esc(st.title)}</span><span class="tb-s">${esc(c.s)}</span>${acts ? `<div class="tb-acts">${acts}</div>` : ''}</div>
+    <button class="tb-x" data-a="tourMin" aria-label="Hide the tour">${I.x(14)}</button></div></div>`;
 }
 
 /* =========================================================
@@ -1257,9 +1305,12 @@ let lastRoute = null, lastSheet = null, prevW = {}, closing = false;
 function render() {
   const r = route(), sameRoute = r === lastRoute;
   const c = app.querySelector('.content'), keep = sameRoute && c ? c.scrollTop : 0;
-  const ae = document.activeElement, fk = ae && ae.getAttribute && ae.getAttribute('data-a') ? [ae.getAttribute('data-a'), ae.getAttribute('data-v') || '', ae.closest('#panel') ? '#panel' : '#app'] : null;
+  const ae = document.activeElement, fk = ae && ae.getAttribute && ae.getAttribute('data-a') ? [ae.getAttribute('data-a'), ae.getAttribute('data-v') || ''] : null;
   const sheetKey = S.sheet ? S.sheet.type : null, sheetIsNew = sheetKey && sheetKey !== lastSheet;
-  let h = statusBar() + `<div class="content${sameRoute ? '' : ' ' + navDir}">${VIEWS[S.screen]()}</div>`;
+  const tb = tourView();
+  app.classList.toggle('touring', !!tb && !S.tour.min);
+  app.classList.toggle('tourmin', !!tb && S.tour.min);
+  let h = statusBar() + tb + `<div class="content${sameRoute ? '' : ' ' + navDir}">${VIEWS[S.screen]()}</div>`;
   if (TABS.includes(S.screen)) h += tabsView();
   if (S.sheet) h += `<div class="scrim${sheetIsNew ? '' : ' still'}" data-a="scrimClose"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" tabindex="-1">${SHEETS[S.sheet.type]()}</div></div>`;
   if (T) h += `<div class="toast${T.id !== tShown ? ' new' : ''}${TABS.includes(S.screen) ? '' : ' low'}" role="status"><span>${esc(T.msg)}</span>${T.undo ? '<button data-a="undo">Undo</button>' : ''}</div>`;
@@ -1274,10 +1325,10 @@ function render() {
     prevW[k] = target;
   });
 
-  renderPanel();
+  if (tourTarget) { const tg = app.querySelector(tourTarget); if (tg) tg.classList.add('coach'); }
   // focus: into a newly opened sheet, otherwise back to the control that was used
   if (sheetIsNew) { const t = app.querySelector('.sheet'); if (t) t.focus({ preventScroll: true }); }
-  else if (fk) { const sel = `[data-a="${fk[0]}"]` + (fk[1] ? `[data-v="${CSS.escape(fk[1])}"]` : ''); const el = document.querySelector(fk[2] + ' ' + sel); if (el && !el.disabled) el.focus({ preventScroll: true }); }
+  else if (fk) { const sel = `[data-a="${fk[0]}"]` + (fk[1] ? `[data-v="${CSS.escape(fk[1])}"]` : ''); const el = app.querySelector(sel); if (el && !el.disabled) el.focus({ preventScroll: true }); }
 
   lastRoute = r; lastSheet = sheetKey; navDir = 'fade';
   persist();
@@ -1361,7 +1412,7 @@ const ACT = {
   clock: v => { setClock(v); },
   skipAhead: () => { const d = S.subs.filter(s => s.status === 'pending').map(s => s.next).sort()[0]; if (d) setClock(addDays(d, 1)); },
   theme: v => { theme = v; try { localStorage.setItem(THEME_KEY, v); } catch (e) {} applyTheme(); },
-  openWhy: () => { S.sheet = { type: 'why' }; },
+  openWhy: () => { S.sheet = { type: 'why' }; S.done.why = 1; },
   closeSheet: () => { closeSheet(); return false; },
   scrimClose: (v, b, el, e) => { if (e.target !== el) return false; closeSheet(); return false; },
 
@@ -1369,18 +1420,18 @@ const ACT = {
   key: v => press(v),
   affCat: v => { S.aff.cat = v; },
   affWhere: v => { S.aff.campus = v === 'on'; },
-  check: () => { if (amtOf(S.aff.amt) > 0) { S.aff.stage = 'result'; S.done.afford = 1; } },
+  check: () => { if (amtOf(S.aff.amt) > 0) S.aff.stage = 'result'; },
   editAff: () => { S.aff.stage = 'enter'; },
   buy: () => {
     const amt = amtOf(S.aff.amt), o = affordOutcome(amt, S.aff.cat, S.aff.campus), ids = [];
     if (o.flex > 0) ids.push(addTx({ cat: S.aff.cat, via: 'Flex', amt: r2(o.flex) }).id);
     if (o.cash > 0) ids.push(addTx({ cat: S.aff.cat, via: 'Cash', amt: r2(o.cash) }).id);
-    S.sheet = null;
+    S.sheet = null; S.done.afford = 1;
     undoable(ids, logOutcomeMsg(o.cash === 0));
   },
   skip: () => {
     const amt = amtOf(S.aff.amt), t = addTx({ cat: S.aff.cat, via: 'Cash', amt, kind: 'skip', fx: false });
-    S.sheet = null;
+    S.sheet = null; S.done.afford = 1;
     toast('Skipped. Still ' + money(left()) + ' left for ' + monthName(S.today) + '.', () => { removeTx([t.id]); });
   },
 
@@ -1427,7 +1478,7 @@ const ACT = {
       toast(s.remind ? 'Kept. We’ll remind you on ' + short(addDays(s.next, -3)) + '.' : 'Kept. It stays set aside each month.');
     } else {
       s.status = 'pending'; s.action = ch; s.retry = false;
-      if (s.key === 'spotify' && ch === 'switch') S.done.sw = 1;
+      if (s.key === 'spotify') S.done.sw = 1;
       go('savings', 'fade');
       toast('Got it. On ' + short(addDays(s.next, 1)) + ' we’ll ask what ' + (c.short || s.name) + ' charged.');
     }
@@ -1493,6 +1544,13 @@ const ACT = {
     toast('Removed ' + s.name + '.', () => { S.subs.splice(idx, 0, s); });
   },
   csv: () => exportCsv(),
+  tourMin: () => { S.tour.min = true; },
+  tourMax: () => { S.tour.min = false; },
+  tourOff: () => { S.tour.off = true; toast('Tour closed. You can restart it from Settings.'); },
+  tourNext: () => { if (S.tour.i < TOUR.length - 1) S.tour.i++; },
+  tourShow: () => { const st = TOUR[S.tour.i]; if (st && st.show) st.show(); },
+  tourJump: () => { ACT.demo('4'); },
+  tourRestart: () => { S.tour = { i: 0, min: false, off: false }; S.sheet = null; },
 
   demo: v => {
     const i = +v; S.sheet = null;
@@ -1529,7 +1587,7 @@ function exportCsv() {
    ========================================================= */
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-a]');
-  if (!el || !(app.contains(el) || $('#panel').contains(el))) return;
+  if (!el || !app.contains(el)) return;
   if (el.tagName === 'A') return;
   const a = el.getAttribute('data-a');
   if (el.disabled || !ACT[a]) return;
@@ -1565,7 +1623,6 @@ document.addEventListener('keydown', e => {
   if (k) { press(k); render(); e.preventDefault(); return; }
   if (e.key === 'Enter' && (!(e.target.closest && e.target.closest('button')) || e.target.closest('.key, .chip'))) { if (ctx === 'aff') ACT.check(); else ACT.saveLog(); render(); e.preventDefault(); }
 });
-matchMedia('(max-width: 1000px)').addEventListener('change', renderPanel);
 
 /* ---------- boot ---------- */
 processDue();

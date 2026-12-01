@@ -17,7 +17,8 @@ Setup (plan, Flex, subscriptions with GU/student deal detection, plus an optiona
 
 ## Demo tips
 
-- A desktop side panel has a five-step "Try these" checklist with **Show me** buttons and a **demo date** control (Oct 20 → Oct 29 → Nov 3) that moves time forward so renewals charge and savings can be confirmed. On a phone, use Settings or the "skip ahead" link on Savings.
+- A guided tour runs inside the phone: a bar at the top explains each part of the app in 10 steps, highlights what to tap next, and has a **Do it for me** button. Hide it with ×; restart it from Settings.
+- The demo pretends today is Oct 20. The tour's last step (and Settings, and Savings) lets you skip ahead to Oct 29 or Nov 3 so renewals charge and savings can be confirmed.
 - `?start=home` skips onboarding with fresh sample data; `?reset` starts over at the welcome screen.
 - All data is sample data for the persona Sexy Sam and stays in your browser.
 
