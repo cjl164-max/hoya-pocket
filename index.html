@@ -1310,7 +1310,7 @@ function tourView() {
   if (st.end) acts = `<button class="tb-go" data-a="openReset">Start over</button><button class="tb-go sec" data-a="tourOff">Close tour</button>`;
   else if (c.btn) acts = `<button class="tb-go" data-a="${c.act}">${c.btn}</button>`;
   else if (st.next && st.next()) acts = `<button class="tb-go" data-a="tourNext">Next</button>`;
-  else if (st.show) acts = `<button class="tb-go sec" data-a="tourShow">Do it for me</button>`;
+  else if (st.show) acts = `<button class="tb-go" data-a="tourShow">Next</button>`;
   if (!locked && !st.end && st.next && !st.next()) acts += `<button class="tb-go sec" data-a="tourNext">Skip</button>`;
   return `<div class="tourbar${isNew ? ' drop' : ''}" role="${locked ? 'alertdialog' : 'region'}" aria-label="Guided tour" aria-live="polite"><div class="tb-prog"><i style="width:${pct}%"></i></div>
     <div class="tb-app"><i>${I.savings(12)}</i><span>HOYA POCKET · ${st.end ? 'TOUR DONE' : 'STEP ' + (i + 1) + ' OF ' + n}</span><span class="now">now</span></div>
