@@ -727,7 +727,7 @@ function vWelcome() {
     <div class="grow"></div>
     <div class="stack s8">
       <button class="btn" data-a="setupNext" data-v="setup1">Get started</button>
-      <p class="cap" style="text-align:center;margin:4px 0 0;text-wrap:balance">Sample numbers for Sexy Sam are filled in. Change anything.</p>
+      <p class="cap" style="text-align:center;margin:4px 0 0;text-wrap:balance">We’ve filled in some numbers to start. Change anything.</p>
     </div>
   </div>`;
 }
@@ -1087,7 +1087,7 @@ function shWhy() {
 }
 function shSettings() {
   const f = S.form || {};
-  if (S.sheet.confirm) return sheetHead('Start the demo over?') + `<p class="lead" style="margin-top:-6px">This clears everything you’ve done here and puts Sexy Sam’s sample data back. Nothing is stored anywhere but this browser.</p><div class="pair"><button class="btn2" data-a="closeSheet">Cancel</button><button class="btn" data-a="reset" style="background:var(--negative);color:var(--raised)">Reset demo</button></div>`;
+  if (S.sheet.confirm) return sheetHead('Start the demo over?') + `<p class="lead" style="margin-top:-6px">This clears everything you’ve done here and puts the starting numbers back. Nothing is stored anywhere but this browser.</p><div class="pair"><button class="btn2" data-a="closeSheet">Cancel</button><button class="btn" data-a="reset" style="background:var(--negative);color:var(--raised)">Reset demo</button></div>`;
   return sheetHead('Settings') + `
     <div class="stack s8"><label class="flabel" for="setPlan">Monthly plan</label>
       <div style="display:flex;gap:10px"><div class="field${S.err === 'setPlan' ? ' err' : ''}" style="height:52px;flex:1"><span class="cur" style="font-size:22px">$</span><input id="setPlan" inputmode="decimal" data-in="form.plan" value="${esc(f.plan)}" style="font-size:24px" autocomplete="off"></div><button class="btn" data-a="savePlan" style="width:96px">Save</button></div>
@@ -1139,7 +1139,7 @@ const SHEETS = { afford: shAfford, why: shWhy, settings: shSettings, flex: shFle
    Desktop panel
    ========================================================= */
 const CHECKS = [
-  ['setup', 'Set up the app', 'Tap through the three setup steps. Sexy Sam’s numbers are filled in.'],
+  ['setup', 'Set up the app', 'Tap through the three setup steps. Your numbers are already filled in.'],
   ['afford', 'Check a $14 lunch', 'Tap “Can I afford this?”, type 14 and pick Food. Flex covers it.'],
   ['log', 'Log a purchase', 'Tap + at the bottom, enter any amount and save. Left for October drops.'],
   ['sw', 'Switch Spotify to Student', 'Open the Spotify notice on Home and tap “I switched”.'],
