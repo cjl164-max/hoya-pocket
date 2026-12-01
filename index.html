@@ -1008,7 +1008,7 @@ function vSavings() {
     </div>
     ${asks.map(s => { const c = cat(s); return `<div class="card stack" style="gap:14px"><div class="stack" style="gap:2px"><span class="b">Did ${esc(c.short || s.name)} charge ${money(s.price)} on ${short(s.next)}?</span><span class="cap">You said you ${s.action === 'switch' ? 'switched to ' + esc(c.perk.tag.toLowerCase()) : 'canceled'}.</span></div><div class="pair"><button class="btn2" data-a="charged" data-v="${s.id}" data-b="full" style="height:48px;font-size:15px">Yes, ${money(s.price)}</button><button class="btn" data-a="charged" data-v="${s.id}" data-b="saved" style="height:48px;font-size:15px">${s.action === 'switch' ? 'No, ' + money(c.perk.price) : 'No charge'}</button></div></div>`; }).join('')}
     ${pend.length ? `<div class="stack s8"><span class="label">Waiting to confirm</span><div class="group tiled">${pend.map(s => `<button class="row" data-a="openBill" data-v="${s.id}">${subTile(s)}<span class="main"><span class="t">${esc(s.name)}</span><span class="s">${s.action === 'switch' ? 'Switching' : 'Canceling'} · we’ll ask on ${short(addDays(s.next, 1))}</span></span><span class="amt pos">+${money(s.action === 'switch' ? perkSaving(s) : s.price)}/mo</span></button>`).join('')}</div>
-      <button class="tbtn sm" data-a="skipAhead" style="align-self:flex-start">Demo: skip ahead to ${short(addDays(pend.map(s => s.next).sort()[0], 1))}</button></div>` : ''}
+      <button class="tbtn sm" data-a="skipAhead" style="align-self:flex-start">Skip ahead to ${short(addDays(pend.map(s => s.next).sort()[0], 1))} to see what it charged</button></div>` : ''}
     ${S.savings.length ? `<div class="stack s8"><span class="label">Confirmed</span><div class="group tiled">${S.savings.map(x => { const s = sub(x.subId) || mkSub(x.key || 'custom', { name: x.name }); return `<div class="row">${subTile(s)}<span class="main"><span class="t">${esc(x.name)}</span><span class="s">${esc(x.label)} · ${short(x.date)}</span></span><span class="amt pos">+${money(x.amt)}/mo</span></div>`; }).join('')}</div></div>` : ''}
     ${opens.length ? `<div class="group"><button class="row" data-a="tab" data-v="bills"><span class="bubble pos">${I.savings(18)}</span><span class="main"><span class="t">${opens.length} ${opens.length === 1 ? 'bill' : 'bills'} could cost less</span><span class="s">Up to ${money(upTo)}/mo more</span></span>${I.chevR()}</button></div>` : ''}
     ${!asks.length && !pend.length && !S.savings.length && !opens.length ? '<div class="empty">No savings to chase right now. We’ll flag new ones when you add a bill.</div>' : ''}
@@ -1092,7 +1092,7 @@ function shSettings() {
     <div class="stack s8"><label class="flabel" for="setPlan">Monthly plan</label>
       <div style="display:flex;gap:10px"><div class="field${S.err === 'setPlan' ? ' err' : ''}" style="height:52px;flex:1"><span class="cur" style="font-size:22px">$</span><input id="setPlan" inputmode="decimal" data-in="form.plan" value="${esc(f.plan)}" style="font-size:24px" autocomplete="off"></div><button class="btn" data-a="savePlan" style="width:96px">Save</button></div>
       ${S.err === 'setPlan' ? '<div class="errmsg">Enter a monthly plan above $0.</div>' : ''}</div>
-    <div class="stack s8"><span class="flabel">Demo date (jump ahead to see bills charge)</span>${segView(CLOCK.map(c => ({ v: c.iso, l: c.label, dis: c.iso < S.today })), S.today, 'clock', 'Demo date')}<span class="cap">${esc((CLOCK.find(c => c.iso === S.today) || { hint: longDate(S.today) }).hint)}</span></div>
+    <div class="stack s8"><span class="flabel">Skip ahead in time</span><span class="cap" style="margin-top:-4px">The demo pretends today is Oct 20. Pick a later date to see bills renew and savings get confirmed.</span>${segView(CLOCK.map(c => ({ v: c.iso, l: c.label, dis: c.iso < S.today })), S.today, 'clock', 'Demo date')}<span class="cap">${esc((CLOCK.find(c => c.iso === S.today) || { hint: longDate(S.today) }).hint)}</span></div>
     <div class="stack s8"><span class="flabel">Appearance</span>${segView([{ v: 'auto', l: 'Auto' }, { v: 'light', l: 'Light' }, { v: 'dark', l: 'Dark' }], theme, 'theme', 'Appearance')}</div>
     <p class="cap" style="margin:0">No bank login. Everything you enter stays in this browser.</p>
     <button class="btn2 danger" data-a="askReset">Reset demo</button>`;
@@ -1167,8 +1167,8 @@ function renderPanel() {
       <div class="group tour">${steps}</div>
     </div>
     <div class="psec">
-      <span class="label" style="color:var(--ink)">Demo dates</span>
-      <span class="cap">Jump ahead to watch bills charge. Forward only.</span>
+      <span class="label" style="color:var(--ink)">Skip ahead in time</span>
+      <span class="cap">The app pretends today is Oct 20. Jump to a later date to see bills renew and savings confirm.</span>
       <div class="group">${clock}</div>${offClock}
     </div>
     <div class="pfoot">
