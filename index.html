@@ -307,8 +307,15 @@ button.row:active,a.row:active{background:var(--sunken)}
 .chart text.now{fill:var(--ink);font-weight:600}
 
 /* guided tour (inside the phone) */
-.tourbar{flex:none;position:relative;z-index:25;margin-top:47px;background:var(--raised);border-bottom:1px solid var(--line);padding:10px 12px 12px 16px}
-.tb-prog{position:absolute;left:0;right:0;top:0;height:2px;background:var(--sunken)}
+.tourbar{flex:none;position:relative;z-index:25;margin:51px 10px 0;background:var(--raised);border:1px solid var(--line-strong);border-radius:20px;padding:12px 12px 14px 14px;box-shadow:0 10px 30px -8px rgba(4,14,30,.35);overflow:hidden}
+.tourbar.drop{animation:drop .32s cubic-bezier(.32,.72,0,1)}
+.tourbar.nudge{animation:nudge .36s ease-in-out}
+@keyframes drop{from{opacity:0;transform:translateY(-24px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes nudge{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.tb-app{display:flex;align-items:center;gap:6px;font-size:11px;line-height:14px;font-weight:600;color:var(--muted);margin-bottom:6px;letter-spacing:.02em}
+.tb-app i{width:18px;height:18px;border-radius:5px;background:var(--navy);color:var(--on-navy);display:flex;align-items:center;justify-content:center}
+.tb-app .now{margin-left:auto;font-weight:500}
+.tb-prog{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--sunken)}
 .tb-prog i{display:block;height:100%;background:var(--accent);transition:width .4s cubic-bezier(.2,.8,.2,1)}
 .tb-row{display:flex;align-items:flex-start;gap:10px}
 .tb-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
@@ -316,10 +323,10 @@ button.row:active,a.row:active{background:var(--sunken)}
 .tb-t{font-size:15px;line-height:20px;font-weight:600}
 .tb-s{font-size:13px;line-height:18px;color:var(--ink-2)}
 .tb-acts{display:flex;align-items:center;gap:6px;margin-top:8px}
-.tb-go{height:30px;padding:0 12px;border-radius:9px;background:var(--navy);color:var(--on-navy);font-size:13px;font-weight:600}
+.tb-go{height:32px;padding:0 14px;border-radius:999px;background:var(--navy);color:var(--on-navy);font-size:13px;font-weight:600}
 .tb-go.sec{background:var(--sunken);color:var(--ink)}
 .tb-x{width:30px;height:30px;border-radius:999px;display:flex;align-items:center;justify-content:center;color:var(--muted);flex:none;margin:-4px -4px 0 0}
-.tourbar.min{padding:0}
+.tourbar.min{padding:0;border-radius:999px}
 .tourbar.min button{width:100%;height:34px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:600;color:var(--accent)}
 .phone.touring .scr{padding-top:16px}
 .phone.touring .key{height:46px}
@@ -328,7 +335,7 @@ button.row:active,a.row:active{background:var(--sunken)}
 .coach{outline:2px solid var(--accent)!important;outline-offset:3px;animation:coach 1.5s ease-in-out infinite}
 .row.coach,.tab.coach,.chips.coach,.keypad.coach{outline-offset:-3px;border-radius:12px}
 @keyframes coach{50%{outline-color:transparent}}
-@media (max-width:760px){.tourbar{margin-top:0;padding-top:calc(env(safe-area-inset-top) + 10px)}.phone.touring .scr,.phone.tourmin .scr{padding-top:16px!important}}
+@media (max-width:760px){.tourbar{margin-top:calc(env(safe-area-inset-top) + 8px)}.phone.touring .scr,.phone.tourmin .scr{padding-top:16px!important}}
 
 /* toast */
 .toast{position:absolute;left:20px;right:20px;bottom:100px;z-index:30;background:var(--ink);color:var(--raised);border-radius:12px;padding:12px 16px;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;line-height:20px;font-weight:500;box-shadow:0 4px 12px rgba(0,0,0,.12)}
@@ -357,6 +364,7 @@ button.row:active,a.row:active{background:var(--sunken)}
   .amount .caret{animation:none}
   .spin{animation-duration:1.6s!important}
   .coach{animation:none}
+  .tourbar.drop,.tourbar.nudge{animation:none}
 }
 </style>
 </head>
@@ -1240,11 +1248,11 @@ const TOUR = [
       return TABS.includes(S.screen) ? { s: 'Tap + at the bottom of the screen.', target: '.plus' } : { s: 'Go back first.', target: '[data-a="back"]' };
     },
     show: () => ACT.demo('2') },
-  { title: 'See where your money went', next: () => S.screen === 'activity',
-    ctx: () => S.screen === 'activity' ? { s: 'October spending by category, then every purchase. Tap one to see it or delete it. Tap Next when you’re ready.' }
+  { title: 'See where your money went', next: () => S.screen === 'activity', allow: ['txOpen', 'actFilter'],
+    ctx: () => S.screen === 'activity' ? { s: 'October spending by category, then every purchase. Scroll around, then tap Next.' }
       : goHomeFirst('Tap See all, next to Recent.', '[data-a="push"][data-v="activity"]'),
     show: () => { go('home'); push('activity'); } },
-  { title: 'Flex stays separate', next: () => S.screen === 'flex',
+  { title: 'Flex stays separate', next: () => S.screen === 'flex', allow: ['openFlexUpdate'],
     ctx: () => S.screen === 'flex' ? { s: 'Flex only works on campus, so it never makes your cash look bigger. Update it from GU eAccounts any time.' }
       : tabOrBack('Tap the Flex tab.', 'flex'),
     show: () => go('flex') },
@@ -1252,7 +1260,7 @@ const TOUR = [
     ctx: () => S.screen === 'bills' ? { s: 'Each bill is held back from your money until it charges. “Add a bill” can also find them from your bank.' }
       : tabOrBack('Tap the Bills tab.', 'bills'),
     show: () => go('bills') },
-  { title: 'Switch Spotify to the student plan', done: () => !!S.done.sw,
+  { title: 'Switch Spotify to the student plan', done: () => !!S.done.sw, allow: ['choice', 'remind'],
     ctx: () => {
       if (S.screen === 'bill' && sub(S.billId) && sub(S.billId).key === 'spotify') return { s: 'Spotify Student is $5.99 instead of $12.99. Keep Switch to Student selected and tap I switched.', target: '[data-a="billCta"]' };
       if (S.screen === 'bills') return { s: 'Open Spotify under Could cost less.', target: '[data-a="openBill"][data-v="spotify"]' };
@@ -1270,6 +1278,18 @@ const TOUR = [
   { title: 'That’s the whole app', end: true,
     ctx: () => ({ s: 'One number, Flex kept apart, and savings that only count once they’re real. Keep exploring, or start over.' }) }
 ];
+// After setup the tour can't be dismissed or skipped until it's finished
+function tourLocked() { const t = S.tour; return !!(S.setupDone && t && !t.off && TOUR[t.i] && !TOUR[t.i].end); }
+function tourAllows(el) {
+  if (el.closest('.tourbar, .sheet, .toast')) return true;
+  const a = el.getAttribute('data-a');
+  if (a === 'openSettings' || a === 'scrimClose') return true;
+  if (S.screen === 'log') return true;
+  if (tourTarget && (el.matches(tourTarget) || el.closest(tourTarget))) return true;
+  const st = TOUR[S.tour.i]; return !!(st && st.allow && st.allow.includes(a));
+}
+function nudgeTour() { const b = app.querySelector('.tourbar'); if (!b) return; b.classList.remove('nudge', 'drop'); void b.offsetWidth; b.classList.add('nudge'); }
+let tourShownIdx = -1;
 function tourStep() {
   const t = S.tour; if (!t || t.off) return null;
   while (t.i < TOUR.length - 1 && TOUR[t.i].done && TOUR[t.i].done()) t.i++;
@@ -1281,7 +1301,9 @@ function tourView() {
   const st = tourStep(); if (!st) return '';
   const i = S.tour.i, n = TOUR.length - 1, pct = st.end ? 100 : i / n * 100;
   const label = st.end ? 'Guided tour · Done' : 'Guided tour · Step ' + (i + 1) + ' of ' + n;
-  if (S.tour.min) return `<div class="tourbar min"><div class="tb-prog"><i style="width:${pct}%"></i></div><button data-a="tourMax">${label} · Show</button></div>`;
+  const locked = tourLocked();
+  if (S.tour.min && !locked) return `<div class="tourbar min"><div class="tb-prog"><i style="width:${pct}%"></i></div><button data-a="tourMax">${label} · Show</button></div>`;
+  const isNew = i !== tourShownIdx; tourShownIdx = i;
   const c = st.ctx();
   tourTarget = c.target || null;
   let acts = '';
@@ -1289,10 +1311,11 @@ function tourView() {
   else if (c.btn) acts = `<button class="tb-go" data-a="${c.act}">${c.btn}</button>`;
   else if (st.next && st.next()) acts = `<button class="tb-go" data-a="tourNext">Next</button>`;
   else if (st.show) acts = `<button class="tb-go sec" data-a="tourShow">Do it for me</button>`;
-  if (!st.end && st.next && !st.next()) acts += `<button class="tb-go sec" data-a="tourNext">Skip</button>`;
-  return `<div class="tourbar" role="region" aria-label="Guided tour" aria-live="polite"><div class="tb-prog"><i style="width:${pct}%"></i></div>
-    <div class="tb-row"><div class="tb-main"><span class="tb-k num">${label}</span><span class="tb-t">${esc(st.title)}</span><span class="tb-s">${esc(c.s)}</span>${acts ? `<div class="tb-acts">${acts}</div>` : ''}</div>
-    <button class="tb-x" data-a="tourMin" aria-label="Hide the tour">${I.x(14)}</button></div></div>`;
+  if (!locked && !st.end && st.next && !st.next()) acts += `<button class="tb-go sec" data-a="tourNext">Skip</button>`;
+  return `<div class="tourbar${isNew ? ' drop' : ''}" role="${locked ? 'alertdialog' : 'region'}" aria-label="Guided tour" aria-live="polite"><div class="tb-prog"><i style="width:${pct}%"></i></div>
+    <div class="tb-app"><i>${I.savings(12)}</i><span>HOYA POCKET · ${st.end ? 'TOUR DONE' : 'STEP ' + (i + 1) + ' OF ' + n}</span><span class="now">now</span></div>
+    <div class="tb-row"><div class="tb-main"><span class="tb-t">${esc(st.title)}</span><span class="tb-s">${esc(c.s)}</span>${acts ? `<div class="tb-acts">${acts}</div>` : ''}</div>
+    ${locked ? '' : `<button class="tb-x" data-a="${st.end ? 'tourOff' : 'tourMin'}" aria-label="${st.end ? 'Close the tour' : 'Hide the tour'}">${I.x(14)}</button>`}</div></div>`;
 }
 
 /* =========================================================
@@ -1544,10 +1567,10 @@ const ACT = {
     toast('Removed ' + s.name + '.', () => { S.subs.splice(idx, 0, s); });
   },
   csv: () => exportCsv(),
-  tourMin: () => { S.tour.min = true; },
+  tourMin: () => { if (!tourLocked()) S.tour.min = true; },
   tourMax: () => { S.tour.min = false; },
-  tourOff: () => { S.tour.off = true; toast('Tour closed. You can restart it from Settings.'); },
-  tourNext: () => { if (S.tour.i < TOUR.length - 1) S.tour.i++; },
+  tourOff: () => { if (tourLocked()) return; S.tour.off = true; toast('Tour closed. You can restart it from Settings.'); },
+  tourNext: () => { const st = TOUR[S.tour.i]; if (tourLocked() && !(st.next && st.next())) return; if (S.tour.i < TOUR.length - 1) S.tour.i++; },
   tourShow: () => { const st = TOUR[S.tour.i]; if (st && st.show) st.show(); },
   tourJump: () => { ACT.demo('4'); },
   tourRestart: () => { S.tour = { i: 0, min: false, off: false }; S.sheet = null; },
@@ -1592,6 +1615,7 @@ document.addEventListener('click', e => {
   const a = el.getAttribute('data-a');
   if (el.disabled || !ACT[a]) return;
   if (closing) return;
+  if (tourLocked() && !tourAllows(el)) { nudgeTour(); return; }
   const res = ACT[a](el.getAttribute('data-v'), el.getAttribute('data-b'), el, e);
   if (res !== false) render();
 });
@@ -1608,7 +1632,7 @@ document.addEventListener('keydown', e => {
   const tag = (e.target.tagName || '').toLowerCase(), typing = tag === 'input' || tag === 'textarea' || tag === 'select';
   if (e.key === 'Escape') {
     if (S.sheet) { closeSheet(); e.preventDefault(); return; }
-    if (DEPTH[S.screen] === 1 && S.setupDone) { back(); render(); e.preventDefault(); }
+    if (DEPTH[S.screen] === 1 && S.setupDone && !(tourLocked() && S.screen !== 'log')) { back(); render(); e.preventDefault(); }
     return;
   }
   if (typing) {
