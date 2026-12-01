@@ -69,13 +69,35 @@ a{color:inherit}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* ---------- desktop panel ---------- */
-.panel{width:320px;flex:none;display:flex;flex-direction:column;gap:28px}
+.panel{width:330px;flex:none;display:flex;flex-direction:column;gap:24px}
 .wordmark{margin:0;font-family:var(--serif);font-size:30px;line-height:36px;font-weight:600;letter-spacing:-.03em;color:var(--navy)}
-.pitch{margin:8px 0 0;font-size:16px;line-height:24px;color:var(--ink-2)}
+.pitch{margin:6px 0 0;font-size:15px;line-height:22px;color:var(--ink-2)}
 .psec{display:flex;flex-direction:column;gap:10px}
 .psec-h{display:flex;justify-content:space-between;align-items:baseline}
 .ck{width:22px;height:22px;flex:none;border-radius:999px;border:1.5px solid var(--line-strong);display:flex;align-items:center;justify-content:center;color:var(--on-navy)}
 .ck.done{background:var(--navy);border-color:var(--navy)}
+.tour-bar{height:4px;border-radius:2px;background:var(--sunken);overflow:hidden}
+.tour-bar i{display:block;height:100%;background:var(--navy);border-radius:2px;transition:width .4s cubic-bezier(.2,.8,.2,1)}
+.tour-row,.clock-row{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:10px 16px;text-align:left}
+.tour-row+.tour-row::before,.clock-row+.clock-row::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:1px solid var(--line)}
+.tour-row .main,.clock-row .main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.tour-row .t{font-size:15px;line-height:20px;font-weight:500}
+.tour-row .s,.clock-row .s{font-size:13px;line-height:18px;color:var(--muted)}
+.clock-row .s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tour-row.done .t{color:var(--muted)}
+.tour-row:not(:disabled):not(.cur):hover,.clock-row:not(:disabled):hover{background:var(--sunken)}
+.tour-row.cur{background:var(--navy-tint);align-items:flex-start;padding:14px 16px}
+.tour-row.cur .t{font-weight:600}
+.tour-row.cur+.tour-row::before,.tour-row+.tour-row.cur::before{display:none}
+.tour-n{width:22px;height:22px;flex:none;border-radius:999px;border:1.5px solid var(--line-strong);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.tour-row.cur .tour-n{background:var(--navy);border-color:var(--navy);color:var(--on-navy)}
+.tour-n.done{background:var(--positive);border-color:var(--positive);color:#fff}
+.tour-row:disabled{opacity:1;cursor:default}
+.btn.tour-go{height:34px;font-size:14px;width:auto;align-self:flex-start;padding:0 14px;margin-top:8px}
+.clock-row:disabled{opacity:1;cursor:default}
+.clock-row:disabled:not(.now){opacity:.5}
+.clock-d{width:48px;flex:none;font-size:14px;font-weight:600}
+.clock-row.now{background:var(--navy-tint)}
 .credits{font-size:12px;line-height:18px;color:var(--muted)}
 .panel .row{min-height:52px}
 .pfoot{display:flex;flex-direction:column;gap:12px}
@@ -352,9 +374,9 @@ const KEY = 'hoyaPocket.v2';
 const THEME_KEY = 'hoyaPocket.theme';
 const START = '2026-10-20';
 const CLOCK = [
-  { iso: '2026-10-20', label: 'Oct 20', hint: 'Start of the demo. Spotify renews in 8 days.' },
-  { iso: '2026-10-29', label: 'Oct 29', hint: 'Day after Spotify renews. Time to check what it charged.' },
-  { iso: '2026-11-03', label: 'Nov 3', hint: 'New month. NYT renewed on Nov 2.' }
+  { iso: '2026-10-20', label: 'Oct 20', short: 'Start · Spotify due in 8 days', hint: 'Where the demo starts. Spotify renews in 8 days.' },
+  { iso: '2026-10-29', label: 'Oct 29', short: 'Spotify renewed · confirm it', hint: 'Day after Spotify renews. Confirm what it charged.' },
+  { iso: '2026-11-03', label: 'Nov 3', short: 'New month · NYT renewed', hint: 'A new month starts. NYT renewed on Nov 2.' }
 ];
 const CATS = ['Food', 'Rides', 'Fun', 'Supplies', 'Other'];
 const MERCHANTS = {
@@ -1070,7 +1092,7 @@ function shSettings() {
     <div class="stack s8"><label class="flabel" for="setPlan">Monthly plan</label>
       <div style="display:flex;gap:10px"><div class="field${S.err === 'setPlan' ? ' err' : ''}" style="height:52px;flex:1"><span class="cur" style="font-size:22px">$</span><input id="setPlan" inputmode="decimal" data-in="form.plan" value="${esc(f.plan)}" style="font-size:24px" autocomplete="off"></div><button class="btn" data-a="savePlan" style="width:96px">Save</button></div>
       ${S.err === 'setPlan' ? '<div class="errmsg">Enter a monthly plan above $0.</div>' : ''}</div>
-    <div class="stack s8"><span class="flabel">Demo date</span>${segView(CLOCK.map(c => ({ v: c.iso, l: c.label, dis: c.iso < S.today })), S.today, 'clock', 'Demo date')}<span class="cap">${esc((CLOCK.find(c => c.iso === S.today) || { hint: longDate(S.today) }).hint)}</span></div>
+    <div class="stack s8"><span class="flabel">Demo date (jump ahead to see bills charge)</span>${segView(CLOCK.map(c => ({ v: c.iso, l: c.label, dis: c.iso < S.today })), S.today, 'clock', 'Demo date')}<span class="cap">${esc((CLOCK.find(c => c.iso === S.today) || { hint: longDate(S.today) }).hint)}</span></div>
     <div class="stack s8"><span class="flabel">Appearance</span>${segView([{ v: 'auto', l: 'Auto' }, { v: 'light', l: 'Light' }, { v: 'dark', l: 'Dark' }], theme, 'theme', 'Appearance')}</div>
     <p class="cap" style="margin:0">No bank login. Everything you enter stays in this browser.</p>
     <button class="btn2 danger" data-a="askReset">Reset demo</button>`;
@@ -1117,23 +1139,41 @@ const SHEETS = { afford: shAfford, why: shWhy, settings: shSettings, flex: shFle
    Desktop panel
    ========================================================= */
 const CHECKS = [
-  ['setup', 'Finish setup', 'Plan, Flex and subscriptions'],
-  ['afford', 'Ask “Can I afford this?”', 'Try $14 for food'],
-  ['log', 'Log a purchase with +', 'Then check the new number'],
-  ['sw', 'Switch Spotify plans', 'Student plan from the notice'],
-  ['confirm', 'Confirm the saving', 'Move the date past Oct 28']
+  ['setup', 'Set up the app', 'Tap through the three setup steps. Sexy Sam’s numbers are filled in.'],
+  ['afford', 'Check a $14 lunch', 'Tap “Can I afford this?”, type 14 and pick Food. Flex covers it.'],
+  ['log', 'Log a purchase', 'Tap + at the bottom, enter any amount and save. Left for October drops.'],
+  ['sw', 'Switch Spotify to Student', 'Open the Spotify notice on Home and tap “I switched”.'],
+  ['confirm', 'Confirm the saving', 'Jump the demo date to Oct 29, then answer what Spotify charged.']
 ];
 function renderPanel() {
   const p = $('#panel'); if (!p || getComputedStyle(p).display === 'none') return;
-  const n = CHECKS.filter(c => S.done[c[0]]).length;
+  const n = CHECKS.filter(c => S.done[c[0]]).length, cur = CHECKS.findIndex(c => !S.done[c[0]]);
+  const steps = CHECKS.map((c, i) => {
+    const done = !!S.done[c[0]];
+    if (i === cur) return `<div class="tour-row cur"><span class="tour-n">${i + 1}</span><span class="main"><span class="t">${c[1]}</span><span class="s" style="white-space:normal">${esc(c[2])}</span><button class="btn tour-go" data-a="demo" data-v="${i}">${i === 0 ? 'Start the tour' : 'Show me'}</button></span></div>`;
+    return `<button class="tour-row${done ? ' done' : ''}" data-a="demo" data-v="${i}"${done ? ' disabled' : ''}><span class="tour-n${done ? ' done' : ''}">${done ? I.check(12, 2.8) : i + 1}</span><span class="main"><span class="t">${c[1]}</span></span></button>`;
+  }).join('');
+  const clock = CLOCK.map(c => {
+    const now = c.iso === S.today, past = c.iso < S.today;
+    return `<button class="clock-row${now ? ' now' : ''}" data-a="clock" data-v="${c.iso}"${now || past ? ' disabled' : ''}><span class="clock-d num">${c.label}</span><span class="main"><span class="s" title="${c.hint}">${c.short}</span></span>${now ? '<span class="tag navy">Now</span>' : (past ? '' : '<span class="tbtn sm" style="min-height:0">Jump</span>')}</button>`;
+  }).join('');
+  const offClock = !CLOCK.some(c => c.iso === S.today) ? `<span class="cap">Now: ${longDate(S.today)}</span>` : '';
   p.innerHTML = `
-    <div><h1 class="wordmark">Hoya Pocket</h1><p class="pitch">One spendable number for Georgetown students, with Flex kept apart from cash and subscription savings that only count once they’re real.</p></div>
-    <div class="psec"><div class="psec-h"><span class="label">Try these five</span><span class="label num">${n} of 5</span></div>
-      <div class="group">${CHECKS.map((c, i) => `<div class="row"><span class="ck${S.done[c[0]] ? ' done' : ''}">${S.done[c[0]] ? I.check(13, 2.6) : ''}</span><span class="main"><span class="t">${c[1]}</span><span class="s">${c[2]}</span></span>${S.done[c[0]] ? '' : `<button class="tbtn sm" data-a="demo" data-v="${i}">Show me</button>`}</div>`).join('')}</div></div>
-    <div class="psec"><span class="label">Demo date</span>${segView(CLOCK.map(c => ({ v: c.iso, l: c.label, dis: c.iso < S.today })), S.today, 'clock', 'Demo date')}<span class="cap">${esc((CLOCK.find(c => c.iso === S.today) || { hint: longDate(S.today) }).hint)}</span></div>
+    <div><h1 class="wordmark">Hoya Pocket</h1><p class="pitch">A working prototype of a budgeting app for Georgetown students. You’re playing as our persona, Sexy Sam.</p></div>
+    <div class="psec">
+      <div class="psec-h"><span class="label" style="color:var(--ink)">Guided tour</span><span class="label num">${cur < 0 ? 'Done' : 'Step ' + (cur + 1) + ' of 5'}</span></div>
+      <div class="tour-bar" aria-hidden="true"><i data-w="tour" style="width:${n / 5 * 100}%"></i></div>
+      <span class="cap">${cur < 0 ? 'You’ve seen the whole app. Reset the demo to run the tour again.' : 'Follow along in the phone. Steps tick off as you go.'}</span>
+      <div class="group tour">${steps}</div>
+    </div>
+    <div class="psec">
+      <span class="label" style="color:var(--ink)">Demo dates</span>
+      <span class="cap">Jump ahead to watch bills charge. Forward only.</span>
+      <div class="group">${clock}</div>${offClock}
+    </div>
     <div class="pfoot">
       <div class="pair" style="grid-template-columns:1fr auto">${segView([{ v: 'auto', l: 'Auto' }, { v: 'light', l: 'Light' }, { v: 'dark', l: 'Dark' }], theme, 'theme', 'Appearance')}<button class="btn2" data-a="openReset" style="width:auto;padding:0 16px">Reset demo</button></div>
-      <p class="credits" style="margin:0">Sample data for persona Sexy Sam · Product Space Fall 2026 · Ishaan Aggarwal + Caroline Liu. Nothing leaves this browser.</p>
+      <p class="credits" style="margin:0">Product Space Fall 2026 · Ishaan Aggarwal + Caroline Liu. Sample data only; nothing leaves this browser.</p>
     </div>`;
 }
 
